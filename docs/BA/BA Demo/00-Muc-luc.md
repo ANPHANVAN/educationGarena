@@ -36,5 +36,5 @@
 
 ## Phân biệt thư mục
 
-- `BA Demo/` — tài liệu research + BA sơ bộ (đang viết, có thể sai/thiếu, cần giáo viên review).  
-- `BA chốt/` — dành cho bản đã thống nhất với team (chưa dùng).
+- `BA Demo/` — tài liệu research + BA sơ bộ (lịch sử / tham khảo).  
+- **[`BA chốt/`](../BA%20chốt/00-Muc-luc.md)** — **Source of truth** đã freeze **2026-11-24** (v1.0-freeze). Design / code / plan bám bản chốt; đọc trước [`00-QUYET-DINH-CHOT.md`](../BA%20chốt/00-QUYET-DINH-CHOT.md).
