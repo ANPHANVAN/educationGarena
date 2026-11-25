@@ -1,0 +1,32 @@
+---
+title: Backend modules — dependencies
+---
+flowchart TB
+  ID[Identity RBAC]
+  TAX[Taxonomy]
+  BANK[Bank]
+  BP[Blueprint]
+  EX[Exam]
+  DEL[Delivery]
+  RES[Result]
+  FIL[Files to MinIO]
+  ENT[Entitlement stub]
+  TAX --> BANK
+  BANK --> BP
+  BP --> EX
+  EX --> DEL
+  DEL --> RES
+  BANK --> EX
+  ID --> BANK
+  ID --> BP
+  ID --> EX
+  ID --> DEL
+  ID --> RES
+  FIL --> BANK
+  FIL --> EX
+  ENT --> DEL
+  ENT --> RES
+  classDef core fill:#EEF4FF,stroke:#9DB8F2,color:#1B1F24
+  classDef cross fill:#E7F6EC,stroke:#8BCB9F,color:#1B1F24
+  class TAX,BANK,BP,EX,DEL,RES core
+  class ID,FIL,ENT cross

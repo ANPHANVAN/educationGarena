@@ -1,0 +1,59 @@
+---
+title: ERD C — Frame Blueprint Exam Spec
+---
+erDiagram
+  EXAM_FRAMES ||--o{ EXAM_FRAME_SECTIONS : has
+  BLUEPRINT_TEMPLATES ||--o{ BLUEPRINTS : instantiates
+  EXAM_FRAMES ||--o{ BLUEPRINTS : uses
+  BLUEPRINTS ||--o{ BLUEPRINT_CELLS : has
+  SUBJECTS ||--o{ BLUEPRINT_CELLS : cell_subject
+  BLUEPRINTS ||--o{ EXAM_VERSIONS : generates
+  EXAMS ||--o{ EXAM_VERSIONS : versions
+  EXAM_VERSIONS ||--o{ EXAM_VERSION_ITEMS : contains
+  EXAM_VERSIONS ||--o{ EXAM_SPECS : has
+  EXAM_SPECS ||--o{ EXAM_SPEC_ROWS : rows
+  QUESTIONS ||--o{ EXAM_VERSION_ITEMS : ref
+  BLUEPRINT_CELLS ||--o{ EXAM_VERSION_ITEMS : from_cell
+  EXAM_FRAMES {
+    uuid id PK
+    string name
+  }
+  EXAM_FRAME_SECTIONS {
+    uuid id PK
+    uuid frame_id FK
+    string scoring_mode
+    numeric total_score
+  }
+  BLUEPRINTS {
+    uuid id PK
+    uuid frame_id FK
+    string granularity
+  }
+  BLUEPRINT_CELLS {
+    uuid id PK
+    uuid blueprint_id FK
+    uuid subject_id FK
+    uuid topic_id FK
+    int count
+  }
+  EXAM_VERSIONS {
+    uuid id PK
+    uuid exam_id FK
+    string status
+  }
+  EXAM_VERSION_ITEMS {
+    uuid id PK
+    uuid exam_version_id FK
+    uuid question_id FK
+    jsonb content_snapshot
+  }
+  EXAM_SPECS {
+    uuid id PK
+    uuid exam_version_id FK
+    string status
+  }
+  EXAM_SPEC_ROWS {
+    uuid id PK
+    uuid exam_spec_id FK
+    text yccd
+  }

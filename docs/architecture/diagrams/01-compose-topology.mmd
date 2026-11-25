@@ -1,0 +1,22 @@
+---
+title: Compose topology — FE + BE monolith + infra
+---
+flowchart LR
+  Browser[Browser]
+  subgraph compose [docker compose network]
+    FE[frontend]
+    BE[backend modular monolith]
+    PG[(postgres)]
+    MN[minio S3 API]
+  end
+  Browser --> FE
+  Browser --> BE
+  FE -->|REST API| BE
+  BE -->|SQL| PG
+  BE -->|S3 SDK DNS minio:9000| MN
+  classDef svc fill:#EEF4FF,stroke:#9DB8F2,color:#1B1F24
+  classDef data fill:#F3EEFF,stroke:#B9A6F0,color:#1B1F24
+  classDef ext fill:#F2F4F7,stroke:#B8C0CC,color:#1B1F24
+  class FE,BE svc
+  class PG,MN data
+  class Browser ext

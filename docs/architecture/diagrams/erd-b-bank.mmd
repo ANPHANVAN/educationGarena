@@ -1,0 +1,44 @@
+---
+title: ERD B — Taxonomy Bank Files
+---
+erDiagram
+  SUBJECTS ||--o{ TOPICS : contains
+  TOPICS ||--o{ TOPICS : parent
+  SUBJECTS ||--o{ QUESTIONS : owns
+  OWNERSHIP_LAYERS ||--o{ QUESTIONS : classifies
+  STIMULI ||--o{ QUESTIONS : bundle
+  QUESTIONS ||--o{ QUESTION_ITEMS : has
+  QUESTION_ITEMS ||--o{ CHOICES : has
+  QUESTION_ITEMS ||--o{ ACCEPTED_ANSWERS : has
+  QUESTIONS ||--o{ QUESTION_TOPICS : tagged
+  TOPICS ||--o{ QUESTION_TOPICS : on
+  FILES ||--o{ STIMULI : media
+  FILES ||--o{ QUESTIONS : media
+  SUBJECTS {
+    uuid id PK
+    string code UK
+  }
+  TOPICS {
+    uuid id PK
+    uuid subject_id FK
+    uuid parent_id FK
+    int depth
+  }
+  QUESTIONS {
+    uuid id PK
+    uuid subject_id FK
+    string item_format
+    string cognitive_level
+    string status
+    uuid stimulus_id FK
+  }
+  QUESTION_ITEMS {
+    uuid id PK
+    uuid question_id FK
+    int position
+  }
+  FILES {
+    uuid id PK
+    string bucket
+    string object_key
+  }

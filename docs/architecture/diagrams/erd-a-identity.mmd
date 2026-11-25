@@ -1,0 +1,42 @@
+---
+title: ERD A — Identity RBAC Org Entitlement
+---
+erDiagram
+  USERS ||--o{ USER_ROLES : has
+  ROLES ||--o{ USER_ROLES : grants
+  ROLES ||--o{ ROLE_PERMISSIONS : includes
+  PERMISSIONS ||--o{ ROLE_PERMISSIONS : in
+  USERS ||--o{ USER_PERMISSIONS : override
+  PERMISSIONS ||--o{ USER_PERMISSIONS : grant
+  ORGANIZATIONS ||--o{ USERS : optional
+  ORGANIZATIONS ||--o{ CLASSROOMS : has
+  CLASSROOMS ||--o{ ENROLLMENTS : has
+  USERS ||--o{ ENROLLMENTS : joins
+  USERS ||--o{ ENTITLEMENTS : has
+  SUBSCRIPTION_PLANS ||--o{ ENTITLEMENTS : defines
+  USERS {
+    uuid id PK
+    string email UK
+    uuid organization_id FK
+  }
+  ROLES {
+    uuid id PK
+    string code UK
+  }
+  PERMISSIONS {
+    uuid id PK
+    string code UK
+  }
+  ORGANIZATIONS {
+    uuid id PK
+    string name
+  }
+  CLASSROOMS {
+    uuid id PK
+    uuid organization_id FK
+  }
+  ENTITLEMENTS {
+    uuid id PK
+    uuid user_id FK
+    uuid plan_id FK
+  }

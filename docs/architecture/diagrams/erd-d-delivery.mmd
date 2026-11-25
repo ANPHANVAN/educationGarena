@@ -1,0 +1,46 @@
+---
+title: ERD D — Delivery Attempt Result
+---
+erDiagram
+  EXAM_VERSIONS ||--o{ EXAM_DELIVERIES : assigned
+  CLASSROOMS ||--o{ EXAM_DELIVERIES : optional_class
+  EXAM_DELIVERIES ||--o{ ATTEMPTS : opens
+  USERS ||--o{ ATTEMPTS : takes
+  EXAM_VERSIONS ||--o{ ATTEMPTS : on
+  ATTEMPTS ||--o{ ATTEMPT_ANSWERS : has
+  EXAM_VERSION_ITEMS ||--o{ ATTEMPT_ANSWERS : targets
+  ATTEMPTS ||--o{ ATTEMPT_SCORES : scored
+  EXAM_DELIVERIES {
+    uuid id PK
+    uuid exam_version_id FK
+    string share_code UK
+    string mode
+  }
+  ATTEMPTS {
+    uuid id PK
+    uuid delivery_id FK
+    uuid exam_version_id FK
+    uuid user_id FK
+    string status
+    numeric total_score
+  }
+  ATTEMPT_ANSWERS {
+    uuid id PK
+    uuid attempt_id FK
+    uuid exam_version_item_id FK
+    jsonb payload
+    numeric score
+  }
+  ATTEMPT_SCORES {
+    uuid id PK
+    uuid attempt_id FK
+    numeric score
+  }
+  EXAM_VERSIONS {
+    uuid id PK
+    string status
+  }
+  EXAM_VERSION_ITEMS {
+    uuid id PK
+    uuid exam_version_id FK
+  }

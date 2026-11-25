@@ -1,0 +1,185 @@
+# Architecture overview — Modular monolith + compose infra
+
+> **Status:** Draft v1 · 2026-11-24  
+> SoT nghiệp vụ: [`docs/BA/BA chốt/`](../BA%20chốt/00-Muc-luc.md) · Override: [`00-QUYET-DINH-CHOT.md`](../BA%20chốt/00-QUYET-DINH-CHOT.md)  
+> Schema: [`01-domain-schema.md`](./01-domain-schema.md) · ADR: [`adr/`](./adr/)
+
+---
+
+## 1. Mục tiêu thiết kế
+
+- Demo MVP (team 2) với pipeline **Taxonomy → Bank → Blueprint → Exam(+Spec) → Delivery → Result**.
+- **Đa môn** từ đầu (engine chung + content pack); Toán seed sâu.
+- **Permission-first RBAC** (multi-role); không fork UI theo role.
+- Hạ tầng **tách container** trong một `docker compose` để scale / thay thế từng lớp (DB, object storage, …) độc lập.
+- Backend **một** service Modular monolith; Frontend **một** service riêng.
+
+---
+
+## 2. Deployment topology (compose)
+
+```text
+docker compose
+├── frontend          # SPA/SSR UI — 1 service
+├── backend           # Modular monolith API — 1 service
+├── postgres          # DB quan hệ
+├── minio             # Object storage (S3 API) — stimulus / media
+├── (optional sau) redis, mailpit, …
+└── network: internal (backend ↔ postgres / minio qua DNS compose)
+```
+
+```mermaid
+flowchart LR
+  subgraph clients [Clients]
+    Browser
+  end
+
+  subgraph compose [docker compose]
+    FE[frontend]
+    BE[backend<br/>modular monolith]
+    PG[(postgres)]
+    S3[minio]
+  end
+
+  Browser --> FE
+  Browser --> BE
+  FE -->|API| BE
+  BE --> PG
+  BE -->|S3 API / Docker DNS| S3
+```
+
+**Nguyên tắc**
+
+| Lớp | Hình thức | Lý do |
+|-----|-----------|--------|
+| App nghiệp vụ | 1 container `backend` (modules trong process) | Pipeline tạo đề / khóa / chấm là một transaction nghiệp vụ |
+| UI | 1 container `frontend` | Deploy / cache / scale UI tách API |
+| Infra | Mỗi capability = 1 service (Postgres, MinIO, …) | Scale & thay thế độc lập; gọi qua mạng Docker |
+
+Chi tiết: [ADR-01](./adr/01-modular-monolith.md), [ADR-05](./adr/05-file-storage-minio.md).
+
+**Không** tách Bank / Exam / Delivery thành microservice ở P0.
+
+---
+
+## 3. Module boundaries (trong `backend`)
+
+Bám `04` §2 + Files + Identity:
+
+```text
+[Identity/RBAC]  User · Role N–N · Permission · session
+[Taxonomy]       Subject · Topic · levels · formats · ownership_layers
+[Bank]           Stimulus · Question · items · choices · review · inventory query
+[Blueprint]      Frame · Template · Blueprint · Cell · generate + shortage
+[Exam]           Exam · ExamVersion · items · ExamSpec · lock + snapshot · shuffle
+[Delivery]       Link/campaign · classroom · assign 1 ExamVersion
+[Result]         Attempt · answers · scores · history
+[Files]          Abstraction → MinIO (presign / put / get)
+[Entitlement]    Stub plans/flags (UI billing sau)
+```
+
+### Phụ thuộc
+
+```mermaid
+flowchart TB
+  ID[Identity/RBAC]
+  TAX[Taxonomy]
+  BANK[Bank]
+  BP[Blueprint]
+  EX[Exam]
+  DEL[Delivery]
+  RES[Result]
+  FIL[Files]
+  ENT[Entitlement stub]
+
+  TAX --> BANK
+  BANK --> BP
+  BP --> EX
+  EX --> DEL
+  DEL --> RES
+  BANK --> EX
+  ID --> BANK
+  ID --> BP
+  ID --> EX
+  ID --> DEL
+  ID --> RES
+  FIL --> BANK
+  FIL --> EX
+  ENT --> DEL
+  ENT --> RES
+```
+
+| Module | Được gọi bởi | Không được làm |
+|--------|--------------|----------------|
+| Identity/RBAC | Mọi module | `if (role === Teacher)` để chọn route |
+| Taxonomy | Bank, Blueprint | Hard-code một môn |
+| Bank | Blueprint, Exam | Sửa nội dung đề đã lock |
+| Blueprint | Exam (generate) | Phục vụ Attempt trực tiếp |
+| Exam | Delivery, Result | Random nhiều version trên cùng link |
+| Delivery | Result | Sinh đề mới lúc HS vào thi |
+| Result | — | Đổi key trên version đã có attempt |
+| Files | Bank, Exam | Logic ma trận / chấm |
+| Entitlement | Delivery, Result | UI thu tiền P0 |
+
+---
+
+## 4. Luồng nghiệp vụ lõi (khóa trong design)
+
+Hai đường tạo đề, **một** đường khóa:
+
+```mermaid
+flowchart TD
+  F[Khung bài thi / Template] --> BP[Blueprint COARSE hoặc FINE]
+  P[Picker chọn tay] --> DRAFT
+  BP --> GEN[Generate + shortage]
+  GEN --> DRAFT[ExamVersion DRAFT + ExamSpec DRAFT]
+  DRAFT --> EDIT[Swap cùng ô · reorder · YCCĐ]
+  EDIT --> VAL[Validate khớp BlueprintCell]
+  VAL --> LOCK[LOCK + snapshot]
+  LOCK --> DEL[Delivery: 1 link ↔ 1 ExamVersion]
+  DEL --> ATT[Attempt]
+  ATT --> GRADE[Grade theo frame policy]
+  GRADE --> OUT[Result / history]
+```
+
+Invariants: [ADR-03](./adr/03-exam-version-snapshot.md), quyết định chốt #6/#16.
+
+---
+
+## 5. Content pack vs platform
+
+| Platform (code chung) | Content pack (data/config) |
+|----------------------|----------------------------|
+| Modules trên, CBT UI, chấm 3 format | Topic tree theo Subject |
+| Blueprint engine, đặc tả, khóa, xáo | Template kỳ (`TN_THPT_TOAN_*`, …) |
+| Score policy **config** trên khung | Seed câu / stimulus |
+
+Không `if (subject === 'math')` trong engine — chỉ khác pack.
+
+---
+
+## 6. API & FE (mỏng)
+
+- FE gọi REST (hoặc RPC tương đương) của `backend`; auth qua session/JWT ([ADR-02](./adr/02-auth-and-rbac.md)).
+- Menu / route guard = **permission**, không = role name ([ADR-04](./adr/04-multi-role-permission-ui.md)).
+- Route map màn: BA `13` — không nhân đôi theo Teacher/Student khi cùng `exam.create`.
+
+---
+
+## 7. Ngoài scope bước design này
+
+- Microservices nghiệp vụ, event bus, CQRS nặng  
+- Pixel UI / plan 40 màn  
+- P1 AI import (chỉ chừa chỗ Files + optional `ImportJob` sau)  
+- Màn `/app/org/…`, ExamSession ca/phòng, proctoring ML  
+
+Stack cụ thể (Next/Nest/…): **bước 2** — `stack.md` — sau khi schema/ADR ổn.
+
+---
+
+## 8. Done checklist (bước 1)
+
+- [x] Module list + phụ thuộc + topology compose  
+- [x] Schema / ERD P0 — [`01-domain-schema.md`](./01-domain-schema.md)  
+- [x] ADR-01 … ADR-05  
+- [ ] Team ACK → sang bước 2 `stack.md`
