@@ -10,6 +10,7 @@
 |------|----------|
 | [00-overview.md](./00-overview.md) | Modular monolith + FE riêng + compose infra; module boundaries |
 | [01-domain-schema.md](./01-domain-schema.md) | ERD Mermaid P0 + invariants |
+| [stack.md](./stack.md) | **Bước 2** — tech stack Accepted (Next/Nest/Prisma/compose…) |
 | [diagrams/](./diagrams/) | Draw.io (MCP) — topology, modules, ERD A–D |
 | [adr/](./adr/) | Quyết định cứng |
 
@@ -26,13 +27,15 @@
 ## Topology (tóm tắt)
 
 ```text
-compose: frontend | backend (modular monolith) | postgres | minio
+compose: web | api (modular monolith) | postgres | redis | minio | mailpit(dev) | nginx(prod)
 ```
 
-## Done bước 1
+Chi tiết stack: [`stack.md`](./stack.md).
+
+## Done bước 1–2
 
 - [x] Overview + modules  
 - [x] Schema + Mermaid ERD  
 - [x] Draw.io sheets  
 - [x] ADR 01–05  
-- [ ] Team ACK → bước 2 `stack.md`
+- [x] Bước 2 [`stack.md`](./stack.md) · 2026-12-01

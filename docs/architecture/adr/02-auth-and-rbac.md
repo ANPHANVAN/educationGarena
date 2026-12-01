@@ -6,7 +6,7 @@
 
 ## Decision
 
-1. **Auth:** credential local (email + password) MVP; session cookie **hoặc** JWT access (+ refresh tùy stack bước 2) — chọn một trong `stack.md`, không đổi model quyền.
+1. **Auth:** credential local (email + password) MVP; session cookie **hoặc** JWT access (+ refresh tùy stack bước 2) — **đã chọn trong [`../stack.md`](../stack.md):** cookie httpOnly + session **Redis**; thêm Google OAuth + magic link reset mật khẩu qua mail. Không đổi model quyền.
 2. **Authorization model:**
    - `users` ↔ `roles` **N–N** (`user_roles`)
    - `roles` ↔ `permissions` **N–N** (`role_permissions`)
@@ -19,7 +19,7 @@
 - (+) Gán nhiều role / đổi quyền không đổi code UI.  
 - (+) HS được `exam.create` dùng cùng engine GV.  
 - (−) Cần bảng seed permission + checklist gắn menu (`13`).  
-- (−) Chưa SSO/OAuth P0 — thêm adapter sau nếu cần.
+- (−) OAuth/mail/reset: chi tiết triển khai theo `stack.md` (Google + Gmail SMTP MVP); model quyền vẫn bảng N–N.
 
 ## Alternatives rejected
 

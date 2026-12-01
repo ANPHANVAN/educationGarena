@@ -20,13 +20,17 @@
 
 ```text
 docker compose
-├── frontend          # SPA/SSR UI — 1 service
-├── backend           # Modular monolith API — 1 service
+├── web               # Next.js UI — 1 service
+├── api               # NestJS modular monolith — 1 service
 ├── postgres          # DB quan hệ
+├── redis             # Session / cache / TTL
 ├── minio             # Object storage (S3 API) — stimulus / media
-├── (optional sau) redis, mailpit, …
-└── network: internal (backend ↔ postgres / minio qua DNS compose)
+├── mailpit           # Dev mail catcher (không dùng prod)
+├── nginx             # Prod TLS + reverse proxy
+└── network: internal (api ↔ postgres / redis / minio qua DNS compose)
 ```
+
+Chi tiết phiên bản image / tool: [`stack.md`](./stack.md).
 
 ```mermaid
 flowchart LR
@@ -35,16 +39,22 @@ flowchart LR
   end
 
   subgraph compose [docker compose]
-    FE[frontend]
-    BE[backend<br/>modular monolith]
+    NX[nginx prod]
+    FE[web]
+    BE[api<br/>modular monolith]
     PG[(postgres)]
+    RD[(redis)]
     S3[minio]
   end
 
-  Browser --> FE
-  Browser --> BE
+  Browser --> NX
+  NX --> FE
+  NX --> BE
+  Browser -.->|dev trực tiếp| FE
+  Browser -.->|dev trực tiếp| BE
   FE -->|API| BE
   BE --> PG
+  BE --> RD
   BE -->|S3 API / Docker DNS| S3
 ```
 
@@ -160,7 +170,7 @@ Không `if (subject === 'math')` trong engine — chỉ khác pack.
 
 ## 6. API & FE (mỏng)
 
-- FE gọi REST (hoặc RPC tương đương) của `backend`; auth qua session/JWT ([ADR-02](./adr/02-auth-and-rbac.md)).
+- FE gọi REST của `api`; auth cookie session Redis ([ADR-02](./adr/02-auth-and-rbac.md), chi tiết [`stack.md`](./stack.md)).
 - Menu / route guard = **permission**, không = role name ([ADR-04](./adr/04-multi-role-permission-ui.md)).
 - Route map màn: BA `13` — không nhân đôi theo Teacher/Student khi cùng `exam.create`.
 
@@ -173,7 +183,7 @@ Không `if (subject === 'math')` trong engine — chỉ khác pack.
 - P1 AI import (chỉ chừa chỗ Files + optional `ImportJob` sau)  
 - Màn `/app/org/…`, ExamSession ca/phòng, proctoring ML  
 
-Stack cụ thể (Next/Nest/…): **bước 2** — `stack.md` — sau khi schema/ADR ổn.
+Stack cụ thể: **bước 2 xong** — [`stack.md`](./stack.md) · 2026-12-01.
 
 ---
 
@@ -182,4 +192,4 @@ Stack cụ thể (Next/Nest/…): **bước 2** — `stack.md` — sau khi schem
 - [x] Module list + phụ thuộc + topology compose  
 - [x] Schema / ERD P0 — [`01-domain-schema.md`](./01-domain-schema.md)  
 - [x] ADR-01 … ADR-05  
-- [ ] Team ACK → sang bước 2 `stack.md`
+- [x] Team ACK → [`stack.md`](./stack.md)
