@@ -1,0 +1,22 @@
+services:
+  postgres:
+    ports:
+      # Host 5433 avoids clash with a local Postgres already on 5432.
+      - '5433:5432'
+
+  redis:
+    ports:
+      - '6379:6379'
+
+  minio:
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+
+  mailpit:
+    ports:
+      - '8025:8025'
+      - '1025:1025'
+
+  # Optional: run apps in compose later with bind mounts.
+  # Default init DX: infra via compose + `pnpm dev` on host.

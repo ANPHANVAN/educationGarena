@@ -79,12 +79,12 @@ Nguyên tắc: stack team + agent ship nhanh, không “đúng enterprise”.
 
 Scaffold, **không** code hết feature:
 
-- [ ] App / monorepo theo stack đã chọn  
-- [ ] Lint, format, `.env.example`, CI tối thiểu  
-- [ ] Migration: vài bảng Taxonomy (+ Role/Permission stub)  
-- [ ] Auth stub + route `/app` (Home)  
-- [ ] Seed Subject / Topic Toán mỏng từ `10`  
-- [ ] `README` — clone → run → login dummy  
+- [x] App / monorepo theo stack đã chọn  
+- [x] Lint, format, `.env.example`, CI tối thiểu  
+- [x] Migration: vài bảng Taxonomy (+ Role/Permission stub)  
+- [x] Auth stub + route `/app` (Home)  
+- [x] Seed Subject / Topic Toán mỏng từ `10`  
+- [x] `README` — clone → run → login dummy  
 
 **Done khi:** môi trường local chạy được end-to-end tối thiểu.
 
@@ -156,7 +156,8 @@ Mỗi slice file: Status, link BA, **Done khi** (5–8 bullet), Ngoài scope, Ta
 - [x] **Bước 0** — BA chốt v1.0-freeze  
 - [x] **Bước 1** — `docs/architecture/` (overview + schema + ADR + draw.io/mermaid) · 2026-11-24  
 - [x] **Bước 2** — [`stack.md`](../architecture/stack.md) · 2026-12-01  
-- [ ] **Bước 3** — Init source chạy được  
+- [x] **Bước 3** — Init source chạy được · 2026-12-01  
+
 - [ ] **Bước 4** — `docs/plan/` M0–M3 + slice đầu  
 - [ ] **Đang code** — slice đầu tiên (thường M0 hoặc Auth)
 

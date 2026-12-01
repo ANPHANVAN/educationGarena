@@ -84,7 +84,7 @@ exam/ · delivery/ · result/ · files/ · entitlement/
 | Mục | Chọn |
 |-----|------|
 | Framework | NestJS |
-| API | REST (+ OpenAPI từ Nest khi init) |
+| API | REST (OpenAPI/Swagger thêm sau — Nest ESM + swagger chưa ổn ngày 1) |
 | ORM | Prisma · PostgreSQL (`jsonb` snapshot, feature_flags) |
 | Files | Module Files → S3 API MinIO |
 | Validate | Zod (`shared`) + pipe/DTO Nest |
@@ -168,4 +168,5 @@ ESLint + Prettier + engines Node 26.
 - [x] Auth cookie + Redis session + Google OAuth + magic link mail  
 - [x] Compose dev/prod · Nginx · Redis · MinIO · Mailpit/Gmail  
 - [x] CI + Vitest  
-- [ ] Sang **bước 3** — init source (scaffold chạy được + seed mỏng)
+- [x] Sang **bước 3** — init source (scaffold chạy được + seed mỏng) · 2026-12-01
+- [ ] Sang **bước 4** — `docs/plan/` M0–M3 + slice đầu
