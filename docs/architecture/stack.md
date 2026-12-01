@@ -84,7 +84,7 @@ exam/ · delivery/ · result/ · files/ · entitlement/
 | Mục | Chọn |
 |-----|------|
 | Framework | NestJS |
-| API | REST (OpenAPI/Swagger thêm sau — Nest ESM + swagger chưa ổn ngày 1) |
+| API | REST + **Swagger UI** (`@nestjs/swagger` v12 ESM) tại `/api/docs` |
 | ORM | Prisma · PostgreSQL (`jsonb` snapshot, feature_flags) |
 | Files | Module Files → S3 API MinIO |
 | Validate | Zod (`shared`) + pipe/DTO Nest |

@@ -31,7 +31,8 @@ pnpm dev
 |---------|-----|
 | Web | http://localhost:3000 |
 | API | http://localhost:3001/api |
-| Swagger | http://localhost:3001/api/docs |
+| Swagger UI | http://localhost:3001/api/docs |
+| OpenAPI JSON | http://localhost:3001/api/docs-json |
 | Mailpit | http://localhost:8025 |
 | MinIO (optional) | `docker compose --profile files -f compose.yaml -f compose.dev.yaml up -d minio` → :9000 / :9001 |
 
