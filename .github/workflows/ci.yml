@@ -26,5 +26,8 @@ jobs:
       - name: Build shared
         run: pnpm --filter @educational-arena/shared build
 
+      - name: Generate Prisma Client
+        run: pnpm --filter @educational-arena/api exec prisma generate
+
       - name: Typecheck / lint / test
         run: pnpm lint && pnpm typecheck && pnpm test

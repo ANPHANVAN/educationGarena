@@ -1,8 +1,22 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import * as argon2 from 'argon2';
 import type { LoginInput, SessionUser } from '@educational-arena/shared';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { SessionService } from '../session.service.js';
+
+const userAuthInclude = {
+  roles: {
+    include: {
+      role: {
+        include: {
+          permissions: { include: { permission: true } },
+        },
+      },
+    },
+  },
+  userPermissions: { include: { permission: true } },
+} satisfies Prisma.UserInclude;
 
 @Injectable()
 export class AuthService {
@@ -14,18 +28,7 @@ export class AuthService {
   async login(input: LoginInput): Promise<{ sessionId: string; user: SessionUser }> {
     const user = await this.prisma.user.findUnique({
       where: { email: input.email.toLowerCase() },
-      include: {
-        roles: {
-          include: {
-            role: {
-              include: {
-                permissions: { include: { permission: true } },
-              },
-            },
-          },
-        },
-        userPermissions: { include: { permission: true } },
-      },
+      include: userAuthInclude,
     });
 
     if (!user) {
