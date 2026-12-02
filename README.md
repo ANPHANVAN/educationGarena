@@ -51,6 +51,19 @@ packages/shared   Zod schemas + permission codes
 
 Import rules: `web` → `shared`, `api` → `shared`, `web` ⟷ `api` only via HTTP.
 
+## Docs (bắt buộc trước khi code feature)
+
+| Doc | Nội dung |
+|-----|----------|
+| [`docs/plan/README.md`](docs/plan/README.md) | Milestone đang làm + slices |
+| [`docs/plan/engineering-bar.md`](docs/plan/engineering-bar.md) | DIP, pattern disclose, cấu hình |
+| [`docs/architecture/coding-conventions.md`](docs/architecture/coding-conventions.md) | Quy ước Nest-flat |
+| [`docs/architecture/module-anatomy.md`](docs/architecture/module-anatomy.md) | Cấu trúc module |
+| [`docs/BA/BA chốt/`](docs/BA/BA%20chốt/00-Muc-luc.md) | SoT nghiệp vụ |
+
+**Hiện tại:** M0 Platform kernel — slice [`M0.1`](docs/plan/slices/M0.1-structure-boundaries.md).  
+**Gate:** M1 Schema v2 + Audit phải **Approved** trước Bank/Exam.
+
 ## Scripts
 
 ```bash

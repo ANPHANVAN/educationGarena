@@ -25,7 +25,7 @@ Nguyên tắc: stack team 2 + agent ship nhanh; **không** microservice nghiệp
 | Proxy prod | **Nginx** (TLS + reverse proxy) |
 | Deploy | `compose.yaml` + `compose.dev.yaml` / `compose.prod.yaml` |
 | CI | **GitHub Actions** |
-| Test | **Vitest** sớm (kể cả backend unit) · Playwright khi có CBT (M3) |
+| Test | **Vitest** sớm (kể cả backend unit) · Playwright khi có CBT (**M5**) |
 
 ---
 
@@ -158,15 +158,15 @@ ESLint + Prettier + engines Node 26.
 - Casbin/OPA, tRPC/BFF sớm  
 - Ant Design / MUI song song shadcn  
 - ESP (Resend/SES) bắt buộc ngày 1 — đổi sau qua `MailService`  
-- Playwright E2E trước khi có CBT  
+- Playwright E2E trước khi có CBT (**M5**)  
 
 ---
 
 ## 9. Done bước 2
 
 - [x] Repo / runtime / FE / BE / ORM  
-- [x] Auth cookie + Redis session + Google OAuth + magic link mail  
+- [x] Auth cookie + Redis session + Google OAuth + magic link mail *(chọn stack; **implement M2**)*  
 - [x] Compose dev/prod · Nginx · Redis · MinIO · Mailpit/Gmail  
 - [x] CI + Vitest  
 - [x] Sang **bước 3** — init source (scaffold chạy được + seed mỏng) · 2026-12-01
-- [ ] Sang **bước 4** — `docs/plan/` M0–M3 + slice đầu
+- [x] Sang **bước 4** — [`../plan/`](../plan/README.md) · 2026-12-02

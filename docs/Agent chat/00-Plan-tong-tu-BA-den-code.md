@@ -17,7 +17,7 @@ Tech stack khớp design + team (bước 2)
     ↓
 Init source — chạy được, seed mỏng (bước 3)
     ↓
-Plan slices M0→M3 trong docs/plan/ (bước 4)
+Plan milestones M0→M5 (+M6 P1) trong docs/plan/ (bước 4)
     ↓
 Code liên tục — 1 slice doing / PR nhỏ
 ```
@@ -90,64 +90,47 @@ Scaffold, **không** code hết feature:
 
 ---
 
-## Bước 4 — Plan triển khai trong source (1 ngày)
+## Bước 4 — Plan triển khai trong source *(done 2026-12-02)*
 
-Tạo `docs/plan/` (agent-friendly):
+SoT chi tiết: [`../plan/README.md`](../plan/README.md) · bar: [`../plan/engineering-bar.md`](../plan/engineering-bar.md).
 
 ```text
 docs/plan/
-  README.md                 ← milestone hiện tại + status
-  milestones/
-    M0-skeleton.md
-    M1-bank.md
-    M2-exam-builder.md
-    M3-delivery-cbt.md
-  slices/                   ← chỉ slice đang / sắp làm
+  README.md
+  engineering-bar.md          ← DIP, pattern disclose, settings vs constants
+  milestones/ M0…M5
+  slices/                     ← doing + sắp làm
 ```
 
-### Milestone (demo được)
+### Milestone (engineering-first, rồi dọc UI+API)
 
-| Mốc | Mục tiêu | Phụ thuộc BA |
-|-----|----------|--------------|
-| **M0** Skeleton | Auth, home, master data, seed, RBAC stub | `13` tài khoản; `04` |
-| **M1** Bank | DS/form câu + stimulus + ownership + tồn kho + review | `05`, `13` §3.2 |
-| **M2** Tạo đề | Template → khung → COARSE/FINE → sinh → đặc tả → validate → khóa → kho | `03`, `09`, `13` §3.3 + §7 |
-| **M3** Giao & thi | Delivery, link/kỳ, lớp, lobby, CBT, nộp, kết quả, lịch sử | `13` §3.4 |
-| **M4** P1 | Inbox, export, báo cáo, luyện, variants, **AI parse API key user**, paywall thô… | `06` P1 |
-| Sau | Billing UI, QR, org UI… | `13` §4, §8 |
+| Mốc | Mục tiêu |
+|-----|----------|
+| **M0** Platform kernel | Nest-flat + DIP, config/logger/errors/settings, tx/clock, Taxonomy mẫu, shells, README |
+| **M1** Schema v2 + Audit | ERD đủ 3 phase; human gate; AuditPort ghi DB |
+| **M2** Identity shell | Auth email/password + Google OAuth + magic link · Legal/Home/RBAC dọc |
+| **M3** Bank | Formats → stimulus → inventory |
+| **M4** Exam pipeline | Fixed + matrix → spec → validate → lock |
+| **M5** Delivery + CBT | Link → lobby → CBT → score → history |
+| **M6** P1 | Sau khi khép `06` §8 |
 
-### Slice P0 gợi ý (không tách 40 màn)
+### Tracking
 
-1. Auth + Legal  
-2. Home hub  
-3. Master + seed  
-4. Bank + form + stimulus  
-5. Tồn kho  
-6. Review queue  
-7. Tạo đề matrix  
-8. Tạo đề fixed (picker)  
-9. Đặc tả → khóa → kho  
-10. Delivery + share  
-11. Lớp + kỳ  
-12. CBT E2E  
-
-Mỗi slice file: Status, link BA, **Done khi** (5–8 bullet), Ngoài scope, Tasks (3–6 item / 0.5–1 ngày).
-
-### Tracking (team nhỏ + agent)
-
-- Checkbox markdown trong `docs/plan/` + PR  
-- 1 slice = `Status: doing`; không mở slice mới nếu chưa demo được (trừ nền tảng song song)  
-- Issues GitHub optional (1 issue = 1 slice)
+- Checkbox trong `docs/plan/` + PR  
+- 1 slice `doing`; **Design Pattern → báo user trước**  
+- Schema feature: chỉ sau M1 Approved  
+- Slice chi tiết M3–M5: cắt lại sau M1 (milestone hiện = outline) |
 
 ---
 
 ## Nhịp làm liên tục sau bước 4
 
-1. Chọn 1 milestone, 1 slice `doing`  
-2. Agent/dev làm theo tasks → PR nhỏ  
-3. Cuối slice: chạy checklist “Done khi” (+ `13` §7 nếu liên quan)  
+1. Chọn 1 milestone, 1 slice `doing` (đang: M0)  
+2. Agent/dev làm theo tasks → PR nhỏ; **pattern mới → báo user**  
+3. Cuối slice: checklist “Done khi” (+ `13` §7 nếu liên quan)  
 4. Tick slice → cập nhật `docs/plan/README.md` → slice kế  
-5. Mỗi 1–2 tuần: so `06` MVP — chưa khép GV→HS thì **không** nhảy P1/M4
+5. **M1 Approved** trước mọi Bank/Exam  
+6. Mỗi 1–2 tuần: so `06` MVP — chưa khép GV→HS thì **không** nhảy P1/M6
 
 ---
 
@@ -158,8 +141,9 @@ Mỗi slice file: Status, link BA, **Done khi** (5–8 bullet), Ngoài scope, Ta
 - [x] **Bước 2** — [`stack.md`](../architecture/stack.md) · 2026-12-01  
 - [x] **Bước 3** — Init source chạy được · 2026-12-01  
 
-- [ ] **Bước 4** — `docs/plan/` M0–M3 + slice đầu  
-- [ ] **Đang code** — slice đầu tiên (thường M0 hoặc Auth)
+- [x] **Bước 4** — [`docs/plan/`](../plan/README.md) M0–M5 + engineering bar · 2026-12-02  
+  - M0 Platform kernel → M1 Schema v2+Audit (human gate) → M2…M5 dọc UI+API  
+- [ ] **Đang code** — slice [`M0.1-structure-boundaries`](../plan/slices/M0.1-structure-boundaries.md)
 
 ---
 

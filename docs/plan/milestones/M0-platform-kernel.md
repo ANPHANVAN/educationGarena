@@ -1,0 +1,67 @@
+# M0 — Platform & architecture kernel
+
+> **Status:** doing · 2026-12-02  
+> Mục tiêu: nền kỹ thuật đủ để phát triển dài hạn; **chưa** schema domain P0 đầy đủ (đó là M1).
+
+SoT bar: [`../engineering-bar.md`](../engineering-bar.md) · Anatomy: [`../../architecture/module-anatomy.md`](../../architecture/module-anatomy.md)
+
+---
+
+## Mục tiêu
+
+Scaffold hiện tại (auth stub + taxonomy đọc + seed) **không** đủ bar. M0 hoàn thiện:
+
+- Source structure Nest-flat + DIP  
+- Config env validation + App settings port (dynamic)  
+- Logger DI (`LoggerService`)  
+- Error handling thống nhất  
+- Formatter/linter + boundary rules  
+- Git conventions (ghi trong plan/README engineering)  
+- DB lifecycle + ORM migration quy ước  
+- TransactionPort  
+- Repository convention  
+- ClockPort  
+- Module mẫu **Taxonomy**  
+- Ports stub: Mail, Storage  
+- Shell modules nghiệp vụ  
+- Test logic quan trọng của kernel  
+- README cập nhật đủ tài liệu vận hành + convention  
+
+**Không thuộc M0:** redesign toàn bộ ERD P0 (M1); Bank/Exam UI; Pino; Observe bắt buộc; Playwright.
+
+---
+
+## Done khi (mốc)
+
+- [ ] Cây thư mục `platform/` + `modules/*` đúng anatomy; ESLint cấm web↔api và hướng cấm service→prisma  
+- [ ] Boot **fail** nếu env thiếu/invalid (Zod)  
+- [ ] Logger qua DI; không còn `console.log` trong `apps/api/src` (trừ cho phép có chủ đích đã xóa)  
+- [ ] Global exception filter + error codes `shared`  
+- [ ] `ClockPort` + SystemClock; test dùng FakeClock  
+- [ ] `TransactionPort` + Prisma adapter; lifecycle Prisma connect/disconnect + shutdown hooks  
+- [ ] `AppSettingsPort` + bảng `app_settings` (migration M0.2) + seed defaults  
+- [ ] Taxonomy refactored: service không Prisma; test fake repo green  
+- [ ] Shell modules: bank, blueprint, exam, delivery, result, files, entitlement, settings  
+- [ ] MailPort + StoragePort có impl dev (console/Mailpit / MinIO hoặc no-op có log)  
+- [ ] README root: architecture pointer, commands, env, migration, link plan + conventions  
+- [ ] CI lint + tsc + vitest kernel/taxonomy vẫn chạy  
+
+---
+
+## Slices
+
+| Slice | Doc | Status |
+|-------|-----|--------|
+| M0.1 Structure + boundaries + git/readme pointers | [`../slices/M0.1-structure-boundaries.md`](../slices/M0.1-structure-boundaries.md) | **doing** |
+| M0.2 Config, Logger, Errors, Settings port | [`../slices/M0.2-config-logger-errors-settings.md`](../slices/M0.2-config-logger-errors-settings.md) | todo |
+| M0.3 Database lifecycle, TransactionPort, ClockPort | [`../slices/M0.3-database-tx-clock.md`](../slices/M0.3-database-tx-clock.md) | todo |
+| M0.4 Taxonomy module mẫu + tests | [`../slices/M0.4-taxonomy-sample-module.md`](../slices/M0.4-taxonomy-sample-module.md) | todo |
+| M0.5 Shells + Mail/Storage ports + README Done | [`../slices/M0.5-shells-ports-readme.md`](../slices/M0.5-shells-ports-readme.md) | todo |
+
+---
+
+## Phụ thuộc / ghi chú
+
+- Giữ hành vi login + `/app` taxonomy **không regress** sau refactor.  
+- Pattern mới trong M0 (Adapter/Repository/UoW) = whitelist; vẫn **disclose** trong PR nếu thêm Strategy/Factory.  
+- Schema identity/taxonomy hiện tại giữ để app chạy trong M0; **không** coi là schema v2 — M1 sẽ **thay** (stub demo thiếu nhiều).

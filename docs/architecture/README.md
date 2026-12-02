@@ -11,8 +11,11 @@
 | [00-overview.md](./00-overview.md) | Modular monolith + FE riêng + compose infra; module boundaries |
 | [01-domain-schema.md](./01-domain-schema.md) | ERD Mermaid P0 + invariants |
 | [stack.md](./stack.md) | **Bước 2** — tech stack Accepted (Next/Nest/Prisma/compose…) |
+| [coding-conventions.md](./coding-conventions.md) | Nest-flat + DIP, cấm hard-code, migration, errors |
+| [module-anatomy.md](./module-anatomy.md) | Cấu trúc module + DI wiring; mẫu Taxonomy |
 | [diagrams/](./diagrams/) | Draw.io (MCP) — topology, modules, ERD A–D |
 | [adr/](./adr/) | Quyết định cứng |
+| [../plan/](../plan/README.md) | **Bước 4** — milestone M0–M5 + engineering bar |
 
 ## ADR
 

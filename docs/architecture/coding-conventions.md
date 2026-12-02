@@ -1,0 +1,84 @@
+# Coding conventions
+
+> **Status:** Accepted · 2026-12-02  
+> Bar: [`../plan/engineering-bar.md`](../plan/engineering-bar.md) · Anatomy: [`module-anatomy.md`](./module-anatomy.md)
+
+Áp dụng cho `apps/api`, `apps/web`, `packages/shared`. Agent đọc trước khi sửa code.
+
+---
+
+## Nest API — flat + DIP
+
+- Mỗi bounded context = Nest **module** dưới `src/modules/<name>/` (platform kernel: `src/platform/`).  
+- **Controller** chỉ HTTP: parse/validate input, gọi service, map status.  
+- **Service** chứa orchestration/use-case; chỉ phụ thuộc **ports** + `shared`.  
+- **Ports** = interface TypeScript (repository, store, clock, settings, audit, mail, storage, uow).  
+- **Persistence / infra** = class implement port; wire trong `*.module.ts` (`provide` / `useClass`).  
+- Không bắt buộc thư mục `domain/application/adapters` kiểu hexagonal đầy đủ.
+
+### Cấm trong service nghiệp vụ
+
+```ts
+// ❌
+constructor(private prisma: PrismaService) {}
+process.env.SESSION_TTL
+console.log(...)
+if (user.roles.includes('teacher')) { ... }
+
+// ✅
+constructor(
+  private readonly topics: TopicRepository,
+  private readonly clock: ClockPort,
+  private readonly settings: AppSettingsPort,
+  @Inject(LOGGER) private readonly logger: LoggerService,
+) {}
+```
+
+Authorize bằng **permission codes** (`PERMISSIONS.*`), không so role name (ADR-04).
+
+---
+
+## Shared package
+
+- `packages/shared`: constants, Zod schemas, error codes, DTO types dùng chung.  
+- Không import Nest/React/Prisma.  
+- Mọi status/format/action audit mới → thêm constant trước khi hard-code string.
+
+---
+
+## Web (Next.js)
+
+- Gọi API qua client tập trung (`lib/api` hoặc tương đương); credentials cookie.  
+- Config public qua env `NEXT_PUBLIC_*` một chỗ.  
+- Menu/route guard theo **permissions** từ `/auth/me`, không fork `/teacher/...` vs `/student/...`.
+
+---
+
+## Errors
+
+- Ném `AppError` (code từ shared) trong service.  
+- Global filter → HTTP body thống nhất; log unexpected một lần.  
+- Không `catch` chỉ để log rồi rethrow không thêm ngữ cảnh.
+
+---
+
+## Data & migrations
+
+- Schema thay đổi = Prisma **migration** (không coi `db push` là quy trình chính).  
+- Transaction đa bước qua `TransactionPort` / Unit of Work — không mở `$transaction` rải service (trừ adapter).  
+- Thời gian nghiệp vụ qua `ClockPort.now()` — không `new Date()` trong rule cần test freeze.
+
+---
+
+## Lint / format
+
+- Prettier + ESLint (và oxlint nếu đã bật trong api).  
+- CI fail khi lint/tsc/test fail.  
+- Rule hướng tới: no-console trong `src/`; no-restricted-imports web↔api và service→prisma.
+
+---
+
+## Comments & docs
+
+- Không comment narrating. Comment chỉ invariant / quyết định không rõ từ code.  
+- Feature mới: cập nhật Swagger tags; slice Done khi trong `docs/plan/`.
