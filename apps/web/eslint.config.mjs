@@ -13,6 +13,29 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@educational-arena/api",
+              message:
+                "web must not import api source; call the API over HTTP",
+            },
+          ],
+          patterns: [
+            {
+              group: ["**/apps/api/**", "@educational-arena/api/**"],
+              message:
+                "web must not import api source; call the API over HTTP",
+            },
+          ],
+        },
+      ],
+    },
+  },
 ]);
 
 export default eslintConfig;

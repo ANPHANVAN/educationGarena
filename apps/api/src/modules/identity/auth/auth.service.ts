@@ -2,7 +2,7 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import * as argon2 from 'argon2';
 import type { LoginInput, SessionUser } from '@educational-arena/shared';
-import { PrismaService } from '../../prisma/prisma.service.js';
+import { PrismaService } from '../../../platform/database/prisma.service.js';
 import { SessionService } from '../session.service.js';
 
 const userAuthInclude = {

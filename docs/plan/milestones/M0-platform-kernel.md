@@ -52,8 +52,8 @@ Scaffold hiện tại (auth stub + taxonomy đọc + seed) **không** đủ bar.
 
 | Slice | Doc | Status |
 |-------|-----|--------|
-| M0.1 Structure + boundaries + git/readme pointers | [`../slices/M0.1-structure-boundaries.md`](../slices/M0.1-structure-boundaries.md) | **doing** |
-| M0.2 Config, Logger, Errors, Settings port | [`../slices/M0.2-config-logger-errors-settings.md`](../slices/M0.2-config-logger-errors-settings.md) | todo |
+| M0.1 Structure + boundaries + git/readme pointers | [`../slices/M0.1-structure-boundaries.md`](../slices/M0.1-structure-boundaries.md) | **done** |
+| M0.2 Config, Logger, Errors, Settings port | [`../slices/M0.2-config-logger-errors-settings.md`](../slices/M0.2-config-logger-errors-settings.md) | **doing** |
 | M0.3 Database lifecycle, TransactionPort, ClockPort | [`../slices/M0.3-database-tx-clock.md`](../slices/M0.3-database-tx-clock.md) | todo |
 | M0.4 Taxonomy module mẫu + tests | [`../slices/M0.4-taxonomy-sample-module.md`](../slices/M0.4-taxonomy-sample-module.md) | todo |
 | M0.5 Shells + Mail/Storage ports + README Done | [`../slices/M0.5-shells-ports-readme.md`](../slices/M0.5-shells-ports-readme.md) | todo |

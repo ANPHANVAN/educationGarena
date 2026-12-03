@@ -2,7 +2,24 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "rules": {
     "typescript/no-explicit-any": "off",
-    "typescript/no-floating-promises": "error"
+    "typescript/no-floating-promises": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "@educational-arena/web",
+            "message": "api must not import web source; expose HTTP endpoints instead"
+          }
+        ],
+        "patterns": [
+          {
+            "group": ["**/apps/web/**", "@educational-arena/web/**"],
+            "message": "api must not import web source; expose HTTP endpoints instead"
+          }
+        ]
+      }
+    ]
   },
   "env": {
     "node": true

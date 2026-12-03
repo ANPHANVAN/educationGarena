@@ -14,8 +14,8 @@
 | | |
 |--|--|
 | **Milestone** | **M0 — Platform kernel** |
-| **Slice doing** | [`slices/M0.1-structure-boundaries.md`](./slices/M0.1-structure-boundaries.md) |
-| **Next** | M0.2 Config / Logger / Errors / Settings ports |
+| **Slice doing** | [`slices/M0.2-config-logger-errors-settings.md`](./slices/M0.2-config-logger-errors-settings.md) |
+| **Next** | M0.3 Database lifecycle / TransactionPort / ClockPort |
 
 ---
 
