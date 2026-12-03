@@ -1,7 +1,12 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import * as argon2 from 'argon2';
-import type { LoginInput, SessionUser } from '@educational-arena/shared';
+import {
+  AppError,
+  ERROR_CODES,
+  type LoginInput,
+  type SessionUser,
+} from '@educational-arena/shared';
 import { PrismaService } from '../../../platform/database/prisma.service.js';
 import { SessionService } from '../session.service.js';
 
@@ -32,12 +37,20 @@ export class AuthService {
     });
 
     if (!user) {
-      throw new UnauthorizedException('Invalid credentials');
+      throw new AppError(
+        ERROR_CODES.AUTH_INVALID_CREDENTIALS,
+        'Invalid credentials',
+        401,
+      );
     }
 
     const ok = await argon2.verify(user.passwordHash, input.password);
     if (!ok) {
-      throw new UnauthorizedException('Invalid credentials');
+      throw new AppError(
+        ERROR_CODES.AUTH_INVALID_CREDENTIALS,
+        'Invalid credentials',
+        401,
+      );
     }
 
     const roleCodes = user.roles.map((ur) => ur.role.code);

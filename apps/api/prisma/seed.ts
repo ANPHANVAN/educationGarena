@@ -1,10 +1,22 @@
 import { PrismaClient } from '@prisma/client';
 import * as argon2 from 'argon2';
-import { PERMISSIONS, ROLE_CODES } from '@educational-arena/shared';
+import {
+  APP_SETTING_DEFAULTS,
+  PERMISSIONS,
+  ROLE_CODES,
+} from '@educational-arena/shared';
 
 const prisma = new PrismaClient();
 
 async function main() {
+  for (const [key, value] of Object.entries(APP_SETTING_DEFAULTS)) {
+    await prisma.appSetting.upsert({
+      where: { key },
+      update: {},
+      create: { key, value },
+    });
+  }
+
   const permissionCodes = Object.values(PERMISSIONS);
   for (const code of permissionCodes) {
     await prisma.permission.upsert({

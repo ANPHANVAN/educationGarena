@@ -1,7 +1,9 @@
 import { Injectable, OnModuleDestroy } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { randomUUID } from 'node:crypto';
 import { Redis } from 'ioredis';
 import type { SessionUser } from '@educational-arena/shared';
+import type { EnvConfig } from '../../platform/config/env.schema.js';
 
 const SESSION_PREFIX = 'session:';
 
@@ -10,10 +12,10 @@ export class SessionService implements OnModuleDestroy {
   private readonly redis: Redis;
   private readonly ttlSeconds: number;
 
-  constructor() {
-    const url = process.env.REDIS_URL ?? 'redis://localhost:6379';
+  constructor(config: ConfigService<EnvConfig, true>) {
+    const url = config.get('REDIS_URL', { infer: true });
     this.redis = new Redis(url, { maxRetriesPerRequest: 2, lazyConnect: true });
-    this.ttlSeconds = Number(process.env.SESSION_TTL_SECONDS ?? 60 * 60 * 24 * 7);
+    this.ttlSeconds = config.get('SESSION_TTL_SECONDS', { infer: true });
   }
 
   async onModuleDestroy() {

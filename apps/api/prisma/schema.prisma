@@ -100,3 +100,11 @@ model Topic {
   @@unique([subjectId, code])
   @@map("topics")
 }
+
+model AppSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("app_settings")
+}

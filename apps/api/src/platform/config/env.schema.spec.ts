@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest';
+import { envSchema, validateEnv } from './env.schema.js';
+
+const validEnv = {
+  NODE_ENV: 'development',
+  WEB_ORIGIN: 'http://localhost:3000',
+  API_PORT: '3001',
+  DATABASE_URL: 'postgresql://arena:arena@localhost:5433/educational_arena',
+  REDIS_URL: 'redis://localhost:6379',
+  SESSION_COOKIE_NAME: 'ea_session',
+  SESSION_TTL_SECONDS: '604800',
+  SESSION_SECRET: 'dev-change-me',
+};
+
+describe('envSchema', () => {
+  it('accepts a complete env and coerces numbers', () => {
+    const parsed = envSchema.parse(validEnv);
+    expect(parsed.API_PORT).toBe(3001);
+    expect(parsed.SESSION_TTL_SECONDS).toBe(604800);
+  });
+
+  it('rejects missing DATABASE_URL', () => {
+    const { DATABASE_URL: _, ...rest } = validEnv;
+    expect(() => validateEnv(rest)).toThrow(/DATABASE_URL/);
+  });
+
+  it('rejects missing SESSION_SECRET', () => {
+    const { SESSION_SECRET: _, ...rest } = validEnv;
+    expect(() => validateEnv(rest)).toThrow(/SESSION_SECRET/);
+  });
+
+  it('rejects invalid NODE_ENV', () => {
+    expect(() => validateEnv({ ...validEnv, NODE_ENV: 'staging' })).toThrow(
+      /NODE_ENV/,
+    );
+  });
+});

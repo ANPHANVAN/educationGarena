@@ -5,20 +5,25 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { Reflector } from '@nestjs/core';
 import type { Request } from 'express';
 import type { SessionUser } from '@educational-arena/shared';
+import type { EnvConfig } from '../../../platform/config/env.schema.js';
 import { PERMISSIONS_KEY } from './require-permissions.decorator.js';
 import { SessionService } from '../session.service.js';
 
-const COOKIE_NAME = process.env.SESSION_COOKIE_NAME ?? 'ea_session';
-
 @Injectable()
 export class PermissionGuard implements CanActivate {
+  private readonly cookieName: string;
+
   constructor(
     private readonly reflector: Reflector,
     private readonly sessions: SessionService,
-  ) {}
+    config: ConfigService<EnvConfig, true>,
+  ) {
+    this.cookieName = config.get('SESSION_COOKIE_NAME', { infer: true });
+  }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const required = this.reflector.getAllAndOverride<string[]>(PERMISSIONS_KEY, [
@@ -31,7 +36,7 @@ export class PermissionGuard implements CanActivate {
     }
 
     const req = context.switchToHttp().getRequest<Request & { user?: SessionUser }>();
-    const sessionId = req.cookies?.[COOKIE_NAME] as string | undefined;
+    const sessionId = req.cookies?.[this.cookieName] as string | undefined;
     const user = sessionId ? await this.sessions.get(sessionId) : null;
     if (!user) {
       throw new UnauthorizedException('Not authenticated');
