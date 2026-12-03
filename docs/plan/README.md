@@ -14,8 +14,8 @@
 | | |
 |--|--|
 | **Milestone** | **M0 — Platform kernel** |
-| **Slice doing** | [`slices/M0.4-taxonomy-sample-module.md`](./slices/M0.4-taxonomy-sample-module.md) |
-| **Next** | M0.5 Shells + Mail/Storage ports + README |
+| **Slice doing** | [`slices/M0.5-shells-ports-readme.md`](./slices/M0.5-shells-ports-readme.md) |
+| **Next** | M1 schema v2 sau khi M0 Done |
 
 ---
 

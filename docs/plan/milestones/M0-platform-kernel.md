@@ -42,7 +42,7 @@ Scaffold hiện tại (auth stub + taxonomy đọc + seed) **không** đủ bar.
 - [x] `ClockPort` + SystemClock; test dùng FakeClock  
 - [x] `TransactionPort` + Prisma adapter; lifecycle Prisma connect/disconnect + shutdown hooks  
 - [x] `AppSettingsPort` + bảng `app_settings` (migration M0.2) + seed defaults  
-- [ ] Taxonomy refactored: service không Prisma; test fake repo green  
+- [x] Taxonomy refactored: service không Prisma; test fake repo green  
 - [ ] Shell modules: bank, blueprint, exam, delivery, result, files, entitlement, settings  
 - [ ] MailPort + StoragePort có impl dev (console/Mailpit / MinIO hoặc no-op có log)  
 - [ ] README root: architecture pointer, commands, env, migration, link plan + conventions  
@@ -58,7 +58,7 @@ Scaffold hiện tại (auth stub + taxonomy đọc + seed) **không** đủ bar.
 | M0.2 Config, Logger, Errors, Settings port | [`../slices/M0.2-config-logger-errors-settings.md`](../slices/M0.2-config-logger-errors-settings.md) | **done** |
 | M0.2.5 API `#platform` / `#modules` import aliases | [`../slices/M0.25-api-hash-import-aliases.md`](../slices/M0.25-api-hash-import-aliases.md) | **done** |
 | M0.3 Database lifecycle, TransactionPort, ClockPort | [`../slices/M0.3-database-tx-clock.md`](../slices/M0.3-database-tx-clock.md) | **done** |
-| M0.4 Taxonomy module mẫu + tests | [`../slices/M0.4-taxonomy-sample-module.md`](../slices/M0.4-taxonomy-sample-module.md) | todo |
+| M0.4 Taxonomy module mẫu + tests | [`../slices/M0.4-taxonomy-sample-module.md`](../slices/M0.4-taxonomy-sample-module.md) | **done** |
 | M0.5 Shells + Mail/Storage ports + README Done | [`../slices/M0.5-shells-ports-readme.md`](../slices/M0.5-shells-ports-readme.md) | todo |
 
 ---

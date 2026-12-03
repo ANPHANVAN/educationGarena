@@ -1,18 +1,16 @@
-import { Injectable } from '@nestjs/common';
-import { PrismaService } from '#platform/database/prisma.service.js';
+import { Inject, Injectable } from '@nestjs/common';
+import {
+  TOPIC_REPOSITORY,
+  type TopicRepository,
+} from './ports/topic.repository.js';
 
 @Injectable()
 export class TaxonomyService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    @Inject(TOPIC_REPOSITORY) private readonly topics: TopicRepository,
+  ) {}
 
   listSubjects() {
-    return this.prisma.subject.findMany({
-      orderBy: { code: 'asc' },
-      include: {
-        topics: {
-          orderBy: [{ depth: 'asc' }, { code: 'asc' }],
-        },
-      },
-    });
+    return this.topics.listSubjectsWithTopics();
   }
 }
