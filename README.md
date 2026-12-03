@@ -22,15 +22,25 @@ cp .env.example .env
 cp .env.example apps/api/.env
 
 pnpm --filter @educational-arena/shared build
-pnpm --filter @educational-arena/api exec prisma migrate dev
+pnpm --filter @educational-arena/api prisma:migrate
 pnpm --filter @educational-arena/api prisma:seed
 pnpm dev
 ```
+
+### Database migrations
+
+| Môi trường | Lệnh | Ghi chú |
+|------------|------|---------|
+| Dev | `pnpm --filter @educational-arena/api prisma:migrate` | `prisma migrate dev` — tạo/áp dụng migration, interactive |
+| Deploy / CI | `pnpm --filter @educational-arena/api prisma:migrate:deploy` | `prisma migrate deploy` — chỉ áp dụng đã commit |
+| Không dùng | `prisma db push` | Không phải quy trình chính (trừ prototype throwaway) |
 
 | Service | URL |
 |---------|-----|
 | Web | http://localhost:3000 |
 | API | http://localhost:3001/api |
+| Health (live) | http://localhost:3001/api/health |
+| Ready (DB+Redis) | http://localhost:3001/api/ready |
 | Swagger UI | http://localhost:3001/api/docs |
 | OpenAPI JSON | http://localhost:3001/api/docs-json |
 | Mailpit | http://localhost:8025 |
@@ -63,7 +73,7 @@ Import rules: `web` → `shared`, `api` → `shared`, `web` ⟷ `api` only via H
 | [`docs/architecture/module-anatomy.md`](docs/architecture/module-anatomy.md) | Cấu trúc module |
 | [`docs/BA/BA chốt/`](docs/BA/BA%20chốt/00-Muc-luc.md) | SoT nghiệp vụ |
 
-**Hiện tại:** M0 Platform kernel — slice [`M0.2`](docs/plan/slices/M0.2-config-logger-errors-settings.md).  
+**Hiện tại:** M0 Platform kernel — tiếp [`M0.4`](docs/plan/slices/M0.4-taxonomy-sample-module.md) (M0.3 TransactionPort/Clock/DB lifecycle **done**).  
 **Gate:** M1 Schema v2 + Audit phải **Approved** trước Bank/Exam.
 
 **Git:** Conventional Commits — `feat|fix|chore|docs|refactor|test(scope): …` (chi tiết [`engineering-bar.md`](docs/plan/engineering-bar.md) §8).

@@ -1,16 +1,36 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, ServiceUnavailableException } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { SessionService } from '#modules/identity/session.service.js';
 import { PrismaService } from '../database/prisma.service.js';
 
 @ApiTags('health')
-@Controller('health')
+@Controller()
 export class HealthController {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly sessions: SessionService,
+  ) {}
 
-  @Get()
-  @ApiOperation({ summary: 'Liveness + DB ping' })
-  async check() {
-    await this.prisma.$queryRaw`SELECT 1`;
+  @Get('health')
+  @ApiOperation({ summary: 'Liveness — process up (no dependencies)' })
+  live() {
     return { ok: true, service: 'api' };
+  }
+
+  @Get('ready')
+  @ApiOperation({ summary: 'Readiness — DB + Redis (session hard-dep)' })
+  async ready() {
+    try {
+      await this.prisma.$queryRaw`SELECT 1`;
+      await this.sessions.ping();
+      return { ok: true, service: 'api' };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'dependency check failed';
+      throw new ServiceUnavailableException({
+        ok: false,
+        service: 'api',
+        error: message,
+      });
+    }
   }
 }

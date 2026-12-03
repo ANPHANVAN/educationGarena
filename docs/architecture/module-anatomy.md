@@ -28,9 +28,9 @@ platform/
   config/
   logging/
   errors/
-  database/          # PrismaModule, TransactionPort
-  health/
-  clock/             # ClockPort + SystemClock
+  database/          # PrismaModule, TransactionPort, tx-context (ALS), PrismaTransactionAdapter
+  health/            # GET /health (live), GET /ready (DB + Redis)
+  clock/             # ClockPort + SystemClock (+ FakeClock test helper)
 ```
 
 Cross-cutting nghiệp vụ nền:

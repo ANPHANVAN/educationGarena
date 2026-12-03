@@ -14,6 +14,7 @@ async function bootstrap() {
 
   const config = app.get(ConfigService<EnvConfig, true>);
 
+  app.enableShutdownHooks();
   app.use(cookieParser());
   app.enableCors({
     origin: config.get('WEB_ORIGIN', { infer: true }).split(','),

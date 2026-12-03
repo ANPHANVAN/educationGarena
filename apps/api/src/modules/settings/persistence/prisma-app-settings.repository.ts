@@ -3,7 +3,9 @@ import {
   APP_SETTING_DEFAULTS,
   type AppSettingKey,
 } from '@educational-arena/shared';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '#platform/database/prisma.service.js';
+import { getTx } from '#platform/database/tx-context.js';
 import type { AppSettingsPort } from '../ports/app-settings.port.js';
 
 /**
@@ -13,8 +15,12 @@ import type { AppSettingsPort } from '../ports/app-settings.port.js';
 export class PrismaAppSettingsRepository implements AppSettingsPort {
   constructor(private readonly prisma: PrismaService) {}
 
+  private db(): PrismaService | Prisma.TransactionClient {
+    return getTx() ?? this.prisma;
+  }
+
   async get<T = unknown>(key: string): Promise<T | null> {
-    const row = await this.prisma.appSetting.findUnique({ where: { key } });
+    const row = await this.db().appSetting.findUnique({ where: { key } });
     if (!row) {
       if (key in APP_SETTING_DEFAULTS) {
         return APP_SETTING_DEFAULTS[key as AppSettingKey] as T;

@@ -51,4 +51,12 @@ export class SessionService implements OnModuleDestroy {
     await this.ensureConnected();
     await this.redis.del(`${SESSION_PREFIX}${sessionId}`);
   }
+
+  async ping(): Promise<void> {
+    await this.ensureConnected();
+    const pong = await this.redis.ping();
+    if (pong !== 'PONG') {
+      throw new Error(`Unexpected Redis PING response: ${String(pong)}`);
+    }
+  }
 }

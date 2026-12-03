@@ -14,8 +14,8 @@
 | | |
 |--|--|
 | **Milestone** | **M0 — Platform kernel** |
-| **Slice doing** | [`slices/M0.3-database-tx-clock.md`](./slices/M0.3-database-tx-clock.md) |
-| **Next** | M0.4 Taxonomy module mẫu + tests |
+| **Slice doing** | [`slices/M0.4-taxonomy-sample-module.md`](./slices/M0.4-taxonomy-sample-module.md) |
+| **Next** | M0.5 Shells + Mail/Storage ports + README |
 
 ---
 

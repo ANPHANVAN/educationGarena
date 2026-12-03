@@ -90,8 +90,30 @@ Web vẫn dùng `@/*` → `src/*` (Next). Không import `apps/web` ↔ `apps/api
 ## Data & migrations
 
 - Schema thay đổi = Prisma **migration** (không coi `db push` là quy trình chính).  
-- Transaction đa bước qua `TransactionPort` / Unit of Work — không mở `$transaction` rải service (trừ adapter).  
+  - Dev: `pnpm --filter @educational-arena/api prisma:migrate` → `prisma migrate dev`  
+  - Deploy/CI: `pnpm --filter @educational-arena/api prisma:migrate:deploy` → `prisma migrate deploy`  
 - Thời gian nghiệp vụ qua `ClockPort.now()` — không `new Date()` trong rule cần test freeze.
+
+### TransactionPort (không `$transaction` trong service)
+
+- Atomic multi-write: inject `TRANSACTION_PORT`, gọi **một** `tx.run(...)` ở service orchestration.  
+- Nested `run` **join** tx đang mở (ALS) — service lồng không mở tx mới.  
+- Trong `run`: chỉ DB work ngắn; không HTTP / mail / storage / await user.  
+- Persistence **bắt buộc** lấy client qua `getTx() ?? this.prisma` (thường `private db()`). Gọi `this.prisma.*` trần khi đang trong `run` → write **ngoài** transaction (lạc connection).
+
+```ts
+// ✅ persistence
+private db() {
+  return getTx() ?? this.prisma;
+}
+await this.db().examVersion.update({ … });
+
+// ❌ persistence — bỏ qua tx đang mở
+await this.prisma.examVersion.update({ … });
+
+// ❌ service nghiệp vụ
+await this.prisma.$transaction(async (tx) => { … });
+```
 
 ---
 
