@@ -5,7 +5,7 @@ import { Reflector } from '@nestjs/core';
 import { PermissionGuard } from './permission.guard.js';
 import { PERMISSIONS_KEY } from './require-permissions.decorator.js';
 import type { SessionService } from '../session.service.js';
-import type { EnvConfig } from '../../../platform/config/env.schema.js';
+import type { EnvConfig } from '#platform/config/env.schema.js';
 
 function mockConfig(): ConfigService<EnvConfig, true> {
   return {

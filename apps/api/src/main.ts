@@ -4,8 +4,8 @@ import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module.js';
-import type { EnvConfig } from './platform/config/env.schema.js';
-import { LOGGER } from './platform/logging/logger.token.js';
+import type { EnvConfig } from '#platform/config/env.schema.js';
+import { LOGGER } from '#platform/logging/logger.token.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bufferLogs: true });

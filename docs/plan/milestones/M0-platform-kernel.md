@@ -34,6 +34,8 @@ Scaffold hiện tại (auth stub + taxonomy đọc + seed) **không** đủ bar.
 ## Done khi (mốc)
 
 - [ ] Cây thư mục `platform/` + `modules/*` đúng anatomy; ESLint cấm web↔api và hướng cấm service→prisma  
+- [x] API import aliases `#platform/*` + `#modules/*` (ESM) + conventions  
+
 - [x] Boot **fail** nếu env thiếu/invalid (Zod)  
 - [x] Logger qua DI; không còn `console.log` trong `apps/api/src` (trừ cho phép có chủ đích đã xóa)  
 - [x] Global exception filter + error codes `shared`  
@@ -54,6 +56,7 @@ Scaffold hiện tại (auth stub + taxonomy đọc + seed) **không** đủ bar.
 |-------|-----|--------|
 | M0.1 Structure + boundaries + git/readme pointers | [`../slices/M0.1-structure-boundaries.md`](../slices/M0.1-structure-boundaries.md) | **done** |
 | M0.2 Config, Logger, Errors, Settings port | [`../slices/M0.2-config-logger-errors-settings.md`](../slices/M0.2-config-logger-errors-settings.md) | **done** |
+| M0.2.5 API `#platform` / `#modules` import aliases | [`../slices/M0.25-api-hash-import-aliases.md`](../slices/M0.25-api-hash-import-aliases.md) | **done** |
 | M0.3 Database lifecycle, TransactionPort, ClockPort | [`../slices/M0.3-database-tx-clock.md`](../slices/M0.3-database-tx-clock.md) | **doing** |
 | M0.4 Taxonomy module mẫu + tests | [`../slices/M0.4-taxonomy-sample-module.md`](../slices/M0.4-taxonomy-sample-module.md) | todo |
 | M0.5 Shells + Mail/Storage ports + README Done | [`../slices/M0.5-shells-ports-readme.md`](../slices/M0.5-shells-ports-readme.md) | todo |

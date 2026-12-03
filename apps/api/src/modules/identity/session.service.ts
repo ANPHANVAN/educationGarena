@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { randomUUID } from 'node:crypto';
 import { Redis } from 'ioredis';
 import type { SessionUser } from '@educational-arena/shared';
-import type { EnvConfig } from '../../platform/config/env.schema.js';
+import type { EnvConfig } from '#platform/config/env.schema.js';
 
 const SESSION_PREFIX = 'session:';
 

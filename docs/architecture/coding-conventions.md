@@ -36,6 +36,31 @@ constructor(
 
 Authorize bằng **permission codes** (`PERMISSIONS.*`), không so role name (ADR-04).
 
+### Import aliases (api)
+
+ESM / `nodenext`: dùng Node subpath imports `#…` (không `@/`). Map trong `apps/api/package.json` `imports` + `tsconfig` `paths`. Specifier luôn kèm đuôi `.js`.
+
+| Trường hợp | Cách import |
+|------------|-------------|
+| Cross vào `platform/` | `#platform/...` |
+| Cross vào `modules/<other>/` | `#modules/<other>/...` |
+| Trong cùng `modules/<name>/` hoặc cùng `platform/<area>/` | relative ngắn (`../`, `./`) |
+| Shared monorepo | `@educational-arena/shared` |
+
+```ts
+// ✅ cross-boundary
+import { PrismaService } from '#platform/database/prisma.service.js';
+import { IdentityModule } from '#modules/identity/identity.module.js';
+
+// ✅ nội bộ module
+import { SessionService } from '../session.service.js';
+
+// ❌ deep relative vượt boundary
+import { PrismaService } from '../../../platform/database/prisma.service.js';
+```
+
+Web vẫn dùng `@/*` → `src/*` (Next). Không import `apps/web` ↔ `apps/api`.
+
 ---
 
 ## Shared package

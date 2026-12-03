@@ -9,7 +9,7 @@ import { ConfigService } from '@nestjs/config';
 import { Reflector } from '@nestjs/core';
 import type { Request } from 'express';
 import type { SessionUser } from '@educational-arena/shared';
-import type { EnvConfig } from '../../../platform/config/env.schema.js';
+import type { EnvConfig } from '#platform/config/env.schema.js';
 import { PERMISSIONS_KEY } from './require-permissions.decorator.js';
 import { SessionService } from '../session.service.js';
 

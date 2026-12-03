@@ -4,7 +4,7 @@ import {
   APP_SETTING_KEYS,
 } from '@educational-arena/shared';
 import { PrismaAppSettingsRepository } from './prisma-app-settings.repository.js';
-import type { PrismaService } from '../../../platform/database/prisma.service.js';
+import type { PrismaService } from '#platform/database/prisma.service.js';
 
 describe('PrismaAppSettingsRepository', () => {
   it('returns seeded-style default when row is missing', async () => {

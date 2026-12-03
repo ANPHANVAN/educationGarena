@@ -3,7 +3,7 @@ import {
   APP_SETTING_DEFAULTS,
   type AppSettingKey,
 } from '@educational-arena/shared';
-import { PrismaService } from '../../../platform/database/prisma.service.js';
+import { PrismaService } from '#platform/database/prisma.service.js';
 import type { AppSettingsPort } from '../ports/app-settings.port.js';
 
 /**

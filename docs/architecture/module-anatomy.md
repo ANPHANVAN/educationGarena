@@ -47,7 +47,10 @@ modules/files/       # StoragePort
 ## Wiring DI (ví dụ)
 
 ```ts
+import { IdentityModule } from '#modules/identity/identity.module.js';
+
 @Module({
+  imports: [IdentityModule],
   controllers: [TaxonomyController],
   providers: [
     TaxonomyService,
@@ -57,6 +60,8 @@ modules/files/       # StoragePort
 })
 export class TaxonomyModule {}
 ```
+
+Cross-boundary import dùng `#platform/*` / `#modules/*` (xem coding-conventions). Trong cùng module giữ relative.
 
 Token: `Symbol` hoặc string const/`InjectionToken` rõ ràng; tránh circular barrel trong feature (Nest skill).
 

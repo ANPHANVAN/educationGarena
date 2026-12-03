@@ -11,7 +11,7 @@ import { ConfigService } from '@nestjs/config';
 import { ApiCookieAuth, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Request, Response } from 'express';
 import { loginSchema } from '@educational-arena/shared';
-import type { EnvConfig } from '../../../platform/config/env.schema.js';
+import type { EnvConfig } from '#platform/config/env.schema.js';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './login.dto.js';
 

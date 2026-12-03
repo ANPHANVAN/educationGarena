@@ -7,7 +7,7 @@ import {
   type LoginInput,
   type SessionUser,
 } from '@educational-arena/shared';
-import { PrismaService } from '../../../platform/database/prisma.service.js';
+import { PrismaService } from '#platform/database/prisma.service.js';
 import { SessionService } from '../session.service.js';
 
 const userAuthInclude = {
