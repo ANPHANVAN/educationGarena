@@ -46,6 +46,12 @@ pnpm dev
 | Mailpit | http://localhost:8025 |
 | MinIO (optional) | `docker compose --profile files -f compose.yaml -f compose.dev.yaml up -d minio` → :9000 / :9001 |
 
+### Mail và storage (dev)
+
+API chưa gửi SMTP và chưa gọi MinIO. `MailPort` gắn `ConsoleMailAdapter` (log `to`, `subject`, độ dài body — không log nội dung). `StoragePort` gắn `LoggingStorageAdapter` (log thao tác; `presignGet` trả `log-only://…`).
+
+Mailpit và MinIO trong compose là hạ tầng sẵn cho adapter thật ở M2 (magic link) và M3 (stimulus). Biến `SMTP_*` và `MINIO_*` trong `.env.example` được giữ chỗ; schema boot chưa đọc chúng.
+
 ### Dummy login
 
 - Email: `teacher@demo.local`
@@ -56,8 +62,9 @@ pnpm dev
 ```text
 apps/web                 Next.js App Router
 apps/api                 NestJS modular monolith + Prisma
-  src/platform/          Kernel (database, health, …)
-  src/modules/           Bounded contexts (identity, taxonomy, …)
+  src/platform/          Kernel (config, logging, database, clock, mail, …)
+  src/modules/           identity, taxonomy, settings, files,
+                         bank, blueprint, exam, delivery, result, entitlement
 packages/shared          Zod schemas + permission codes
 ```
 
@@ -73,7 +80,7 @@ Import rules: `web` → `shared`, `api` → `shared`, `web` ⟷ `api` only via H
 | [`docs/architecture/module-anatomy.md`](docs/architecture/module-anatomy.md) | Cấu trúc module |
 | [`docs/BA/BA chốt/`](docs/BA/BA%20chốt/00-Muc-luc.md) | SoT nghiệp vụ |
 
-**Hiện tại:** M0 Platform kernel — tiếp [`M0.4`](docs/plan/slices/M0.4-taxonomy-sample-module.md) (M0.3 TransactionPort/Clock/DB lifecycle **done**).  
+**Hiện tại:** M0 Platform kernel **done**. Tiếp [`M1` Schema v2](docs/plan/milestones/M1-schema-v2.md) (slice M1.1 — ERD + ADR-06, file slice tạo khi bắt đầu).  
 **Gate:** M1 Schema v2 + Audit phải **Approved** trước Bank/Exam.
 
 **Git:** Conventional Commits — `feat|fix|chore|docs|refactor|test(scope): …` (chi tiết [`engineering-bar.md`](docs/plan/engineering-bar.md) §8).

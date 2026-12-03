@@ -1,6 +1,6 @@
 # M0 — Platform & architecture kernel
 
-> **Status:** doing · 2026-12-02  
+> **Status:** done · 2026-12-03  
 > Mục tiêu: nền kỹ thuật đủ để phát triển dài hạn; **chưa** schema domain P0 đầy đủ (đó là M1).
 
 SoT bar: [`../engineering-bar.md`](../engineering-bar.md) · Anatomy: [`../../architecture/module-anatomy.md`](../../architecture/module-anatomy.md)
@@ -33,7 +33,7 @@ Scaffold hiện tại (auth stub + taxonomy đọc + seed) **không** đủ bar.
 
 ## Done khi (mốc)
 
-- [ ] Cây thư mục `platform/` + `modules/*` đúng anatomy; ESLint cấm web↔api và hướng cấm service→prisma  
+- [x] Cây thư mục `platform/` + `modules/*` đúng anatomy; ESLint cấm web↔api và hướng cấm service→prisma  
 - [x] API import aliases `#platform/*` + `#modules/*` (ESM) + conventions  
 
 - [x] Boot **fail** nếu env thiếu/invalid (Zod)  
@@ -43,10 +43,10 @@ Scaffold hiện tại (auth stub + taxonomy đọc + seed) **không** đủ bar.
 - [x] `TransactionPort` + Prisma adapter; lifecycle Prisma connect/disconnect + shutdown hooks  
 - [x] `AppSettingsPort` + bảng `app_settings` (migration M0.2) + seed defaults  
 - [x] Taxonomy refactored: service không Prisma; test fake repo green  
-- [ ] Shell modules: bank, blueprint, exam, delivery, result, files, entitlement, settings  
-- [ ] MailPort + StoragePort có impl dev (console/Mailpit / MinIO hoặc no-op có log)  
-- [ ] README root: architecture pointer, commands, env, migration, link plan + conventions  
-- [ ] CI lint + tsc + vitest kernel/taxonomy vẫn chạy  
+- [x] Shell modules: bank, blueprint, exam, delivery, result, files, entitlement, settings  
+- [x] MailPort + StoragePort có impl dev (console/Mailpit / MinIO hoặc no-op có log)  
+- [x] README root: architecture pointer, commands, env, migration, link plan + conventions  
+- [x] CI lint + tsc + vitest kernel/taxonomy vẫn chạy  
 
 ---
 
@@ -59,7 +59,7 @@ Scaffold hiện tại (auth stub + taxonomy đọc + seed) **không** đủ bar.
 | M0.2.5 API `#platform` / `#modules` import aliases | [`../slices/M0.25-api-hash-import-aliases.md`](../slices/M0.25-api-hash-import-aliases.md) | **done** |
 | M0.3 Database lifecycle, TransactionPort, ClockPort | [`../slices/M0.3-database-tx-clock.md`](../slices/M0.3-database-tx-clock.md) | **done** |
 | M0.4 Taxonomy module mẫu + tests | [`../slices/M0.4-taxonomy-sample-module.md`](../slices/M0.4-taxonomy-sample-module.md) | **done** |
-| M0.5 Shells + Mail/Storage ports + README Done | [`../slices/M0.5-shells-ports-readme.md`](../slices/M0.5-shells-ports-readme.md) | todo |
+| M0.5 Shells + Mail/Storage ports + README Done | [`../slices/M0.5-shells-ports-readme.md`](../slices/M0.5-shells-ports-readme.md) | **done** |
 
 ---
 

@@ -1,6 +1,6 @@
 # M1 — Schema v2 + Audit (human gate)
 
-> **Status:** todo  
+> **Status:** doing · 2026-12-03  
 > **Gate:** User (mid/senior) **Approve** schema + migration trước khi mở M2.  
 > Sau M1: task feature chỉ nhìn schema/ADR mà triển khai — không vừa code vừa nghĩ bảng.
 

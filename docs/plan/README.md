@@ -13,9 +13,9 @@
 
 | | |
 |--|--|
-| **Milestone** | **M0 — Platform kernel** |
-| **Slice doing** | [`slices/M0.5-shells-ports-readme.md`](./slices/M0.5-shells-ports-readme.md) |
-| **Next** | M1 schema v2 sau khi M0 Done |
+| **Milestone** | **M1 — Schema v2 + Audit** |
+| **Slice doing** | M1.1 Workshop ERD v2 + ADR-06 (file slice tạo khi bắt đầu — xem [M1](./milestones/M1-schema-v2.md)) |
+| **Next** | M1.2 Prisma schema + migrations + seed |
 
 ---
 
@@ -23,8 +23,8 @@
 
 | Mốc | Mục tiêu | Status | Doc |
 |-----|----------|--------|-----|
-| **M0** | Platform & architecture kernel (Nest-flat + DIP, DX, module mẫu Taxonomy) | **doing** | [M0](./milestones/M0-platform-kernel.md) |
-| **M1** | Schema v2 đủ P0 + stub mở rộng; **AuditPort implement**; human gate | todo | [M1](./milestones/M1-schema-v2.md) |
+| **M0** | Platform & architecture kernel (Nest-flat + DIP, DX, module mẫu Taxonomy) | **done** | [M0](./milestones/M0-platform-kernel.md) |
+| **M1** | Schema v2 đủ P0 + stub mở rộng; **AuditPort implement**; human gate | **doing** | [M1](./milestones/M1-schema-v2.md) |
 | **M2** | Identity shell dọc: Auth (+ Google OAuth, magic link)/Legal/Home/RBAC trên schema v2 | todo | [M2](./milestones/M2-identity-shell.md) |
 | **M3** | Bank dọc: formats → stimulus → inventory | todo | [M3](./milestones/M3-bank.md) |
 | **M4** | Exam pipeline: fixed + matrix → spec → validate → lock | todo | [M4](./milestones/M4-exam-pipeline.md) |
