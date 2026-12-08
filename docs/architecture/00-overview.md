@@ -81,7 +81,8 @@ Bám `04` §2 + Files + Identity:
 [Taxonomy]       Subject · Topic · levels · formats · ownership_layers
 [Bank]           Stimulus · Question · items · choices · review · inventory query
 [Blueprint]      Frame · Template · Blueprint · Cell · generate + shortage
-[Exam]           Exam · ExamVersion · items · ExamSpec · lock + snapshot · shuffle
+[Exam]           Exam · ExamVersion · items · ExamSpec · lock + snapshot
+[Audit]          audit_logs append-only (settings, gán quyền, sau này lock)
 [Delivery]       Link/campaign · classroom · assign 1 ExamVersion
 [Result]         Attempt · answers · scores · history
 [Files]          Abstraction → MinIO (presign / put / get)
@@ -101,6 +102,8 @@ flowchart TB
   RES[Result]
   FIL[Files]
   ENT[Entitlement stub]
+  AUD[Audit]
+  SET[Settings]
 
   TAX --> BANK
   BANK --> BP
@@ -114,9 +117,11 @@ flowchart TB
   ID --> DEL
   ID --> RES
   FIL --> BANK
-  FIL --> EX
   ENT --> DEL
   ENT --> RES
+  SET --> AUD
+  ID --> AUD
+  EX --> AUD
 ```
 
 | Module | Được gọi bởi | Không được làm |
@@ -130,6 +135,8 @@ flowchart TB
 | Result | — | Đổi key trên version đã có attempt |
 | Files | Bank, Exam | Logic ma trận / chấm |
 | Entitlement | Delivery, Result | UI thu tiền P0 |
+| Audit | Identity, Settings, Exam | Sửa hoặc xóa dòng log |
+| Settings | Audit | Nhầm với entitlement của user |
 
 ---
 
@@ -148,11 +155,11 @@ flowchart TD
   VAL --> LOCK[LOCK + snapshot]
   LOCK --> DEL[Delivery: 1 link ↔ 1 ExamVersion]
   DEL --> ATT[Attempt]
-  ATT --> GRADE[Grade theo frame policy]
+  ATT --> GRADE[Chấm theo snapshot section]
   GRADE --> OUT[Result / history]
 ```
 
-Invariants: [ADR-03](./adr/03-exam-version-snapshot.md), quyết định chốt #6/#16.
+Invariants: [ADR-03](./adr/03-exam-version-snapshot.md), [ADR-06](./adr/06-schema-v2.md). Chấm không đọc khung đang sống. Một link không random version.
 
 ---
 

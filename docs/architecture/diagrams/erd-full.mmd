@@ -1,0 +1,363 @@
+---
+title: Schema v2 — all tables
+---
+erDiagram
+  ORGANIZATIONS |o--o{ USERS : member
+  USERS ||--o{ USER_IDENTITIES : identities
+  USERS ||--o{ USER_CONSENTS : consents
+  USERS ||--o{ USER_SECRETS : secrets
+  USERS ||--o{ USER_ROLES : has
+  ROLES ||--o{ USER_ROLES : grants
+  ROLES ||--o{ ROLE_PERMISSIONS : includes
+  PERMISSIONS ||--o{ ROLE_PERMISSIONS : in
+  USERS ||--o{ USER_PERMISSIONS : extra
+  PERMISSIONS ||--o{ USER_PERMISSIONS : grant
+  USERS |o--o{ ENTITLEMENTS : user
+  ORGANIZATIONS |o--o{ ENTITLEMENTS : org
+  SUBSCRIPTION_PLANS ||--o{ ENTITLEMENTS : plan
+  USERS |o--o{ AUDIT_LOGS : actor
+
+  SUBJECTS ||--o{ TOPICS : topics
+  TOPICS |o--o{ TOPICS : parent
+  SUBJECTS ||--o{ QUESTIONS : subject
+  TOPICS ||--o{ QUESTIONS : primary
+  QUESTIONS ||--o{ QUESTION_TOPICS : tags
+  TOPICS ||--o{ QUESTION_TOPICS : on
+  GRADE_LEVELS ||--o{ QUESTION_GRADES : grade
+  QUESTIONS ||--o{ QUESTION_GRADES : grades
+  COGNITIVE_LEVELS ||--o{ QUESTIONS : level
+  ITEM_FORMATS ||--o{ QUESTIONS : format
+  OWNERSHIP_LAYERS ||--o{ QUESTIONS : layer
+  COMPETENCIES |o--o{ QUESTIONS : competency
+  STIMULI |o--o{ QUESTIONS : stimulus
+  SUBJECTS ||--o{ STIMULI : subject
+  USERS ||--o{ STIMULI : author
+  ORGANIZATIONS |o--o{ STIMULI : org
+  USERS ||--o{ QUESTIONS : author
+  USERS |o--o{ QUESTIONS : reviewer
+  ORGANIZATIONS |o--o{ QUESTIONS : org
+  QUESTIONS ||--o{ QUESTION_ITEMS : items
+  QUESTION_ITEMS ||--o{ CHOICES : choices
+  QUESTION_ITEMS ||--o{ ACCEPTED_ANSWERS : keys
+
+  FILE_OBJECTS ||--o{ FILE_ATTACHMENTS : files
+  FILE_OBJECTS |o--o{ IMPORT_JOBS : source
+  USERS ||--o{ IMPORT_JOBS : author
+
+  SUBJECTS |o--o{ EXAM_FRAMES : subject
+  USERS |o--o{ EXAM_FRAMES : author
+  ORGANIZATIONS |o--o{ EXAM_FRAMES : org
+  BLUEPRINT_TEMPLATES |o--o{ EXAM_FRAMES : origin
+  EXAM_FRAMES ||--o{ EXAM_FRAME_SECTIONS : sections
+  ITEM_FORMATS ||--o{ EXAM_FRAME_SECTIONS : format
+  EXAM_FRAMES ||--o{ BLUEPRINT_TEMPLATES : defaultFrame
+  SUBJECTS |o--o{ BLUEPRINT_TEMPLATES : subject
+  EXAM_FRAMES ||--o{ BLUEPRINTS : frame
+  BLUEPRINT_TEMPLATES |o--o{ BLUEPRINTS : template
+  USERS ||--o{ BLUEPRINTS : author
+  ORGANIZATIONS |o--o{ BLUEPRINTS : org
+  BLUEPRINTS ||--o{ BLUEPRINT_CELLS : cells
+  EXAM_FRAME_SECTIONS ||--o{ BLUEPRINT_CELLS : section
+  SUBJECTS ||--o{ BLUEPRINT_CELLS : subject
+  TOPICS ||--o{ BLUEPRINT_CELLS : topic
+  COGNITIVE_LEVELS ||--o{ BLUEPRINT_CELLS : level
+  ITEM_FORMATS ||--o{ BLUEPRINT_CELLS : format
+
+  OWNERSHIP_LAYERS ||--o{ EXAMS : layer
+  USERS ||--o{ EXAMS : author
+  ORGANIZATIONS |o--o{ EXAMS : org
+  EXAMS ||--o{ EXAM_VERSIONS : versions
+  BLUEPRINTS |o--o{ EXAM_VERSIONS : blueprint
+  USERS |o--o{ EXAM_VERSIONS : lockedBy
+  EXAM_VERSIONS ||--o{ EXAM_VERSION_SECTIONS : sections
+  EXAM_FRAME_SECTIONS |o--o{ EXAM_VERSION_SECTIONS : traced
+  ITEM_FORMATS ||--o{ EXAM_VERSION_SECTIONS : format
+  EXAM_VERSIONS ||--o{ EXAM_VERSION_ITEMS : items
+  EXAM_VERSION_SECTIONS ||--o{ EXAM_VERSION_ITEMS : section
+  QUESTIONS ||--o{ EXAM_VERSION_ITEMS : question
+  BLUEPRINT_CELLS |o--o{ EXAM_VERSION_ITEMS : cell
+  EXAM_VERSIONS ||--o| EXAM_SPECS : spec
+  EXAM_SPECS ||--o{ EXAM_SPEC_ROWS : rows
+  COGNITIVE_LEVELS ||--o{ EXAM_SPEC_ROWS : level
+  ITEM_FORMATS ||--o{ EXAM_SPEC_ROWS : format
+  QUESTIONS ||--o{ EXAM_SPEC_ROWS : question
+  SUBJECTS ||--o{ EXAM_SPEC_ROWS : subject
+
+  USERS ||--o{ CLASSROOMS : owner
+  ORGANIZATIONS |o--o{ CLASSROOMS : org
+  CLASSROOMS ||--o{ ENROLLMENTS : members
+  USERS ||--o{ ENROLLMENTS : user
+  USERS ||--o{ EXAM_CAMPAIGNS : author
+  ORGANIZATIONS |o--o{ EXAM_CAMPAIGNS : org
+  CLASSROOMS |o--o{ EXAM_CAMPAIGNS : classroom
+  EXAM_CAMPAIGNS |o--o{ EXAM_DELIVERIES : campaign
+  EXAM_VERSIONS ||--o{ EXAM_DELIVERIES : version
+  CLASSROOMS |o--o{ EXAM_DELIVERIES : classroom
+  USERS ||--o{ EXAM_DELIVERIES : author
+  EXAM_DELIVERIES ||--o{ ATTEMPTS : attempts
+  EXAM_VERSIONS ||--o{ ATTEMPTS : version
+  USERS ||--o{ ATTEMPTS : taker
+  ATTEMPTS ||--o{ ATTEMPT_ANSWERS : answers
+  EXAM_VERSION_ITEMS ||--o{ ATTEMPT_ANSWERS : item
+  ATTEMPTS ||--o{ ATTEMPT_SCORES : scores
+  EXAM_VERSION_SECTIONS ||--o{ ATTEMPT_SCORES : section
+
+  USERS {
+    uuid id PK
+    string email UK
+    uuid organization_id FK
+  }
+  USER_IDENTITIES {
+    uuid id PK
+    uuid user_id FK
+    string provider_subject UK
+  }
+  USER_CONSENTS {
+    uuid id PK
+    uuid user_id FK
+    string document_code
+  }
+  USER_SECRETS {
+    uuid id PK
+    uuid user_id FK
+    string purpose UK
+  }
+  ROLES {
+    uuid id PK
+    string code UK
+  }
+  PERMISSIONS {
+    uuid id PK
+    string code UK
+  }
+  USER_ROLES {
+    uuid user_id PK
+    uuid role_id PK
+  }
+  ROLE_PERMISSIONS {
+    uuid role_id PK
+    uuid permission_id PK
+  }
+  USER_PERMISSIONS {
+    uuid user_id PK
+    uuid permission_id PK
+  }
+  ORGANIZATIONS {
+    uuid id PK
+    string name
+  }
+  APP_SETTINGS {
+    string key PK
+    jsonb value
+  }
+  AUDIT_LOGS {
+    uuid id PK
+    uuid actor_user_id FK
+    string action_code
+    string entity_id
+  }
+  SUBSCRIPTION_PLANS {
+    uuid id PK
+    string code UK
+    jsonb feature_flags
+  }
+  ENTITLEMENTS {
+    uuid id PK
+    uuid user_id FK
+    uuid organization_id FK
+    uuid plan_id FK
+  }
+  SUBJECTS {
+    uuid id PK
+    string code UK
+  }
+  TOPICS {
+    uuid id PK
+    uuid subject_id FK
+    uuid parent_id FK
+    string code UK
+  }
+  GRADE_LEVELS {
+    string code PK
+  }
+  COGNITIVE_LEVELS {
+    string code PK
+  }
+  ITEM_FORMATS {
+    string code PK
+  }
+  OWNERSHIP_LAYERS {
+    string code PK
+  }
+  COMPETENCIES {
+    string code PK
+  }
+  FILE_OBJECTS {
+    uuid id PK
+    string object_key UK
+  }
+  FILE_ATTACHMENTS {
+    uuid id PK
+    uuid file_id FK
+    string entity_type
+    uuid entity_id
+  }
+  STIMULI {
+    uuid id PK
+    uuid subject_id FK
+    uuid created_by FK
+    string bundle_policy
+  }
+  QUESTIONS {
+    uuid id PK
+    uuid subject_id FK
+    uuid primary_topic_id FK
+    string item_format FK
+    string cognitive_level FK
+    string ownership_layer FK
+    uuid stimulus_id FK
+    uuid created_by FK
+    string status
+  }
+  QUESTION_GRADES {
+    uuid question_id PK
+    string grade_code PK
+  }
+  QUESTION_TOPICS {
+    uuid question_id PK
+    uuid topic_id PK
+    boolean is_primary
+  }
+  QUESTION_ITEMS {
+    uuid id PK
+    uuid question_id FK
+    int position
+    boolean correct_tf
+  }
+  CHOICES {
+    uuid id PK
+    uuid question_item_id FK
+    boolean is_correct
+  }
+  ACCEPTED_ANSWERS {
+    uuid id PK
+    uuid question_item_id FK
+    string value_normalized
+  }
+  IMPORT_JOBS {
+    uuid id PK
+    uuid created_by FK
+    uuid source_file_id FK
+    string status
+  }
+  EXAM_FRAMES {
+    uuid id PK
+    uuid subject_id FK
+    uuid origin_template_id FK
+    boolean is_system
+  }
+  EXAM_FRAME_SECTIONS {
+    uuid id PK
+    uuid frame_id FK
+    string item_format FK
+    string scoring_mode
+    numeric total_score
+  }
+  BLUEPRINT_TEMPLATES {
+    uuid id PK
+    string code UK
+    uuid default_frame_id FK
+  }
+  BLUEPRINTS {
+    uuid id PK
+    uuid frame_id FK
+    uuid template_id FK
+    string granularity
+  }
+  BLUEPRINT_CELLS {
+    uuid id PK
+    uuid blueprint_id FK
+    uuid section_id FK
+    uuid subject_id FK
+    uuid topic_id FK
+    int count
+  }
+  EXAMS {
+    uuid id PK
+    uuid created_by FK
+    string source
+    string ownership_layer FK
+  }
+  EXAM_VERSIONS {
+    uuid id PK
+    uuid exam_id FK
+    uuid blueprint_id FK
+    string status
+  }
+  EXAM_VERSION_SECTIONS {
+    uuid id PK
+    uuid exam_version_id FK
+    uuid frame_section_id FK
+    string scoring_mode
+    numeric total_score
+  }
+  EXAM_VERSION_ITEMS {
+    uuid id PK
+    uuid exam_version_id FK
+    uuid section_id FK
+    uuid question_id FK
+    jsonb content_snapshot
+  }
+  EXAM_SPECS {
+    uuid id PK
+    uuid exam_version_id UK
+    string status
+  }
+  EXAM_SPEC_ROWS {
+    uuid id PK
+    uuid exam_spec_id FK
+    uuid question_id FK
+    text yccd
+  }
+  CLASSROOMS {
+    uuid id PK
+    uuid created_by FK
+    uuid organization_id FK
+    string join_code UK
+  }
+  ENROLLMENTS {
+    uuid id PK
+    uuid classroom_id FK
+    uuid user_id FK
+  }
+  EXAM_CAMPAIGNS {
+    uuid id PK
+    uuid created_by FK
+    uuid classroom_id FK
+  }
+  EXAM_DELIVERIES {
+    uuid id PK
+    uuid exam_version_id FK
+    string share_code UK
+    string show_solution
+  }
+  ATTEMPTS {
+    uuid id PK
+    uuid delivery_id FK
+    uuid exam_version_id FK
+    uuid user_id FK
+    jsonb presentation
+    string active_slot UK
+  }
+  ATTEMPT_ANSWERS {
+    uuid id PK
+    uuid attempt_id FK
+    uuid exam_version_item_id FK
+    jsonb payload
+  }
+  ATTEMPT_SCORES {
+    uuid id PK
+    uuid attempt_id FK
+    uuid exam_version_section_id FK
+    numeric score
+  }

@@ -1,5 +1,5 @@
 ---
-title: Backend modules — dependencies
+title: Backend modules — dependencies (schema v2)
 ---
 flowchart TB
   ID[Identity RBAC]
@@ -11,6 +11,8 @@ flowchart TB
   RES[Result]
   FIL[Files to MinIO]
   ENT[Entitlement stub]
+  AUD[Audit append-only]
+  SET[Settings]
   TAX --> BANK
   BANK --> BP
   BP --> EX
@@ -23,10 +25,12 @@ flowchart TB
   ID --> DEL
   ID --> RES
   FIL --> BANK
-  FIL --> EX
   ENT --> DEL
   ENT --> RES
+  SET --> AUD
+  ID --> AUD
+  EX --> AUD
   classDef core fill:#EEF4FF,stroke:#9DB8F2,color:#1B1F24
   classDef cross fill:#E7F6EC,stroke:#8BCB9F,color:#1B1F24
   class TAX,BANK,BP,EX,DEL,RES core
-  class ID,FIL,ENT cross
+  class ID,FIL,ENT,AUD,SET cross

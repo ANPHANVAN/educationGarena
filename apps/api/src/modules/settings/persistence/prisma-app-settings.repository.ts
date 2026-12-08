@@ -6,7 +6,7 @@ import {
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '#platform/database/prisma.service.js';
 import { getTx } from '#platform/database/tx-context.js';
-import type { AppSettingsPort } from '../ports/app-settings.port.js';
+import type { AppSettingsPort, StoredSetting } from '../ports/app-settings.port.js';
 
 /**
  * Adapter: AppSettingsPort → Prisma `app_settings`.
@@ -33,5 +33,20 @@ export class PrismaAppSettingsRepository implements AppSettingsPort {
   async getOrDefault<T>(key: string, defaultValue: T): Promise<T> {
     const value = await this.get<T>(key);
     return value ?? defaultValue;
+  }
+
+  async getStored(key: string): Promise<StoredSetting> {
+    const row = await this.db().appSetting.findUnique({ where: { key } });
+    if (!row) return { found: false };
+    return { found: true, value: row.value };
+  }
+
+  async set(key: string, value: unknown): Promise<void> {
+    const json = value as Prisma.InputJsonValue;
+    await this.db().appSetting.upsert({
+      where: { key },
+      create: { key, value: json },
+      update: { value: json },
+    });
   }
 }

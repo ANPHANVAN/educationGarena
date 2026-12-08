@@ -1,0 +1,7714 @@
+{
+  "id": "0",
+  "name": "educationalarena",
+  "createdAt": "2026-12-08T14:06:52.737Z",
+  "updatedAt": "2026-12-08T14:56:53.608Z",
+  "databaseType": "postgresql",
+  "tables": [
+    {
+      "id": "1",
+      "name": "exams",
+      "schema": "public",
+      "x": 3028.8220268473574,
+      "y": 48.97048458957852,
+      "fields": [
+        {
+          "id": "2",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "3",
+          "name": "title",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "4",
+          "name": "duration_sec",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "5",
+          "name": "source",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "6",
+          "name": "ownership_layer",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "7",
+          "name": "created_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "8",
+          "name": "organization_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943146,
+          "default": ""
+        },
+        {
+          "id": "9",
+          "name": "created_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943146,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "10",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "2"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "11",
+          "name": "exams_created_by_idx",
+          "unique": false,
+          "fieldIds": [
+            "7"
+          ],
+          "createdAt": 1796656943146
+        },
+        {
+          "id": "12",
+          "name": "exams_pkey",
+          "unique": true,
+          "fieldIds": [
+            "2"
+          ],
+          "createdAt": 1796656943146
+        }
+      ],
+      "color": "#8eb7ff",
+      "isView": false,
+      "createdAt": 1796656943146,
+      "order": 25,
+      "parentAreaId": "53zt0hqvekintz49t9au777vl",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "13",
+      "name": "grade_levels",
+      "schema": "public",
+      "x": 739.8675932361397,
+      "y": 100.03532971688986,
+      "fields": [
+        {
+          "id": "14",
+          "name": "code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "15",
+          "name": "name",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "16",
+          "name": "sort_order",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "17",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "14"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "18",
+          "name": "grade_levels_pkey",
+          "unique": true,
+          "fieldIds": [
+            "14"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#42e0c0",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 29,
+      "parentAreaId": "z7z0mwrv02vgfx8z5sa90ytkg",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "19",
+      "name": "permissions",
+      "schema": "public",
+      "x": -1158.4407015514787,
+      "y": 1242.3340912256317,
+      "fields": [
+        {
+          "id": "20",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "21",
+          "name": "code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "22",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "20"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "23",
+          "name": "permissions_pkey",
+          "unique": true,
+          "fieldIds": [
+            "20"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 33,
+      "diagramId": "9d7aicp5kalr",
+      "parentAreaId": "da54qlo4bh5b7llys20wl6hn6"
+    },
+    {
+      "id": "24",
+      "name": "choices",
+      "schema": "public",
+      "x": 1655.9441939311794,
+      "y": 430.8055806068821,
+      "fields": [
+        {
+          "id": "25",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "26",
+          "name": "question_item_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "27",
+          "name": "label",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "28",
+          "name": "content",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "29",
+          "name": "is_correct",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "30",
+          "name": "position",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "31",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "25"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "32",
+          "name": "choices_pkey",
+          "unique": true,
+          "fieldIds": [
+            "25"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#ff9f74",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 10,
+      "parentAreaId": "fgrz7622h9il2we9q3t10xg0h",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "33",
+      "name": "item_formats",
+      "schema": "public",
+      "x": 1605.8396902017294,
+      "y": -70.38141210375633,
+      "fields": [
+        {
+          "id": "34",
+          "name": "code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "35",
+          "name": "name",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "36",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "34"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "37",
+          "name": "item_formats_pkey",
+          "unique": true,
+          "fieldIds": [
+            "34"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#42e0c0",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 30,
+      "parentAreaId": "z7z0mwrv02vgfx8z5sa90ytkg",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "38",
+      "name": "competencies",
+      "schema": "public",
+      "x": 1621.4229483810832,
+      "y": 97.47037294455819,
+      "fields": [
+        {
+          "id": "39",
+          "name": "code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "40",
+          "name": "name",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "41",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "39"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "42",
+          "name": "competencies_pkey",
+          "unique": true,
+          "fieldIds": [
+            "39"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#42e0c0",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 13,
+      "parentAreaId": "z7z0mwrv02vgfx8z5sa90ytkg",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "43",
+      "name": "question_topics",
+      "schema": "public",
+      "x": 1044,
+      "y": 750,
+      "fields": [
+        {
+          "id": "44",
+          "name": "question_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "45",
+          "name": "topic_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "46",
+          "name": "is_primary",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": "FALSE"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "47",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "44",
+            "45"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "48",
+          "name": "question_topics_topic_id_idx",
+          "unique": false,
+          "fieldIds": [
+            "45"
+          ],
+          "createdAt": 1796656943147
+        },
+        {
+          "id": "49",
+          "name": "question_topics_pkey",
+          "unique": true,
+          "fieldIds": [
+            "44",
+            "45"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#ff9f74",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 36,
+      "parentAreaId": "fgrz7622h9il2we9q3t10xg0h",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "50",
+      "name": "exam_frame_sections",
+      "schema": "public",
+      "x": 2585.127656735709,
+      "y": -505.265305989339,
+      "fields": [
+        {
+          "id": "51",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "52",
+          "name": "frame_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "53",
+          "name": "position",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "54",
+          "name": "title",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "55",
+          "name": "item_format",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "56",
+          "name": "scoring_mode",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "57",
+          "name": "total_score",
+          "type": {
+            "id": "numeric",
+            "name": "numeric"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "58",
+          "name": "item_count",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "59",
+          "name": "tf_pct",
+          "type": {
+            "id": "jsonb",
+            "name": "jsonb"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "60",
+          "name": "allow_reorder",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "61",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "51"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "62",
+          "name": "exam_frame_sections_pkey",
+          "unique": true,
+          "fieldIds": [
+            "51"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#c05dcf",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 18,
+      "parentAreaId": "y9wp7nq4s08zt2skwbwlpo8o2",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "63",
+      "name": "_prisma_migrations",
+      "schema": "public",
+      "x": -739,
+      "y": 1653,
+      "fields": [
+        {
+          "id": "64",
+          "name": "id",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "characterMaximumLength": "36",
+          "default": ""
+        },
+        {
+          "id": "65",
+          "name": "checksum",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "characterMaximumLength": "64",
+          "default": ""
+        },
+        {
+          "id": "66",
+          "name": "finished_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "67",
+          "name": "migration_name",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "characterMaximumLength": "255",
+          "default": ""
+        },
+        {
+          "id": "68",
+          "name": "logs",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "69",
+          "name": "rolled_back_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "70",
+          "name": "started_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": "now()"
+        },
+        {
+          "id": "71",
+          "name": "applied_steps_count",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": "0"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "72",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "64"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "73",
+          "name": "_prisma_migrations_pkey",
+          "unique": true,
+          "fieldIds": [
+            "64"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#7175fa",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 0,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "74",
+      "name": "role_permissions",
+      "schema": "public",
+      "x": -793.2209171800113,
+      "y": 1321.9058955576695,
+      "fields": [
+        {
+          "id": "75",
+          "name": "role_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "76",
+          "name": "permission_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "77",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "75",
+            "76"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "78",
+          "name": "role_permissions_pkey",
+          "unique": true,
+          "fieldIds": [
+            "75",
+            "76"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 42,
+      "diagramId": "9d7aicp5kalr",
+      "parentAreaId": "da54qlo4bh5b7llys20wl6hn6"
+    },
+    {
+      "id": "79",
+      "name": "exam_campaigns",
+      "schema": "public",
+      "x": 691.2577646964901,
+      "y": 1845.806172021679,
+      "fields": [
+        {
+          "id": "80",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "81",
+          "name": "title",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "82",
+          "name": "created_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "83",
+          "name": "organization_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "84",
+          "name": "classroom_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "85",
+          "name": "opens_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "86",
+          "name": "closes_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "87",
+          "name": "created_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "88",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "80"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "89",
+          "name": "exam_campaigns_pkey",
+          "unique": true,
+          "fieldIds": [
+            "80"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#ff6b8a",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 16,
+      "parentAreaId": "1j1qod99djutfwkbtq3nhxbmc",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "90",
+      "name": "user_consents",
+      "schema": "public",
+      "x": -1143.459720116812,
+      "y": 902.7963702081796,
+      "fields": [
+        {
+          "id": "91",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "92",
+          "name": "user_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "93",
+          "name": "document_code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "94",
+          "name": "document_version",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "95",
+          "name": "accepted_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "96",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "91"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "97",
+          "name": "user_consents_pkey",
+          "unique": true,
+          "fieldIds": [
+            "91"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 44,
+      "diagramId": "9d7aicp5kalr",
+      "parentAreaId": "da54qlo4bh5b7llys20wl6hn6"
+    },
+    {
+      "id": "98",
+      "name": "exam_versions",
+      "schema": "public",
+      "x": 3398.2258582724317,
+      "y": 40.6538491081763,
+      "fields": [
+        {
+          "id": "99",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "100",
+          "name": "exam_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "101",
+          "name": "blueprint_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "102",
+          "name": "status",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "103",
+          "name": "shuffle_items",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "104",
+          "name": "shuffle_choices",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "105",
+          "name": "locked_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "106",
+          "name": "locked_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "107",
+          "name": "created_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "108",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "99"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "109",
+          "name": "exam_versions_exam_id_idx",
+          "unique": false,
+          "fieldIds": [
+            "100"
+          ],
+          "createdAt": 1796656943145
+        },
+        {
+          "id": "110",
+          "name": "exam_versions_pkey",
+          "unique": true,
+          "fieldIds": [
+            "99"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#8eb7ff",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 24,
+      "parentAreaId": "53zt0hqvekintz49t9au777vl",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "111",
+      "name": "cognitive_levels",
+      "schema": "public",
+      "x": 1341.3957620031294,
+      "y": -188.12158501442974,
+      "fields": [
+        {
+          "id": "112",
+          "name": "code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "113",
+          "name": "name",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "114",
+          "name": "sort_order",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "115",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "112"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "116",
+          "name": "cognitive_levels_pkey",
+          "unique": true,
+          "fieldIds": [
+            "112"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#42e0c0",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 12,
+      "parentAreaId": "z7z0mwrv02vgfx8z5sa90ytkg",
+      "diagramId": "9d7aicp5kalr",
+      "width": 224
+    },
+    {
+      "id": "117",
+      "name": "blueprint_cells",
+      "schema": "public",
+      "x": 2604.8964190337174,
+      "y": -77.10878361442951,
+      "fields": [
+        {
+          "id": "118",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "119",
+          "name": "blueprint_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "120",
+          "name": "section_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "121",
+          "name": "subject_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "122",
+          "name": "topic_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "123",
+          "name": "cognitive_level",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "124",
+          "name": "item_format",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "125",
+          "name": "count",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "126",
+          "name": "extra_filters",
+          "type": {
+            "id": "jsonb",
+            "name": "jsonb"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": "'{}'::jsonb"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "127",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "118"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "128",
+          "name": "blueprint_cells_blueprint_id_idx",
+          "unique": false,
+          "fieldIds": [
+            "119"
+          ],
+          "createdAt": 1796656943145
+        },
+        {
+          "id": "129",
+          "name": "blueprint_cells_pkey",
+          "unique": true,
+          "fieldIds": [
+            "118"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#c05dcf",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 7,
+      "parentAreaId": "y9wp7nq4s08zt2skwbwlpo8o2",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "130",
+      "name": "users",
+      "schema": "public",
+      "x": -382.2271735033985,
+      "y": 596.2677058230889,
+      "fields": [
+        {
+          "id": "131",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "132",
+          "name": "email",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "133",
+          "name": "password_hash",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "134",
+          "name": "display_name",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "135",
+          "name": "status",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "136",
+          "name": "organization_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "137",
+          "name": "email_verified_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "138",
+          "name": "created_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "139",
+          "name": "updated_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "140",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "131"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "141",
+          "name": "users_organization_id_idx",
+          "unique": false,
+          "fieldIds": [
+            "136"
+          ],
+          "createdAt": 1796656943147
+        },
+        {
+          "id": "142",
+          "name": "users_pkey",
+          "unique": true,
+          "fieldIds": [
+            "131"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 49,
+      "diagramId": "9d7aicp5kalr",
+      "parentAreaId": "da54qlo4bh5b7llys20wl6hn6"
+    },
+    {
+      "id": "143",
+      "name": "user_roles",
+      "schema": "public",
+      "x": -289.3522999880336,
+      "y": 1322.0531254296575,
+      "fields": [
+        {
+          "id": "144",
+          "name": "user_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "145",
+          "name": "role_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "146",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "144",
+            "145"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "147",
+          "name": "user_roles_pkey",
+          "unique": true,
+          "fieldIds": [
+            "144",
+            "145"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 47,
+      "diagramId": "9d7aicp5kalr",
+      "parentAreaId": "da54qlo4bh5b7llys20wl6hn6"
+    },
+    {
+      "id": "148",
+      "name": "file_objects",
+      "schema": "public",
+      "x": -964.46148899747,
+      "y": -159.39034600396928,
+      "fields": [
+        {
+          "id": "149",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943146,
+          "default": ""
+        },
+        {
+          "id": "150",
+          "name": "bucket",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943146,
+          "default": ""
+        },
+        {
+          "id": "151",
+          "name": "object_key",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943146,
+          "default": ""
+        },
+        {
+          "id": "152",
+          "name": "mime",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943146,
+          "default": ""
+        },
+        {
+          "id": "153",
+          "name": "size_bytes",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943146,
+          "default": ""
+        },
+        {
+          "id": "154",
+          "name": "checksum",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943146,
+          "default": ""
+        },
+        {
+          "id": "155",
+          "name": "created_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943146,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "156",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "149"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "157",
+          "name": "file_objects_pkey",
+          "unique": true,
+          "fieldIds": [
+            "149"
+          ],
+          "createdAt": 1796656943146
+        }
+      ],
+      "color": "#ff6363",
+      "isView": false,
+      "createdAt": 1796656943146,
+      "order": 27,
+      "parentAreaId": "n46llxqt6hguf34db5q8hvnvf",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "158",
+      "name": "stimuli",
+      "schema": "public",
+      "x": 1042.2685268689606,
+      "y": 415.2223224275282,
+      "fields": [
+        {
+          "id": "159",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "160",
+          "name": "subject_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "161",
+          "name": "content",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "162",
+          "name": "bundle_policy",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "163",
+          "name": "created_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "164",
+          "name": "organization_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "165",
+          "name": "created_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "166",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "159"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "167",
+          "name": "stimuli_subject_id_idx",
+          "unique": false,
+          "fieldIds": [
+            "160"
+          ],
+          "createdAt": 1796656943147
+        },
+        {
+          "id": "168",
+          "name": "stimuli_pkey",
+          "unique": true,
+          "fieldIds": [
+            "159"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#ff9f74",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 38,
+      "parentAreaId": "fgrz7622h9il2we9q3t10xg0h",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "169",
+      "name": "topics",
+      "schema": "public",
+      "x": 1044.10821707069,
+      "y": -172.5383268350759,
+      "fields": [
+        {
+          "id": "170",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "171",
+          "name": "subject_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "172",
+          "name": "parent_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "173",
+          "name": "code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "174",
+          "name": "name",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "175",
+          "name": "depth",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "176",
+          "name": "curriculum_code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": "'GDPT2018'::text"
+        },
+        {
+          "id": "177",
+          "name": "elective",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": "FALSE"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "178",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "170"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "179",
+          "name": "topics_subject_id_depth_idx",
+          "unique": false,
+          "fieldIds": [
+            "171",
+            "175"
+          ],
+          "createdAt": 1796656943147
+        },
+        {
+          "id": "180",
+          "name": "topics_pkey",
+          "unique": true,
+          "fieldIds": [
+            "170"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#42e0c0",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 41,
+      "parentAreaId": "z7z0mwrv02vgfx8z5sa90ytkg",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "181",
+      "name": "roles",
+      "schema": "public",
+      "x": -516.3262873633649,
+      "y": 1114.66390421875,
+      "fields": [
+        {
+          "id": "182",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "183",
+          "name": "code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "184",
+          "name": "name",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "185",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "182"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "186",
+          "name": "roles_pkey",
+          "unique": true,
+          "fieldIds": [
+            "182"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 43,
+      "diagramId": "9d7aicp5kalr",
+      "parentAreaId": "da54qlo4bh5b7llys20wl6hn6"
+    },
+    {
+      "id": "187",
+      "name": "organizations",
+      "schema": "public",
+      "x": -337.7104661807551,
+      "y": 954.5910561112339,
+      "fields": [
+        {
+          "id": "188",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "189",
+          "name": "name",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "190",
+          "name": "created_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "191",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "188"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "192",
+          "name": "organizations_pkey",
+          "unique": true,
+          "fieldIds": [
+            "188"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 31,
+      "diagramId": "9d7aicp5kalr",
+      "parentAreaId": "da54qlo4bh5b7llys20wl6hn6"
+    },
+    {
+      "id": "193",
+      "name": "attempts",
+      "schema": "public",
+      "x": 1576.8134584795564,
+      "y": 1703.861205746434,
+      "fields": [
+        {
+          "id": "194",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "195",
+          "name": "delivery_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "196",
+          "name": "exam_version_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "197",
+          "name": "user_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "198",
+          "name": "mode",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "199",
+          "name": "status",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "200",
+          "name": "started_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "201",
+          "name": "submitted_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "202",
+          "name": "deadline_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "203",
+          "name": "total_score",
+          "type": {
+            "id": "numeric",
+            "name": "numeric"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "204",
+          "name": "presentation",
+          "type": {
+            "id": "jsonb",
+            "name": "jsonb"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "205",
+          "name": "meta",
+          "type": {
+            "id": "jsonb",
+            "name": "jsonb"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "206",
+          "name": "active_slot",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "207",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "194"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "208",
+          "name": "attempts_user_id_delivery_id_idx",
+          "unique": false,
+          "fieldIds": [
+            "197",
+            "195"
+          ],
+          "createdAt": 1796656943145
+        },
+        {
+          "id": "209",
+          "name": "attempts_pkey",
+          "unique": true,
+          "fieldIds": [
+            "194"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#b067e9",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 5,
+      "parentAreaId": "bobrx0n68rjwn8cssufa4v31t",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "210",
+      "name": "enrollments",
+      "schema": "public",
+      "x": 1025.293918933325,
+      "y": 1565.0069754491644,
+      "fields": [
+        {
+          "id": "211",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "212",
+          "name": "classroom_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "213",
+          "name": "user_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "214",
+          "name": "role",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "215",
+          "name": "status",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "216",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "211"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "217",
+          "name": "enrollments_pkey",
+          "unique": true,
+          "fieldIds": [
+            "211"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#ff6b8a",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 14,
+      "parentAreaId": "1j1qod99djutfwkbtq3nhxbmc",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "218",
+      "name": "exam_version_sections",
+      "schema": "public",
+      "x": 3391.9883816613797,
+      "y": 420.73300797852687,
+      "fields": [
+        {
+          "id": "219",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "220",
+          "name": "exam_version_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "221",
+          "name": "frame_section_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "222",
+          "name": "position",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "223",
+          "name": "title",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "224",
+          "name": "item_format",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "225",
+          "name": "scoring_mode",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "226",
+          "name": "total_score",
+          "type": {
+            "id": "numeric",
+            "name": "numeric"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "227",
+          "name": "item_count",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "228",
+          "name": "tf_pct",
+          "type": {
+            "id": "jsonb",
+            "name": "jsonb"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "229",
+          "name": "allow_reorder",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "230",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "219"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "231",
+          "name": "exam_version_sections_pkey",
+          "unique": true,
+          "fieldIds": [
+            "219"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#8eb7ff",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 23,
+      "parentAreaId": "53zt0hqvekintz49t9au777vl",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "232",
+      "name": "audit_logs",
+      "schema": "public",
+      "x": -170.416623107134,
+      "y": -148.58728882641066,
+      "fields": [
+        {
+          "id": "233",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "234",
+          "name": "occurred_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "235",
+          "name": "actor_user_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "236",
+          "name": "action_code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "237",
+          "name": "entity_type",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "238",
+          "name": "entity_id",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "239",
+          "name": "before",
+          "type": {
+            "id": "jsonb",
+            "name": "jsonb"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "240",
+          "name": "after",
+          "type": {
+            "id": "jsonb",
+            "name": "jsonb"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "241",
+          "name": "request_id",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "242",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "233"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "243",
+          "name": "audit_logs_action_code_occurred_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "236",
+            "234"
+          ],
+          "createdAt": 1796656943145
+        },
+        {
+          "id": "244",
+          "name": "audit_logs_actor_user_id_occurred_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "235",
+            "234"
+          ],
+          "createdAt": 1796656943145
+        },
+        {
+          "id": "245",
+          "name": "audit_logs_entity_type_entity_id_occurred_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "237",
+            "238",
+            "234"
+          ],
+          "createdAt": 1796656943145
+        },
+        {
+          "id": "246",
+          "name": "audit_logs_pkey",
+          "unique": true,
+          "fieldIds": [
+            "233"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#9ef07a",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 6,
+      "parentAreaId": "0l84zlo9ong0m22dkquo7sg13",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "247",
+      "name": "exam_version_items",
+      "schema": "public",
+      "x": 3364.9593163468226,
+      "y": 856.4955313674751,
+      "fields": [
+        {
+          "id": "248",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "249",
+          "name": "exam_version_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "250",
+          "name": "section_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "251",
+          "name": "question_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "252",
+          "name": "blueprint_cell_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "253",
+          "name": "position",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "254",
+          "name": "score_max",
+          "type": {
+            "id": "numeric",
+            "name": "numeric"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "precision": 8,
+          "scale": 4,
+          "default": ""
+        },
+        {
+          "id": "255",
+          "name": "content_snapshot",
+          "type": {
+            "id": "jsonb",
+            "name": "jsonb"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "256",
+          "name": "stimulus_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "257",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "248"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "258",
+          "name": "exam_version_items_pkey",
+          "unique": true,
+          "fieldIds": [
+            "248"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#8eb7ff",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 22,
+      "parentAreaId": "53zt0hqvekintz49t9au777vl",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "259",
+      "name": "accepted_answers",
+      "schema": "public",
+      "x": 1604,
+      "y": 757.8238820139043,
+      "fields": [
+        {
+          "id": "260",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "261",
+          "name": "question_item_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "262",
+          "name": "value_normalized",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "263",
+          "name": "aliases",
+          "type": {
+            "id": "jsonb",
+            "name": "jsonb"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": "'[]'::jsonb"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "264",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "260"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "265",
+          "name": "accepted_answers_question_item_id_idx",
+          "unique": false,
+          "fieldIds": [
+            "261"
+          ],
+          "createdAt": 1796656943145
+        },
+        {
+          "id": "266",
+          "name": "accepted_answers_pkey",
+          "unique": true,
+          "fieldIds": [
+            "260"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#ff9f74",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 1,
+      "parentAreaId": "fgrz7622h9il2we9q3t10xg0h",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "267",
+      "name": "subjects",
+      "schema": "public",
+      "x": 736.4046469740609,
+      "y": -158.68654178676138,
+      "fields": [
+        {
+          "id": "268",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "269",
+          "name": "code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "270",
+          "name": "name",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "271",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "268"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "272",
+          "name": "subjects_pkey",
+          "unique": true,
+          "fieldIds": [
+            "268"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#42e0c0",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 39,
+      "parentAreaId": "z7z0mwrv02vgfx8z5sa90ytkg",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "273",
+      "name": "import_jobs",
+      "schema": "public",
+      "x": -665.9530810539623,
+      "y": -141.90205481547778,
+      "fields": [
+        {
+          "id": "274",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "275",
+          "name": "created_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "276",
+          "name": "status",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "277",
+          "name": "source_file_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "278",
+          "name": "result",
+          "type": {
+            "id": "jsonb",
+            "name": "jsonb"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "279",
+          "name": "created_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "280",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "274"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "281",
+          "name": "import_jobs_created_by_created_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "275",
+            "279"
+          ],
+          "createdAt": 1796656943147
+        },
+        {
+          "id": "282",
+          "name": "import_jobs_pkey",
+          "unique": true,
+          "fieldIds": [
+            "274"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#ff6363",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 28,
+      "parentAreaId": "n46llxqt6hguf34db5q8hvnvf",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "283",
+      "name": "blueprints",
+      "schema": "public",
+      "x": 2229.255110997592,
+      "y": 182.2292139731623,
+      "fields": [
+        {
+          "id": "284",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "285",
+          "name": "title",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "286",
+          "name": "template_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "287",
+          "name": "frame_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "288",
+          "name": "granularity",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "289",
+          "name": "status",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "290",
+          "name": "created_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "291",
+          "name": "organization_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "292",
+          "name": "created_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "293",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "284"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "294",
+          "name": "blueprints_created_by_idx",
+          "unique": false,
+          "fieldIds": [
+            "290"
+          ],
+          "createdAt": 1796656943145
+        },
+        {
+          "id": "295",
+          "name": "blueprints_pkey",
+          "unique": true,
+          "fieldIds": [
+            "284"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#c05dcf",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 9,
+      "parentAreaId": "y9wp7nq4s08zt2skwbwlpo8o2",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "296",
+      "name": "user_identities",
+      "schema": "public",
+      "x": -787.4682599689683,
+      "y": 568.6503925123733,
+      "fields": [
+        {
+          "id": "297",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "298",
+          "name": "user_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "299",
+          "name": "provider",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "300",
+          "name": "provider_subject",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "301",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "297"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "302",
+          "name": "user_identities_user_id_idx",
+          "unique": false,
+          "fieldIds": [
+            "298"
+          ],
+          "createdAt": 1796656943147
+        },
+        {
+          "id": "303",
+          "name": "user_identities_pkey",
+          "unique": true,
+          "fieldIds": [
+            "297"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 45,
+      "diagramId": "9d7aicp5kalr",
+      "parentAreaId": "da54qlo4bh5b7llys20wl6hn6"
+    },
+    {
+      "id": "304",
+      "name": "subscription_plans",
+      "schema": "public",
+      "x": 251.93841458287787,
+      "y": 1721.3070484855252,
+      "fields": [
+        {
+          "id": "305",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "306",
+          "name": "code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "307",
+          "name": "name",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "308",
+          "name": "feature_flags",
+          "type": {
+            "id": "jsonb",
+            "name": "jsonb"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "309",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "305"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "310",
+          "name": "subscription_plans_pkey",
+          "unique": true,
+          "fieldIds": [
+            "305"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#ffe374",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 40,
+      "parentAreaId": "niym2godjjp9fbz4z6egdmhtx",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "311",
+      "name": "question_items",
+      "schema": "public",
+      "x": 1324,
+      "y": 436,
+      "fields": [
+        {
+          "id": "312",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "313",
+          "name": "question_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "314",
+          "name": "position",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "315",
+          "name": "stem_idea",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "316",
+          "name": "correct_tf",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "317",
+          "name": "explanation",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "318",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "312"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "319",
+          "name": "question_items_pkey",
+          "unique": true,
+          "fieldIds": [
+            "312"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#ff9f74",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 35,
+      "parentAreaId": "fgrz7622h9il2we9q3t10xg0h",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "320",
+      "name": "user_secrets",
+      "schema": "public",
+      "x": -1140.8520438147864,
+      "y": 626.9824502326445,
+      "fields": [
+        {
+          "id": "321",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "322",
+          "name": "user_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "323",
+          "name": "purpose",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "324",
+          "name": "ciphertext",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "325",
+          "name": "last4",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "326",
+          "name": "updated_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "327",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "321"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "328",
+          "name": "user_secrets_pkey",
+          "unique": true,
+          "fieldIds": [
+            "321"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 48,
+      "diagramId": "9d7aicp5kalr",
+      "parentAreaId": "da54qlo4bh5b7llys20wl6hn6"
+    },
+    {
+      "id": "329",
+      "name": "attempt_answers",
+      "schema": "public",
+      "x": 1950.8134584795564,
+      "y": 1704.861205746434,
+      "fields": [
+        {
+          "id": "330",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "331",
+          "name": "attempt_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "332",
+          "name": "exam_version_item_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "333",
+          "name": "payload",
+          "type": {
+            "id": "jsonb",
+            "name": "jsonb"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "334",
+          "name": "is_correct",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "335",
+          "name": "score",
+          "type": {
+            "id": "numeric",
+            "name": "numeric"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "precision": 8,
+          "scale": 4,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "336",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "330"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "337",
+          "name": "attempt_answers_pkey",
+          "unique": true,
+          "fieldIds": [
+            "330"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#b067e9",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 3,
+      "parentAreaId": "bobrx0n68rjwn8cssufa4v31t",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "338",
+      "name": "file_attachments",
+      "schema": "public",
+      "x": -1271.5684074682567,
+      "y": -125.2465393978668,
+      "fields": [
+        {
+          "id": "339",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943146,
+          "default": ""
+        },
+        {
+          "id": "340",
+          "name": "file_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943146,
+          "default": ""
+        },
+        {
+          "id": "341",
+          "name": "entity_type",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943146,
+          "default": ""
+        },
+        {
+          "id": "342",
+          "name": "entity_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943146,
+          "default": ""
+        },
+        {
+          "id": "343",
+          "name": "role",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943146,
+          "default": ""
+        },
+        {
+          "id": "344",
+          "name": "position",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943146,
+          "default": "0"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "345",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "339"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "346",
+          "name": "file_attachments_entity_type_entity_id_idx",
+          "unique": false,
+          "fieldIds": [
+            "341",
+            "342"
+          ],
+          "createdAt": 1796656943146
+        },
+        {
+          "id": "347",
+          "name": "file_attachments_pkey",
+          "unique": true,
+          "fieldIds": [
+            "339"
+          ],
+          "createdAt": 1796656943146
+        }
+      ],
+      "color": "#ff6363",
+      "isView": false,
+      "createdAt": 1796656943146,
+      "order": 26,
+      "parentAreaId": "n46llxqt6hguf34db5q8hvnvf",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "348",
+      "name": "ownership_layers",
+      "schema": "public",
+      "x": 1301.5990663671791,
+      "y": 105.22974911000779,
+      "fields": [
+        {
+          "id": "349",
+          "name": "code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "350",
+          "name": "name",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "351",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "349"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "352",
+          "name": "ownership_layers_pkey",
+          "unique": true,
+          "fieldIds": [
+            "349"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#42e0c0",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 32,
+      "parentAreaId": "z7z0mwrv02vgfx8z5sa90ytkg",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "353",
+      "name": "app_settings",
+      "schema": "public",
+      "x": 109.16651635870767,
+      "y": -148.33351955301953,
+      "fields": [
+        {
+          "id": "354",
+          "name": "key",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "355",
+          "name": "value",
+          "type": {
+            "id": "jsonb",
+            "name": "jsonb"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "356",
+          "name": "updated_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "357",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "354"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "358",
+          "name": "app_settings_pkey",
+          "unique": true,
+          "fieldIds": [
+            "354"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#9ef07a",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 2,
+      "parentAreaId": "0l84zlo9ong0m22dkquo7sg13",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "359",
+      "name": "exam_deliveries",
+      "schema": "public",
+      "x": 1024.0931155058395,
+      "y": 1805.4005480292826,
+      "fields": [
+        {
+          "id": "360",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "361",
+          "name": "exam_version_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "362",
+          "name": "campaign_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "363",
+          "name": "classroom_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "364",
+          "name": "share_code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "365",
+          "name": "mode",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "366",
+          "name": "opens_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "367",
+          "name": "closes_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "368",
+          "name": "max_attempts",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "369",
+          "name": "show_solution",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "370",
+          "name": "created_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "371",
+          "name": "created_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "372",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "360"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "373",
+          "name": "exam_deliveries_exam_version_id_idx",
+          "unique": false,
+          "fieldIds": [
+            "361"
+          ],
+          "createdAt": 1796656943145
+        },
+        {
+          "id": "374",
+          "name": "exam_deliveries_pkey",
+          "unique": true,
+          "fieldIds": [
+            "360"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#ff6b8a",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 17,
+      "parentAreaId": "1j1qod99djutfwkbtq3nhxbmc",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "375",
+      "name": "exam_frames",
+      "schema": "public",
+      "x": 2229.255110997592,
+      "y": -489.42140195840574,
+      "fields": [
+        {
+          "id": "376",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "377",
+          "name": "name",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "378",
+          "name": "subject_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "379",
+          "name": "is_system",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": "FALSE"
+        },
+        {
+          "id": "380",
+          "name": "origin_template_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "381",
+          "name": "created_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "382",
+          "name": "organization_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "383",
+          "name": "created_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "384",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "376"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "385",
+          "name": "exam_frames_pkey",
+          "unique": true,
+          "fieldIds": [
+            "376"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#c05dcf",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 19,
+      "parentAreaId": "y9wp7nq4s08zt2skwbwlpo8o2",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "386",
+      "name": "questions",
+      "schema": "public",
+      "x": 661.8430852686804,
+      "y": 442.9258925241573,
+      "fields": [
+        {
+          "id": "387",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "388",
+          "name": "subject_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "389",
+          "name": "primary_topic_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "390",
+          "name": "item_format",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "391",
+          "name": "cognitive_level",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "392",
+          "name": "ownership_layer",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "393",
+          "name": "competency_code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "394",
+          "name": "status",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "395",
+          "name": "practice_eligible",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "396",
+          "name": "stimulus_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "397",
+          "name": "created_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "398",
+          "name": "organization_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "399",
+          "name": "stem",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "400",
+          "name": "solution",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "401",
+          "name": "yccd",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "402",
+          "name": "language",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "403",
+          "name": "answer_type",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "404",
+          "name": "estimated_time_sec",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "405",
+          "name": "difficulty_manual",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "406",
+          "name": "stem_normalized",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "407",
+          "name": "reviewed_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "408",
+          "name": "reviewed_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "409",
+          "name": "review_note",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "410",
+          "name": "created_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "411",
+          "name": "updated_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "412",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "387"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "413",
+          "name": "questions_created_by_idx",
+          "unique": false,
+          "fieldIds": [
+            "397"
+          ],
+          "createdAt": 1796656943147
+        },
+        {
+          "id": "414",
+          "name": "questions_inventory_idx",
+          "unique": false,
+          "fieldIds": [
+            "388",
+            "390",
+            "391",
+            "394",
+            "392"
+          ],
+          "createdAt": 1796656943147
+        },
+        {
+          "id": "415",
+          "name": "questions_stimulus_id_idx",
+          "unique": false,
+          "fieldIds": [
+            "396"
+          ],
+          "createdAt": 1796656943147
+        },
+        {
+          "id": "416",
+          "name": "questions_pkey",
+          "unique": true,
+          "fieldIds": [
+            "387"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#ff9f74",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 37,
+      "parentAreaId": "fgrz7622h9il2we9q3t10xg0h",
+      "diagramId": "9d7aicp5kalr",
+      "expanded": true
+    },
+    {
+      "id": "417",
+      "name": "classrooms",
+      "schema": "public",
+      "x": 691.2577646964901,
+      "y": 1563.806172021679,
+      "fields": [
+        {
+          "id": "418",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "419",
+          "name": "name",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "420",
+          "name": "organization_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "421",
+          "name": "created_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "422",
+          "name": "join_code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "423",
+          "name": "created_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "424",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "418"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "425",
+          "name": "classrooms_created_by_idx",
+          "unique": false,
+          "fieldIds": [
+            "421"
+          ],
+          "createdAt": 1796656943145
+        },
+        {
+          "id": "426",
+          "name": "classrooms_pkey",
+          "unique": true,
+          "fieldIds": [
+            "418"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#ff6b8a",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 11,
+      "parentAreaId": "1j1qod99djutfwkbtq3nhxbmc",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "427",
+      "name": "entitlements",
+      "schema": "public",
+      "x": -64.06158541712162,
+      "y": 1598.3070484855255,
+      "fields": [
+        {
+          "id": "428",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "429",
+          "name": "user_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "430",
+          "name": "organization_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "431",
+          "name": "plan_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "432",
+          "name": "status",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "433",
+          "name": "valid_from",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "434",
+          "name": "valid_until",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "435",
+          "name": "created_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "436",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "428"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "437",
+          "name": "entitlements_organization_id_idx",
+          "unique": false,
+          "fieldIds": [
+            "430"
+          ],
+          "createdAt": 1796656943145
+        },
+        {
+          "id": "438",
+          "name": "entitlements_user_id_idx",
+          "unique": false,
+          "fieldIds": [
+            "429"
+          ],
+          "createdAt": 1796656943145
+        },
+        {
+          "id": "439",
+          "name": "entitlements_pkey",
+          "unique": true,
+          "fieldIds": [
+            "428"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#ffe374",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 15,
+      "parentAreaId": "niym2godjjp9fbz4z6egdmhtx",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "440",
+      "name": "exam_spec_rows",
+      "schema": "public",
+      "x": 3028.8220268473574,
+      "y": 580.9704845895785,
+      "fields": [
+        {
+          "id": "441",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "442",
+          "name": "exam_spec_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "443",
+          "name": "position",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "444",
+          "name": "section_position",
+          "type": {
+            "id": "int",
+            "name": "int"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "445",
+          "name": "yccd",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "446",
+          "name": "topic_label",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "447",
+          "name": "cognitive_level",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "448",
+          "name": "item_format",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "449",
+          "name": "question_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "450",
+          "name": "subject_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "451",
+          "name": "score_max",
+          "type": {
+            "id": "numeric",
+            "name": "numeric"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "precision": 8,
+          "scale": 4,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "452",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "441"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "453",
+          "name": "exam_spec_rows_pkey",
+          "unique": true,
+          "fieldIds": [
+            "441"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#8eb7ff",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 20,
+      "parentAreaId": "53zt0hqvekintz49t9au777vl",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "454",
+      "name": "exam_specs",
+      "schema": "public",
+      "x": 3028.8220268473574,
+      "y": 394.9704845895785,
+      "fields": [
+        {
+          "id": "455",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "456",
+          "name": "exam_version_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "457",
+          "name": "status",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "458",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "455"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "459",
+          "name": "exam_specs_pkey",
+          "unique": true,
+          "fieldIds": [
+            "455"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#8eb7ff",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 21,
+      "parentAreaId": "53zt0hqvekintz49t9au777vl",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "460",
+      "name": "question_grades",
+      "schema": "public",
+      "x": 1014.9679163444082,
+      "y": 927.2329405268936,
+      "fields": [
+        {
+          "id": "461",
+          "name": "question_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "462",
+          "name": "grade_code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "463",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "461",
+            "462"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "464",
+          "name": "question_grades_pkey",
+          "unique": true,
+          "fieldIds": [
+            "461",
+            "462"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#ff9f74",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 34,
+      "parentAreaId": "fgrz7622h9il2we9q3t10xg0h",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "465",
+      "name": "blueprint_templates",
+      "schema": "public",
+      "x": 2226.8535041426217,
+      "y": -107.39729913384946,
+      "fields": [
+        {
+          "id": "466",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "467",
+          "name": "code",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "468",
+          "name": "name",
+          "type": {
+            "id": "text",
+            "name": "text"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "469",
+          "name": "default_frame_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "470",
+          "name": "subject_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "471",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "466"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "472",
+          "name": "blueprint_templates_pkey",
+          "unique": true,
+          "fieldIds": [
+            "466"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#c05dcf",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 8,
+      "parentAreaId": "y9wp7nq4s08zt2skwbwlpo8o2",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "473",
+      "name": "attempt_scores",
+      "schema": "public",
+      "x": 1933.8134584795564,
+      "y": 1983.861205746434,
+      "fields": [
+        {
+          "id": "474",
+          "name": "id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "475",
+          "name": "attempt_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "476",
+          "name": "exam_version_section_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": ""
+        },
+        {
+          "id": "477",
+          "name": "score",
+          "type": {
+            "id": "numeric",
+            "name": "numeric"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "precision": 8,
+          "scale": 4,
+          "default": ""
+        },
+        {
+          "id": "478",
+          "name": "detail",
+          "type": {
+            "id": "jsonb",
+            "name": "jsonb"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943145,
+          "default": "'{}'::jsonb"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "479",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "474"
+          ],
+          "createdAt": 1796656943154,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "480",
+          "name": "attempt_scores_pkey",
+          "unique": true,
+          "fieldIds": [
+            "474"
+          ],
+          "createdAt": 1796656943145
+        }
+      ],
+      "color": "#b067e9",
+      "isView": false,
+      "createdAt": 1796656943145,
+      "order": 4,
+      "parentAreaId": "bobrx0n68rjwn8cssufa4v31t",
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "481",
+      "name": "user_permissions",
+      "schema": "public",
+      "x": -805.6725723140881,
+      "y": 1018.0372895149424,
+      "fields": [
+        {
+          "id": "482",
+          "name": "user_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        },
+        {
+          "id": "483",
+          "name": "permission_id",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": true,
+          "unique": false,
+          "nullable": false,
+          "increment": false,
+          "createdAt": 1796656943147,
+          "default": ""
+        }
+      ],
+      "indexes": [
+        {
+          "id": "484",
+          "name": "",
+          "unique": true,
+          "fieldIds": [
+            "482",
+            "483"
+          ],
+          "createdAt": 1796656943155,
+          "isPrimaryKey": true
+        },
+        {
+          "id": "485",
+          "name": "user_permissions_pkey",
+          "unique": true,
+          "fieldIds": [
+            "482",
+            "483"
+          ],
+          "createdAt": 1796656943147
+        }
+      ],
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1796656943147,
+      "order": 46,
+      "diagramId": "9d7aicp5kalr",
+      "parentAreaId": "da54qlo4bh5b7llys20wl6hn6"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "486",
+      "name": "accepted_answers_question_item_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "311",
+      "targetSchema": "public",
+      "targetTableId": "259",
+      "sourceFieldId": "312",
+      "targetFieldId": "261",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "487",
+      "name": "attempt_answers_attempt_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "193",
+      "targetSchema": "public",
+      "targetTableId": "329",
+      "sourceFieldId": "194",
+      "targetFieldId": "331",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "488",
+      "name": "attempt_answers_exam_version_item_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "247",
+      "targetSchema": "public",
+      "targetTableId": "329",
+      "sourceFieldId": "248",
+      "targetFieldId": "332",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "489",
+      "name": "attempt_scores_attempt_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "193",
+      "targetSchema": "public",
+      "targetTableId": "473",
+      "sourceFieldId": "194",
+      "targetFieldId": "475",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "490",
+      "name": "attempt_scores_exam_version_section_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "218",
+      "targetSchema": "public",
+      "targetTableId": "473",
+      "sourceFieldId": "219",
+      "targetFieldId": "476",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "491",
+      "name": "attempts_delivery_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "359",
+      "targetSchema": "public",
+      "targetTableId": "193",
+      "sourceFieldId": "360",
+      "targetFieldId": "195",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "492",
+      "name": "attempts_exam_version_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "98",
+      "targetSchema": "public",
+      "targetTableId": "193",
+      "sourceFieldId": "99",
+      "targetFieldId": "196",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "493",
+      "name": "attempts_user_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "193",
+      "sourceFieldId": "131",
+      "targetFieldId": "197",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "494",
+      "name": "audit_logs_actor_user_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "232",
+      "sourceFieldId": "131",
+      "targetFieldId": "235",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "495",
+      "name": "blueprint_cells_blueprint_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "283",
+      "targetSchema": "public",
+      "targetTableId": "117",
+      "sourceFieldId": "284",
+      "targetFieldId": "119",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "496",
+      "name": "blueprint_cells_cognitive_level_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "111",
+      "targetSchema": "public",
+      "targetTableId": "117",
+      "sourceFieldId": "112",
+      "targetFieldId": "123",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "497",
+      "name": "blueprint_cells_item_format_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "33",
+      "targetSchema": "public",
+      "targetTableId": "117",
+      "sourceFieldId": "34",
+      "targetFieldId": "124",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "498",
+      "name": "blueprint_cells_section_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "50",
+      "targetSchema": "public",
+      "targetTableId": "117",
+      "sourceFieldId": "51",
+      "targetFieldId": "120",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "499",
+      "name": "blueprint_cells_subject_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "267",
+      "targetSchema": "public",
+      "targetTableId": "117",
+      "sourceFieldId": "268",
+      "targetFieldId": "121",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "500",
+      "name": "blueprint_cells_topic_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "169",
+      "targetSchema": "public",
+      "targetTableId": "117",
+      "sourceFieldId": "170",
+      "targetFieldId": "122",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "501",
+      "name": "blueprint_templates_default_frame_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "375",
+      "targetSchema": "public",
+      "targetTableId": "465",
+      "sourceFieldId": "376",
+      "targetFieldId": "469",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "502",
+      "name": "blueprint_templates_subject_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "267",
+      "targetSchema": "public",
+      "targetTableId": "465",
+      "sourceFieldId": "268",
+      "targetFieldId": "470",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "503",
+      "name": "blueprints_created_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "283",
+      "sourceFieldId": "131",
+      "targetFieldId": "290",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "504",
+      "name": "blueprints_frame_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "375",
+      "targetSchema": "public",
+      "targetTableId": "283",
+      "sourceFieldId": "376",
+      "targetFieldId": "287",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "505",
+      "name": "blueprints_organization_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "187",
+      "targetSchema": "public",
+      "targetTableId": "283",
+      "sourceFieldId": "188",
+      "targetFieldId": "291",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "506",
+      "name": "blueprints_template_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "465",
+      "targetSchema": "public",
+      "targetTableId": "283",
+      "sourceFieldId": "466",
+      "targetFieldId": "286",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "507",
+      "name": "choices_question_item_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "311",
+      "targetSchema": "public",
+      "targetTableId": "24",
+      "sourceFieldId": "312",
+      "targetFieldId": "26",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "508",
+      "name": "classrooms_created_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "417",
+      "sourceFieldId": "131",
+      "targetFieldId": "421",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "509",
+      "name": "classrooms_organization_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "187",
+      "targetSchema": "public",
+      "targetTableId": "417",
+      "sourceFieldId": "188",
+      "targetFieldId": "420",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "510",
+      "name": "enrollments_classroom_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "417",
+      "targetSchema": "public",
+      "targetTableId": "210",
+      "sourceFieldId": "418",
+      "targetFieldId": "212",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "511",
+      "name": "enrollments_user_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "210",
+      "sourceFieldId": "131",
+      "targetFieldId": "213",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "512",
+      "name": "entitlements_organization_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "187",
+      "targetSchema": "public",
+      "targetTableId": "427",
+      "sourceFieldId": "188",
+      "targetFieldId": "430",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "513",
+      "name": "entitlements_plan_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "304",
+      "targetSchema": "public",
+      "targetTableId": "427",
+      "sourceFieldId": "305",
+      "targetFieldId": "431",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "514",
+      "name": "entitlements_user_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "427",
+      "sourceFieldId": "131",
+      "targetFieldId": "429",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "515",
+      "name": "exam_campaigns_classroom_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "417",
+      "targetSchema": "public",
+      "targetTableId": "79",
+      "sourceFieldId": "418",
+      "targetFieldId": "84",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "516",
+      "name": "exam_campaigns_created_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "79",
+      "sourceFieldId": "131",
+      "targetFieldId": "82",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "517",
+      "name": "exam_campaigns_organization_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "187",
+      "targetSchema": "public",
+      "targetTableId": "79",
+      "sourceFieldId": "188",
+      "targetFieldId": "83",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "518",
+      "name": "exam_deliveries_campaign_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "79",
+      "targetSchema": "public",
+      "targetTableId": "359",
+      "sourceFieldId": "80",
+      "targetFieldId": "362",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "519",
+      "name": "exam_deliveries_classroom_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "417",
+      "targetSchema": "public",
+      "targetTableId": "359",
+      "sourceFieldId": "418",
+      "targetFieldId": "363",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "520",
+      "name": "exam_deliveries_created_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "359",
+      "sourceFieldId": "131",
+      "targetFieldId": "370",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "521",
+      "name": "exam_deliveries_exam_version_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "98",
+      "targetSchema": "public",
+      "targetTableId": "359",
+      "sourceFieldId": "99",
+      "targetFieldId": "361",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "522",
+      "name": "exam_frame_sections_frame_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "375",
+      "targetSchema": "public",
+      "targetTableId": "50",
+      "sourceFieldId": "376",
+      "targetFieldId": "52",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "523",
+      "name": "exam_frame_sections_item_format_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "33",
+      "targetSchema": "public",
+      "targetTableId": "50",
+      "sourceFieldId": "34",
+      "targetFieldId": "55",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "524",
+      "name": "exam_frames_created_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "375",
+      "sourceFieldId": "131",
+      "targetFieldId": "381",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "525",
+      "name": "exam_frames_organization_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "187",
+      "targetSchema": "public",
+      "targetTableId": "375",
+      "sourceFieldId": "188",
+      "targetFieldId": "382",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "526",
+      "name": "exam_frames_origin_template_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "465",
+      "targetSchema": "public",
+      "targetTableId": "375",
+      "sourceFieldId": "466",
+      "targetFieldId": "380",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "527",
+      "name": "exam_frames_subject_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "267",
+      "targetSchema": "public",
+      "targetTableId": "375",
+      "sourceFieldId": "268",
+      "targetFieldId": "378",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "528",
+      "name": "exam_spec_rows_cognitive_level_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "111",
+      "targetSchema": "public",
+      "targetTableId": "440",
+      "sourceFieldId": "112",
+      "targetFieldId": "447",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "529",
+      "name": "exam_spec_rows_exam_spec_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "454",
+      "targetSchema": "public",
+      "targetTableId": "440",
+      "sourceFieldId": "455",
+      "targetFieldId": "442",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "530",
+      "name": "exam_spec_rows_item_format_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "33",
+      "targetSchema": "public",
+      "targetTableId": "440",
+      "sourceFieldId": "34",
+      "targetFieldId": "448",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "531",
+      "name": "exam_spec_rows_question_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "386",
+      "targetSchema": "public",
+      "targetTableId": "440",
+      "sourceFieldId": "387",
+      "targetFieldId": "449",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "532",
+      "name": "exam_spec_rows_subject_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "267",
+      "targetSchema": "public",
+      "targetTableId": "440",
+      "sourceFieldId": "268",
+      "targetFieldId": "450",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "533",
+      "name": "exam_specs_exam_version_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "98",
+      "targetSchema": "public",
+      "targetTableId": "454",
+      "sourceFieldId": "99",
+      "targetFieldId": "456",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "534",
+      "name": "exam_version_items_blueprint_cell_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "117",
+      "targetSchema": "public",
+      "targetTableId": "247",
+      "sourceFieldId": "118",
+      "targetFieldId": "252",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "535",
+      "name": "exam_version_items_exam_version_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "98",
+      "targetSchema": "public",
+      "targetTableId": "247",
+      "sourceFieldId": "99",
+      "targetFieldId": "249",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "536",
+      "name": "exam_version_items_question_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "386",
+      "targetSchema": "public",
+      "targetTableId": "247",
+      "sourceFieldId": "387",
+      "targetFieldId": "251",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "537",
+      "name": "exam_version_items_section_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "218",
+      "targetSchema": "public",
+      "targetTableId": "247",
+      "sourceFieldId": "219",
+      "targetFieldId": "250",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "538",
+      "name": "exam_version_sections_exam_version_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "98",
+      "targetSchema": "public",
+      "targetTableId": "218",
+      "sourceFieldId": "99",
+      "targetFieldId": "220",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "539",
+      "name": "exam_version_sections_frame_section_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "50",
+      "targetSchema": "public",
+      "targetTableId": "218",
+      "sourceFieldId": "51",
+      "targetFieldId": "221",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "540",
+      "name": "exam_version_sections_item_format_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "33",
+      "targetSchema": "public",
+      "targetTableId": "218",
+      "sourceFieldId": "34",
+      "targetFieldId": "224",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "541",
+      "name": "exam_versions_blueprint_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "283",
+      "targetSchema": "public",
+      "targetTableId": "98",
+      "sourceFieldId": "284",
+      "targetFieldId": "101",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "542",
+      "name": "exam_versions_exam_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "1",
+      "targetSchema": "public",
+      "targetTableId": "98",
+      "sourceFieldId": "2",
+      "targetFieldId": "100",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "543",
+      "name": "exam_versions_locked_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "98",
+      "sourceFieldId": "131",
+      "targetFieldId": "106",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "544",
+      "name": "exams_created_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "1",
+      "sourceFieldId": "131",
+      "targetFieldId": "7",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "545",
+      "name": "exams_organization_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "187",
+      "targetSchema": "public",
+      "targetTableId": "1",
+      "sourceFieldId": "188",
+      "targetFieldId": "8",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "546",
+      "name": "exams_ownership_layer_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "348",
+      "targetSchema": "public",
+      "targetTableId": "1",
+      "sourceFieldId": "349",
+      "targetFieldId": "6",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "547",
+      "name": "file_attachments_file_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "148",
+      "targetSchema": "public",
+      "targetTableId": "338",
+      "sourceFieldId": "149",
+      "targetFieldId": "340",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "548",
+      "name": "import_jobs_created_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "273",
+      "sourceFieldId": "131",
+      "targetFieldId": "275",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "549",
+      "name": "import_jobs_source_file_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "148",
+      "targetSchema": "public",
+      "targetTableId": "273",
+      "sourceFieldId": "149",
+      "targetFieldId": "277",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "550",
+      "name": "question_grades_grade_code_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "13",
+      "targetSchema": "public",
+      "targetTableId": "460",
+      "sourceFieldId": "14",
+      "targetFieldId": "462",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "551",
+      "name": "question_grades_question_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "386",
+      "targetSchema": "public",
+      "targetTableId": "460",
+      "sourceFieldId": "387",
+      "targetFieldId": "461",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "552",
+      "name": "question_items_question_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "386",
+      "targetSchema": "public",
+      "targetTableId": "311",
+      "sourceFieldId": "387",
+      "targetFieldId": "313",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "553",
+      "name": "question_topics_question_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "386",
+      "targetSchema": "public",
+      "targetTableId": "43",
+      "sourceFieldId": "387",
+      "targetFieldId": "44",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "554",
+      "name": "question_topics_topic_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "169",
+      "targetSchema": "public",
+      "targetTableId": "43",
+      "sourceFieldId": "170",
+      "targetFieldId": "45",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "555",
+      "name": "questions_cognitive_level_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "111",
+      "targetSchema": "public",
+      "targetTableId": "386",
+      "sourceFieldId": "112",
+      "targetFieldId": "391",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "556",
+      "name": "questions_competency_code_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "38",
+      "targetSchema": "public",
+      "targetTableId": "386",
+      "sourceFieldId": "39",
+      "targetFieldId": "393",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "557",
+      "name": "questions_created_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "386",
+      "sourceFieldId": "131",
+      "targetFieldId": "397",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "558",
+      "name": "questions_item_format_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "33",
+      "targetSchema": "public",
+      "targetTableId": "386",
+      "sourceFieldId": "34",
+      "targetFieldId": "390",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "559",
+      "name": "questions_organization_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "187",
+      "targetSchema": "public",
+      "targetTableId": "386",
+      "sourceFieldId": "188",
+      "targetFieldId": "398",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "560",
+      "name": "questions_ownership_layer_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "348",
+      "targetSchema": "public",
+      "targetTableId": "386",
+      "sourceFieldId": "349",
+      "targetFieldId": "392",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "561",
+      "name": "questions_primary_topic_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "169",
+      "targetSchema": "public",
+      "targetTableId": "386",
+      "sourceFieldId": "170",
+      "targetFieldId": "389",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "562",
+      "name": "questions_reviewed_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "386",
+      "sourceFieldId": "131",
+      "targetFieldId": "407",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "563",
+      "name": "questions_stimulus_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "158",
+      "targetSchema": "public",
+      "targetTableId": "386",
+      "sourceFieldId": "159",
+      "targetFieldId": "396",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "564",
+      "name": "questions_subject_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "267",
+      "targetSchema": "public",
+      "targetTableId": "386",
+      "sourceFieldId": "268",
+      "targetFieldId": "388",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "565",
+      "name": "role_permissions_permission_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "19",
+      "targetSchema": "public",
+      "targetTableId": "74",
+      "sourceFieldId": "20",
+      "targetFieldId": "76",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "566",
+      "name": "role_permissions_role_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "181",
+      "targetSchema": "public",
+      "targetTableId": "74",
+      "sourceFieldId": "182",
+      "targetFieldId": "75",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "567",
+      "name": "stimuli_created_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "158",
+      "sourceFieldId": "131",
+      "targetFieldId": "163",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "568",
+      "name": "stimuli_organization_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "187",
+      "targetSchema": "public",
+      "targetTableId": "158",
+      "sourceFieldId": "188",
+      "targetFieldId": "164",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "569",
+      "name": "stimuli_subject_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "267",
+      "targetSchema": "public",
+      "targetTableId": "158",
+      "sourceFieldId": "268",
+      "targetFieldId": "160",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "570",
+      "name": "topics_parent_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "169",
+      "targetSchema": "public",
+      "targetTableId": "169",
+      "sourceFieldId": "170",
+      "targetFieldId": "172",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "571",
+      "name": "topics_subject_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "267",
+      "targetSchema": "public",
+      "targetTableId": "169",
+      "sourceFieldId": "268",
+      "targetFieldId": "171",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "572",
+      "name": "user_consents_user_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "90",
+      "sourceFieldId": "131",
+      "targetFieldId": "92",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "573",
+      "name": "user_identities_user_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "296",
+      "sourceFieldId": "131",
+      "targetFieldId": "298",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "574",
+      "name": "user_permissions_permission_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "19",
+      "targetSchema": "public",
+      "targetTableId": "481",
+      "sourceFieldId": "20",
+      "targetFieldId": "483",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "575",
+      "name": "user_permissions_user_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "481",
+      "sourceFieldId": "131",
+      "targetFieldId": "482",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "576",
+      "name": "user_roles_role_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "181",
+      "targetSchema": "public",
+      "targetTableId": "143",
+      "sourceFieldId": "182",
+      "targetFieldId": "145",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "577",
+      "name": "user_roles_user_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "143",
+      "sourceFieldId": "131",
+      "targetFieldId": "144",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "578",
+      "name": "user_secrets_user_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "320",
+      "sourceFieldId": "131",
+      "targetFieldId": "322",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "579",
+      "name": "users_organization_id_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "187",
+      "targetSchema": "public",
+      "targetTableId": "130",
+      "sourceFieldId": "188",
+      "targetFieldId": "136",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    }
+  ],
+  "dependencies": [],
+  "areas": [
+    {
+      "id": "580",
+      "name": "Nhật ký",
+      "x": -190.416623107134,
+      "y": -184.58728882641066,
+      "width": 543.5831394658417,
+      "height": 386,
+      "color": "#9ef07a",
+      "order": 0,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "581",
+      "name": "Giao đề",
+      "x": 671.2577646964901,
+      "y": 1527.806172021679,
+      "width": 623,
+      "height": 700,
+      "color": "#ff6b8a",
+      "order": 7,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "582",
+      "name": "Đề thi",
+      "x": 3008.8220268473574,
+      "y": 12.97048458957854,
+      "width": 660,
+      "height": 1206,
+      "color": "#8eb7ff",
+      "order": 6,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "583",
+      "name": "Bài làm",
+      "x": 1556.8134584795564,
+      "y": 1667.861205746434,
+      "width": 640,
+      "height": 540,
+      "color": "#b067e9",
+      "order": 8,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "584",
+      "name": "Ngân hàng",
+      "x": 573,
+      "y": 400,
+      "width": 1326,
+      "height": 978,
+      "color": "#ff9f74",
+      "order": 3,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "585",
+      "name": "Tệp",
+      "x": -1288.9530810539623,
+      "y": -177.90205481547784,
+      "width": 867,
+      "height": 322,
+      "color": "#ff6363",
+      "order": 4,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "586",
+      "name": "Gói",
+      "x": -84.06158541712188,
+      "y": 1562.3070484855255,
+      "width": 579,
+      "height": 354,
+      "color": "#ffe374",
+      "order": 1,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "587",
+      "name": "Ma trận",
+      "x": 2209.255110997592,
+      "y": -554.7707860268376,
+      "width": 647,
+      "height": 1087,
+      "color": "#c05dcf",
+      "order": 5,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "588",
+      "name": "Phân loại",
+      "x": 701.4229483810832,
+      "y": -217.649938972717,
+      "width": 1164,
+      "height": 493,
+      "color": "#42e0c0",
+      "order": 2,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "589",
+      "name": "Định danh",
+      "x": -1217.4045664863384,
+      "y": 552.0751660807082,
+      "width": 1198,
+      "height": 959,
+      "color": "#4dee8a"
+    }
+  ],
+  "customTypes": [],
+  "notes": []
+}

@@ -14,7 +14,7 @@
 | | |
 |--|--|
 | **Milestone** | **M1 — Schema v2 + Audit** |
-| **Slice doing** | M1.1 Workshop ERD v2 + ADR-06 (file slice tạo khi bắt đầu — xem [M1](./milestones/M1-schema-v2.md)) |
+| **Slice doing** | M1.3 Human Approve (ADR-06 còn Proposed) |
 | **Next** | M1.2 Prisma schema + migrations + seed |
 
 ---

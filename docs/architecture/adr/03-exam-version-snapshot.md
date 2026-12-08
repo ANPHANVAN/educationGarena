@@ -2,7 +2,8 @@
 
 - **Status:** Accepted  
 - **Date:** 2026-11-24  
-- **Context:** BA `05`/`09`: sửa bank không được đổi đề đã thi; đặc tả → validate → LOCK bắt buộc; đã có Attempt thì không sửa đáp án trên version đó.
+- **Context:** BA `05`/`09`: sửa bank không được đổi đề đã thi; đặc tả → validate → LOCK bắt buộc; đã có Attempt thì không sửa đáp án trên version đó.  
+- **Xem thêm:** [ADR-06](./06-schema-v2.md) — copy cả thang điểm sang `exam_version_sections`; thứ tự xáo nằm trên từng attempt, không phải một thứ tự chung của version.
 
 ## Decision
 

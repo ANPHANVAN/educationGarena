@@ -35,6 +35,15 @@ pnpm dev
 | Deploy / CI | `pnpm --filter @educational-arena/api prisma:migrate:deploy` | `prisma migrate deploy` — chỉ áp dụng đã commit |
 | Không dùng | `prisma db push` | Không phải quy trình chính (trừ prototype throwaway) |
 
+**Schema v2** (`20261207140000_schema_v2`) thay migration init. Database local đã áp init **không** migrate tiếp được. Chỉ trên DB dev của repo (`localhost:5433`, database `educational_arena` — không phải Postgres khác trên `:5432`):
+
+```bash
+pnpm --filter @educational-arena/shared build
+pnpm --filter @educational-arena/api exec prisma migrate reset
+```
+
+Lệnh này xóa toàn bộ dữ liệu DB đó rồi áp baseline và seed lại (`teacher@demo.local` / `password123`, taxonomy Toán, khung `TN_THPT_TOAN_2025`, plan `free`).
+
 | Service | URL |
 |---------|-----|
 | Web | http://localhost:3000 |
@@ -63,7 +72,7 @@ Mailpit và MinIO trong compose là hạ tầng sẵn cho adapter thật ở M2 
 apps/web                 Next.js App Router
 apps/api                 NestJS modular monolith + Prisma
   src/platform/          Kernel (config, logging, database, clock, mail, …)
-  src/modules/           identity, taxonomy, settings, files,
+  src/modules/           identity, taxonomy, settings, audit, files,
                          bank, blueprint, exam, delivery, result, entitlement
 packages/shared          Zod schemas + permission codes
 ```

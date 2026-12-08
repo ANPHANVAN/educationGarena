@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
+import { AuditModule } from '#modules/audit/audit.module.js';
 import { BankModule } from '#modules/bank/bank.module.js';
 import { BlueprintModule } from '#modules/blueprint/blueprint.module.js';
 import { DeliveryModule } from '#modules/delivery/delivery.module.js';
@@ -26,6 +27,7 @@ import { MailModule } from '#platform/mail/mail.module.js';
     PrismaModule,
     ClockModule,
     MailModule,
+    AuditModule,
     SettingsModule,
     HealthModule,
     IdentityModule,

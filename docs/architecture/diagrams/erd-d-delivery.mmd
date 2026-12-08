@@ -1,20 +1,55 @@
 ---
-title: ERD D — Delivery Attempt Result
+title: ERD D — Delivery Attempt Result (schema v2)
 ---
 erDiagram
-  EXAM_VERSIONS ||--o{ EXAM_DELIVERIES : assigned
-  CLASSROOMS ||--o{ EXAM_DELIVERIES : optional_class
+  USERS ||--o{ CLASSROOMS : creates
+  ORGANIZATIONS |o--o{ CLASSROOMS : "org nullable"
+  CLASSROOMS ||--o{ ENROLLMENTS : has
+  USERS ||--o{ ENROLLMENTS : joins
+  USERS ||--o{ EXAM_CAMPAIGNS : creates
+  CLASSROOMS |o--o{ EXAM_CAMPAIGNS : optional
+  EXAM_CAMPAIGNS |o--o{ EXAM_DELIVERIES : "optional cover"
+  EXAM_VERSIONS ||--o{ EXAM_DELIVERIES : "one locked version"
+  CLASSROOMS |o--o{ EXAM_DELIVERIES : optional
   EXAM_DELIVERIES ||--o{ ATTEMPTS : opens
   USERS ||--o{ ATTEMPTS : takes
   EXAM_VERSIONS ||--o{ ATTEMPTS : on
   ATTEMPTS ||--o{ ATTEMPT_ANSWERS : has
   EXAM_VERSION_ITEMS ||--o{ ATTEMPT_ANSWERS : targets
   ATTEMPTS ||--o{ ATTEMPT_SCORES : scored
+  EXAM_VERSION_SECTIONS ||--o{ ATTEMPT_SCORES : per_section
+
+  CLASSROOMS {
+    uuid id PK
+    string name
+    uuid organization_id FK "nullable"
+    uuid created_by FK
+    string join_code UK
+  }
+  ENROLLMENTS {
+    uuid id PK
+    uuid classroom_id FK
+    uuid user_id FK
+    string role "student or teacher"
+    string status "active or left"
+  }
+  EXAM_CAMPAIGNS {
+    uuid id PK
+    string title
+    uuid created_by FK
+    uuid classroom_id FK "nullable"
+    timestamptz opens_at "nullable"
+    timestamptz closes_at "nullable"
+  }
   EXAM_DELIVERIES {
     uuid id PK
     uuid exam_version_id FK
+    uuid campaign_id FK "nullable"
+    uuid classroom_id FK "nullable"
     string share_code UK
-    string mode
+    string mode "exam or practice"
+    int max_attempts
+    string show_solution "after_submit never entitlement"
   }
   ATTEMPTS {
     uuid id PK
@@ -22,25 +57,23 @@ erDiagram
     uuid exam_version_id FK
     uuid user_id FK
     string status
-    numeric total_score
+    jsonb presentation "per student shuffle"
+    jsonb meta
+    string active_slot UK "nullable"
+    numeric total_score "nullable"
   }
   ATTEMPT_ANSWERS {
     uuid id PK
     uuid attempt_id FK
     uuid exam_version_item_id FK
-    jsonb payload
-    numeric score
+    jsonb payload "choiceId or tf items or text"
+    boolean is_correct "nullable"
+    numeric score "nullable"
   }
   ATTEMPT_SCORES {
     uuid id PK
     uuid attempt_id FK
+    uuid exam_version_section_id FK
     numeric score
-  }
-  EXAM_VERSIONS {
-    uuid id PK
-    string status
-  }
-  EXAM_VERSION_ITEMS {
-    uuid id PK
-    uuid exam_version_id FK
+    jsonb detail
   }

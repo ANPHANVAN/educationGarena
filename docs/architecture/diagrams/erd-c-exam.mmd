@@ -1,59 +1,119 @@
 ---
-title: ERD C — Frame Blueprint Exam Spec
+title: ERD C — Frame Blueprint Exam Spec (schema v2)
 ---
 erDiagram
   EXAM_FRAMES ||--o{ EXAM_FRAME_SECTIONS : has
-  BLUEPRINT_TEMPLATES ||--o{ BLUEPRINTS : instantiates
+  EXAM_FRAMES ||--o{ BLUEPRINT_TEMPLATES : "default frame"
+  BLUEPRINT_TEMPLATES |o--o{ EXAM_FRAMES : "clone origin"
   EXAM_FRAMES ||--o{ BLUEPRINTS : uses
+  BLUEPRINT_TEMPLATES |o--o{ BLUEPRINTS : optional
   BLUEPRINTS ||--o{ BLUEPRINT_CELLS : has
-  SUBJECTS ||--o{ BLUEPRINT_CELLS : cell_subject
-  BLUEPRINTS ||--o{ EXAM_VERSIONS : generates
+  EXAM_FRAME_SECTIONS ||--o{ BLUEPRINT_CELLS : "fills section"
+  SUBJECTS ||--o{ BLUEPRINT_CELLS : "cell subject"
+  TOPICS ||--o{ BLUEPRINT_CELLS : topic
+  BLUEPRINTS |o--o{ EXAM_VERSIONS : "null if picked"
   EXAMS ||--o{ EXAM_VERSIONS : versions
-  EXAM_VERSIONS ||--o{ EXAM_VERSION_ITEMS : contains
-  EXAM_VERSIONS ||--o{ EXAM_SPECS : has
+  EXAM_VERSIONS ||--o{ EXAM_VERSION_SECTIONS : "score copy"
+  EXAM_FRAME_SECTIONS |o--o{ EXAM_VERSION_SECTIONS : "trace"
+  EXAM_VERSIONS ||--o| EXAM_SPECS : spec
   EXAM_SPECS ||--o{ EXAM_SPEC_ROWS : rows
-  QUESTIONS ||--o{ EXAM_VERSION_ITEMS : ref
-  BLUEPRINT_CELLS ||--o{ EXAM_VERSION_ITEMS : from_cell
+  EXAM_VERSIONS ||--o{ EXAM_VERSION_ITEMS : contains
+  EXAM_VERSION_SECTIONS ||--o{ EXAM_VERSION_ITEMS : in
+  QUESTIONS ||--o{ EXAM_VERSION_ITEMS : "audit ref"
+  BLUEPRINT_CELLS |o--o{ EXAM_VERSION_ITEMS : "from cell"
+
   EXAM_FRAMES {
     uuid id PK
     string name
+    uuid subject_id FK "nullable if multi"
+    boolean is_system
+    uuid created_by FK "nullable"
+    uuid origin_template_id FK "nullable"
   }
   EXAM_FRAME_SECTIONS {
     uuid id PK
     uuid frame_id FK
-    string scoring_mode
+    int position
+    string item_format
+    string scoring_mode "per_item or tf_pct"
     numeric total_score
+    int item_count
+    jsonb tf_pct "nullable"
+  }
+  BLUEPRINT_TEMPLATES {
+    uuid id PK
+    string code UK
+    uuid default_frame_id FK
+    uuid subject_id FK "nullable"
   }
   BLUEPRINTS {
     uuid id PK
     uuid frame_id FK
-    string granularity
+    uuid template_id FK "nullable"
+    string granularity "COARSE or FINE"
+    string status "draft or ready"
   }
   BLUEPRINT_CELLS {
     uuid id PK
     uuid blueprint_id FK
+    uuid section_id FK
     uuid subject_id FK
     uuid topic_id FK
+    string cognitive_level
+    string item_format
     int count
+    jsonb extra_filters
+  }
+  EXAMS {
+    uuid id PK
+    string title
+    int duration_sec
+    string source "generated or picked"
+    string ownership_layer
+    uuid created_by FK
+    uuid organization_id FK "nullable"
   }
   EXAM_VERSIONS {
     uuid id PK
     uuid exam_id FK
-    string status
+    uuid blueprint_id FK "nullable"
+    string status "draft or locked"
+    boolean shuffle_items
+    boolean shuffle_choices
+    timestamptz locked_at "nullable"
+  }
+  EXAM_VERSION_SECTIONS {
+    uuid id PK
+    uuid exam_version_id FK
+    uuid frame_section_id FK "nullable"
+    int position
+    string scoring_mode
+    numeric total_score
+    jsonb tf_pct "nullable"
   }
   EXAM_VERSION_ITEMS {
     uuid id PK
     uuid exam_version_id FK
+    uuid section_id FK
     uuid question_id FK
-    jsonb content_snapshot
+    uuid blueprint_cell_id FK "nullable"
+    int position
+    numeric score_max
+    jsonb content_snapshot "required when locked"
+    uuid stimulus_id "denormalized no FK"
   }
   EXAM_SPECS {
     uuid id PK
-    uuid exam_version_id FK
-    string status
+    uuid exam_version_id UK
+    string status "draft or locked"
   }
   EXAM_SPEC_ROWS {
     uuid id PK
     uuid exam_spec_id FK
+    int position
+    int section_position
     text yccd
+    string topic_label
+    uuid question_id FK
+    numeric score_max
   }

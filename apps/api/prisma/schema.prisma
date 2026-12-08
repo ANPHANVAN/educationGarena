@@ -7,18 +7,212 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// --- lifecycle enums (code-enforced). Business codes live in lookup tables. ---
+
+enum UserStatus {
+  active
+  disabled
+
+  @@map("user_status")
+}
+
+enum QuestionStatus {
+  draft
+  in_review
+  approved
+  rejected
+  archived
+
+  @@map("question_status")
+}
+
+enum BundlePolicy {
+  atomic
+  shared
+
+  @@map("bundle_policy")
+}
+
+enum AnswerType {
+  number
+  string
+  expression
+
+  @@map("answer_type")
+}
+
+enum ScoringMode {
+  per_item
+  tf_pct
+
+  @@map("scoring_mode")
+}
+
+enum Granularity {
+  COARSE
+  FINE
+
+  @@map("granularity")
+}
+
+enum BlueprintStatus {
+  draft
+  ready
+
+  @@map("blueprint_status")
+}
+
+enum ExamSource {
+  generated
+  picked
+
+  @@map("exam_source")
+}
+
+enum ExamVersionStatus {
+  draft
+  locked
+
+  @@map("exam_version_status")
+}
+
+enum ExamSpecStatus {
+  draft
+  locked
+
+  @@map("exam_spec_status")
+}
+
+enum DeliveryMode {
+  exam
+  practice
+
+  @@map("delivery_mode")
+}
+
+enum ShowSolutionPolicy {
+  after_submit
+  never
+  entitlement
+
+  @@map("show_solution_policy")
+}
+
+enum EnrollmentRole {
+  student
+  teacher
+
+  @@map("enrollment_role")
+}
+
+enum EnrollmentStatus {
+  active
+  left
+
+  @@map("enrollment_status")
+}
+
+enum AttemptStatus {
+  in_progress
+  submitted
+  auto_submitted
+
+  @@map("attempt_status")
+}
+
+enum EntitlementStatus {
+  active
+  expired
+  revoked
+
+  @@map("entitlement_status")
+}
+
+enum ImportJobStatus {
+  pending
+  done
+  failed
+
+  @@map("import_job_status")
+}
+
+// --- identity ---
+
 model User {
-  id             String    @id @default(uuid()) @db.Uuid
-  email          String    @unique
-  passwordHash   String    @map("password_hash")
-  displayName    String    @map("display_name")
-  organizationId String?   @map("organization_id") @db.Uuid
-  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  id              String     @id @default(uuid()) @db.Uuid
+  email           String     @unique
+  passwordHash    String?    @map("password_hash")
+  displayName     String     @map("display_name")
+  status          UserStatus @default(active)
+  organizationId  String?    @map("organization_id") @db.Uuid
+  emailVerifiedAt DateTime?  @map("email_verified_at") @db.Timestamptz(6)
+  createdAt       DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  roles           UserRole[]
-  userPermissions UserPermission[]
+  organization       Organization?  @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  identities         UserIdentity[]
+  consents           UserConsent[]
+  secrets            UserSecret[]
+  roles              UserRole[]
+  userPermissions    UserPermission[]
+  authoredQuestions  Question[]     @relation("QuestionAuthor")
+  reviewedQuestions  Question[]     @relation("QuestionReviewer")
+  authoredStimuli    Stimulus[]     @relation("StimulusAuthor")
+  authoredFrames     ExamFrame[]    @relation("FrameAuthor")
+  authoredBlueprints Blueprint[]    @relation("BlueprintAuthor")
+  authoredExams      Exam[]         @relation("ExamAuthor")
+  lockedVersions     ExamVersion[]  @relation("VersionLocker")
+  authoredClassrooms Classroom[]    @relation("ClassroomAuthor")
+  enrollments        Enrollment[]
+  authoredCampaigns  ExamCampaign[] @relation("CampaignAuthor")
+  authoredDeliveries ExamDelivery[] @relation("DeliveryAuthor")
+  attempts           Attempt[]
+  importJobs         ImportJob[]    @relation("ImportJobAuthor")
+  entitlements       Entitlement[]  @relation("UserEntitlement")
+  auditLogs          AuditLog[]     @relation("AuditActor")
 
+  @@index([organizationId])
   @@map("users")
+}
+
+model UserIdentity {
+  id              String @id @default(uuid()) @db.Uuid
+  userId          String @map("user_id") @db.Uuid
+  provider        String
+  providerSubject String @map("provider_subject")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerSubject])
+  @@index([userId])
+  @@map("user_identities")
+}
+
+model UserConsent {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @map("user_id") @db.Uuid
+  documentCode    String   @map("document_code")
+  documentVersion String   @map("document_version")
+  acceptedAt      DateTime @map("accepted_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, documentCode, documentVersion])
+  @@map("user_consents")
+}
+
+model UserSecret {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  purpose    String
+  ciphertext String
+  last4      String   @map("last4")
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, purpose])
+  @@map("user_secrets")
 }
 
 model Role {
@@ -75,31 +269,25 @@ model UserPermission {
   @@map("user_permissions")
 }
 
-model Subject {
-  id   String @id @default(uuid()) @db.Uuid
-  code String @unique
-  name String
-
-  topics Topic[]
-
-  @@map("subjects")
-}
-
-model Topic {
-  id        String  @id @default(uuid()) @db.Uuid
-  subjectId String  @map("subject_id") @db.Uuid
-  parentId  String? @map("parent_id") @db.Uuid
-  code      String
+model Organization {
+  id        String   @id @default(uuid()) @db.Uuid
   name      String
-  depth     Int
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
-  subject  Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
-  parent   Topic?  @relation("TopicTree", fields: [parentId], references: [id], onDelete: Cascade)
-  children Topic[] @relation("TopicTree")
+  users        User[]
+  questions    Question[]
+  stimuli      Stimulus[]
+  frames       ExamFrame[]
+  blueprints   Blueprint[]
+  exams        Exam[]
+  classrooms   Classroom[]
+  campaigns    ExamCampaign[]
+  entitlements Entitlement[]  @relation("OrgEntitlement")
 
-  @@unique([subjectId, code])
-  @@map("topics")
+  @@map("organizations")
 }
+
+// --- settings / audit / entitlement ---
 
 model AppSetting {
   key       String   @id
@@ -107,4 +295,692 @@ model AppSetting {
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   @@map("app_settings")
+}
+
+model AuditLog {
+  id          String   @id @default(uuid()) @db.Uuid
+  occurredAt  DateTime @map("occurred_at") @db.Timestamptz(6)
+  actorUserId String?  @map("actor_user_id") @db.Uuid
+  actionCode  String   @map("action_code")
+  entityType  String   @map("entity_type")
+  entityId    String   @map("entity_id")
+  before      Json?
+  after       Json?
+  requestId   String?  @map("request_id")
+
+  actor User? @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([actorUserId, occurredAt])
+  @@index([entityType, entityId, occurredAt])
+  @@index([actionCode, occurredAt])
+  @@map("audit_logs")
+}
+
+model SubscriptionPlan {
+  id           String @id @default(uuid()) @db.Uuid
+  code         String @unique
+  name         String
+  featureFlags Json   @map("feature_flags")
+
+  entitlements Entitlement[]
+
+  @@map("subscription_plans")
+}
+
+/// Exactly one of user_id / organization_id — enforced in app (ADR-06).
+model Entitlement {
+  id             String            @id @default(uuid()) @db.Uuid
+  userId         String?           @map("user_id") @db.Uuid
+  organizationId String?           @map("organization_id") @db.Uuid
+  planId         String            @map("plan_id") @db.Uuid
+  status         EntitlementStatus @default(active)
+  validFrom      DateTime          @map("valid_from") @db.Timestamptz(6)
+  validUntil     DateTime?         @map("valid_until") @db.Timestamptz(6)
+  createdAt      DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user         User?         @relation("UserEntitlement", fields: [userId], references: [id], onDelete: Cascade)
+  organization Organization? @relation("OrgEntitlement", fields: [organizationId], references: [id], onDelete: Cascade)
+  plan         SubscriptionPlan @relation(fields: [planId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([organizationId])
+  @@map("entitlements")
+}
+
+// --- taxonomy ---
+
+model Subject {
+  id   String @id @default(uuid()) @db.Uuid
+  code String @unique
+  name String
+
+  topics             Topic[]
+  questions          Question[]
+  stimuli            Stimulus[]
+  frames             ExamFrame[]
+  blueprintCells     BlueprintCell[]
+  specRows           ExamSpecRow[]
+  blueprintTemplates BlueprintTemplate[]
+
+  @@map("subjects")
+}
+
+model Topic {
+  id             String  @id @default(uuid()) @db.Uuid
+  subjectId      String  @map("subject_id") @db.Uuid
+  parentId       String? @map("parent_id") @db.Uuid
+  code           String
+  name           String
+  depth          Int
+  curriculumCode String  @default("GDPT2018") @map("curriculum_code")
+  elective       Boolean @default(false)
+
+  subject          Subject         @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  parent           Topic?          @relation("TopicTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children         Topic[]         @relation("TopicTree")
+  primaryQuestions Question[]      @relation("QuestionPrimaryTopic")
+  questionTopics   QuestionTopic[]
+  blueprintCells   BlueprintCell[]
+
+  @@unique([subjectId, code])
+  @@index([subjectId, depth])
+  @@map("topics")
+}
+
+model GradeLevel {
+  code      String @id
+  name      String
+  sortOrder Int    @map("sort_order")
+
+  questionGrades QuestionGrade[]
+
+  @@map("grade_levels")
+}
+
+model CognitiveLevel {
+  code      String @id
+  name      String
+  sortOrder Int    @map("sort_order")
+
+  questions      Question[]
+  blueprintCells BlueprintCell[]
+  specRows       ExamSpecRow[]
+
+  @@map("cognitive_levels")
+}
+
+model ItemFormat {
+  code String @id
+  name String
+
+  questions       Question[]
+  blueprintCells  BlueprintCell[]
+  frameSections   ExamFrameSection[]
+  versionSections ExamVersionSection[]
+  specRows        ExamSpecRow[]
+
+  @@map("item_formats")
+}
+
+model OwnershipLayer {
+  code String @id
+  name String
+
+  questions Question[]
+  exams     Exam[]
+
+  @@map("ownership_layers")
+}
+
+model Competency {
+  code String @id
+  name String
+
+  questions Question[]
+
+  @@map("competencies")
+}
+
+// --- files ---
+
+model FileObject {
+  id        String   @id @default(uuid()) @db.Uuid
+  bucket    String
+  objectKey String   @map("object_key")
+  mime      String
+  sizeBytes BigInt   @map("size_bytes")
+  checksum  String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  attachments FileAttachment[]
+  importJobs  ImportJob[]
+
+  @@unique([bucket, objectKey])
+  @@map("file_objects")
+}
+
+/// Polymorphic on purpose: no FK to question/stimulus (ADR-06).
+model FileAttachment {
+  id         String @id @default(uuid()) @db.Uuid
+  fileId     String @map("file_id") @db.Uuid
+  entityType String @map("entity_type")
+  entityId   String @map("entity_id") @db.Uuid
+  role       String
+  position   Int    @default(0)
+
+  file FileObject @relation(fields: [fileId], references: [id], onDelete: Cascade)
+
+  @@index([entityType, entityId])
+  @@map("file_attachments")
+}
+
+// --- bank ---
+
+model Stimulus {
+  id             String       @id @default(uuid()) @db.Uuid
+  subjectId      String       @map("subject_id") @db.Uuid
+  content        String       @db.Text
+  bundlePolicy   BundlePolicy @map("bundle_policy")
+  createdById    String       @map("created_by") @db.Uuid
+  organizationId String?      @map("organization_id") @db.Uuid
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  subject      Subject      @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  createdBy    User         @relation("StimulusAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  questions    Question[]
+
+  @@index([subjectId])
+  @@map("stimuli")
+}
+
+model Question {
+  id                 String         @id @default(uuid()) @db.Uuid
+  subjectId          String         @map("subject_id") @db.Uuid
+  primaryTopicId     String         @map("primary_topic_id") @db.Uuid
+  itemFormatCode     String         @map("item_format")
+  cognitiveLevelCode String         @map("cognitive_level")
+  ownershipLayerCode String         @map("ownership_layer")
+  competencyCode     String?        @map("competency_code")
+  status             QuestionStatus @default(draft)
+  practiceEligible   Boolean        @default(false) @map("practice_eligible")
+  stimulusId         String?        @map("stimulus_id") @db.Uuid
+  createdById        String         @map("created_by") @db.Uuid
+  organizationId     String?        @map("organization_id") @db.Uuid
+  stem               String         @db.Text
+  solution           String?        @db.Text
+  yccd               String?        @db.Text
+  language           String         @default("vi")
+  answerType         AnswerType?    @map("answer_type")
+  estimatedTimeSec   Int?           @map("estimated_time_sec")
+  difficultyManual   Int?           @map("difficulty_manual")
+  stemNormalized     String?        @map("stem_normalized") @db.Text
+  reviewedById       String?        @map("reviewed_by") @db.Uuid
+  reviewedAt         DateTime?      @map("reviewed_at") @db.Timestamptz(6)
+  reviewNote         String?        @map("review_note") @db.Text
+  createdAt          DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  subject        Subject         @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  primaryTopic   Topic           @relation("QuestionPrimaryTopic", fields: [primaryTopicId], references: [id], onDelete: Restrict)
+  itemFormat     ItemFormat      @relation(fields: [itemFormatCode], references: [code], onDelete: Restrict)
+  cognitiveLevel CognitiveLevel  @relation(fields: [cognitiveLevelCode], references: [code], onDelete: Restrict)
+  ownershipLayer OwnershipLayer  @relation(fields: [ownershipLayerCode], references: [code], onDelete: Restrict)
+  competency     Competency?     @relation(fields: [competencyCode], references: [code], onDelete: SetNull)
+  stimulus       Stimulus?       @relation(fields: [stimulusId], references: [id], onDelete: SetNull)
+  createdBy      User            @relation("QuestionAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  reviewedBy     User?           @relation("QuestionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  organization   Organization?   @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  items          QuestionItem[]
+  topics         QuestionTopic[]
+  grades         QuestionGrade[]
+  versionItems   ExamVersionItem[]
+  specRows       ExamSpecRow[]
+
+  @@index([subjectId, itemFormatCode, cognitiveLevelCode, status, ownershipLayerCode], map: "questions_inventory_idx")
+  @@index([stimulusId])
+  @@index([createdById])
+  @@map("questions")
+}
+
+model QuestionGrade {
+  questionId String @map("question_id") @db.Uuid
+  gradeCode  String @map("grade_code")
+
+  question Question   @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  grade    GradeLevel @relation(fields: [gradeCode], references: [code], onDelete: Restrict)
+
+  @@id([questionId, gradeCode])
+  @@map("question_grades")
+}
+
+model QuestionTopic {
+  questionId String  @map("question_id") @db.Uuid
+  topicId    String  @map("topic_id") @db.Uuid
+  isPrimary  Boolean @default(false) @map("is_primary")
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  topic    Topic    @relation(fields: [topicId], references: [id], onDelete: Restrict)
+
+  @@id([questionId, topicId])
+  @@index([topicId])
+  @@map("question_topics")
+}
+
+model QuestionItem {
+  id          String  @id @default(uuid()) @db.Uuid
+  questionId  String  @map("question_id") @db.Uuid
+  position    Int
+  stemIdea    String? @map("stem_idea") @db.Text
+  correctTf   Boolean? @map("correct_tf")
+  explanation String? @db.Text
+
+  question         Question          @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  choices          Choice[]
+  acceptedAnswers  AcceptedAnswer[]
+
+  @@unique([questionId, position])
+  @@map("question_items")
+}
+
+model Choice {
+  id             String  @id @default(uuid()) @db.Uuid
+  questionItemId String  @map("question_item_id") @db.Uuid
+  label          String
+  content        String  @db.Text
+  isCorrect      Boolean @map("is_correct")
+  position       Int
+
+  questionItem QuestionItem @relation(fields: [questionItemId], references: [id], onDelete: Cascade)
+
+  @@unique([questionItemId, label])
+  @@map("choices")
+}
+
+model AcceptedAnswer {
+  id               String @id @default(uuid()) @db.Uuid
+  questionItemId   String @map("question_item_id") @db.Uuid
+  valueNormalized  String @map("value_normalized")
+  aliases          Json   @default("[]")
+
+  questionItem QuestionItem @relation(fields: [questionItemId], references: [id], onDelete: Cascade)
+
+  @@index([questionItemId])
+  @@map("accepted_answers")
+}
+
+/// P1 stub. No worker in M1.
+model ImportJob {
+  id           String          @id @default(uuid()) @db.Uuid
+  createdById  String          @map("created_by") @db.Uuid
+  status       ImportJobStatus @default(pending)
+  sourceFileId String?         @map("source_file_id") @db.Uuid
+  result       Json?
+  createdAt    DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  createdBy  User        @relation("ImportJobAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  sourceFile FileObject? @relation(fields: [sourceFileId], references: [id], onDelete: SetNull)
+
+  @@index([createdById, createdAt])
+  @@map("import_jobs")
+}
+
+// --- blueprint ---
+
+model ExamFrame {
+  id               String  @id @default(uuid()) @db.Uuid
+  name             String
+  subjectId        String? @map("subject_id") @db.Uuid
+  isSystem         Boolean @default(false) @map("is_system")
+  originTemplateId String? @map("origin_template_id") @db.Uuid
+  createdById      String? @map("created_by") @db.Uuid
+  organizationId   String? @map("organization_id") @db.Uuid
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  subject        Subject?            @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  originTemplate BlueprintTemplate?  @relation("FrameOriginTemplate", fields: [originTemplateId], references: [id], onDelete: SetNull)
+  createdBy      User?               @relation("FrameAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+  organization   Organization?       @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  sections       ExamFrameSection[]
+  blueprints     Blueprint[]
+  templateDefaults BlueprintTemplate[] @relation("TemplateDefaultFrame")
+
+  @@map("exam_frames")
+}
+
+model ExamFrameSection {
+  id           String      @id @default(uuid()) @db.Uuid
+  frameId      String      @map("frame_id") @db.Uuid
+  position     Int
+  title        String
+  itemFormatCode String    @map("item_format")
+  scoringMode  ScoringMode @map("scoring_mode")
+  totalScore   Decimal     @map("total_score") @db.Decimal(8, 2)
+  itemCount    Int         @map("item_count")
+  tfPct        Json?       @map("tf_pct")
+  allowReorder Boolean     @default(true) @map("allow_reorder")
+
+  frame            ExamFrame            @relation(fields: [frameId], references: [id], onDelete: Cascade)
+  itemFormat       ItemFormat           @relation(fields: [itemFormatCode], references: [code], onDelete: Restrict)
+  cells            BlueprintCell[]
+  versionSections  ExamVersionSection[]
+
+  @@unique([frameId, position])
+  @@map("exam_frame_sections")
+}
+
+model BlueprintTemplate {
+  id             String  @id @default(uuid()) @db.Uuid
+  code           String  @unique
+  name           String
+  defaultFrameId String  @map("default_frame_id") @db.Uuid
+  subjectId      String? @map("subject_id") @db.Uuid
+
+  defaultFrame ExamFrame    @relation("TemplateDefaultFrame", fields: [defaultFrameId], references: [id], onDelete: Restrict)
+  subject      Subject?     @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  clones       ExamFrame[]  @relation("FrameOriginTemplate")
+  blueprints   Blueprint[]
+
+  @@map("blueprint_templates")
+}
+
+model Blueprint {
+  id             String          @id @default(uuid()) @db.Uuid
+  title          String
+  templateId     String?         @map("template_id") @db.Uuid
+  frameId        String          @map("frame_id") @db.Uuid
+  granularity    Granularity
+  status         BlueprintStatus @default(draft)
+  createdById    String          @map("created_by") @db.Uuid
+  organizationId String?         @map("organization_id") @db.Uuid
+  createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  template     BlueprintTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  frame        ExamFrame          @relation(fields: [frameId], references: [id], onDelete: Restrict)
+  createdBy    User               @relation("BlueprintAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  organization Organization?      @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  cells        BlueprintCell[]
+  versions     ExamVersion[]
+
+  @@index([createdById])
+  @@map("blueprints")
+}
+
+model BlueprintCell {
+  id                 String @id @default(uuid()) @db.Uuid
+  blueprintId        String @map("blueprint_id") @db.Uuid
+  sectionId          String @map("section_id") @db.Uuid
+  subjectId          String @map("subject_id") @db.Uuid
+  topicId            String @map("topic_id") @db.Uuid
+  cognitiveLevelCode String @map("cognitive_level")
+  itemFormatCode     String @map("item_format")
+  count              Int
+  extraFilters       Json   @default("{}") @map("extra_filters")
+
+  blueprint      Blueprint        @relation(fields: [blueprintId], references: [id], onDelete: Cascade)
+  section        ExamFrameSection @relation(fields: [sectionId], references: [id], onDelete: Restrict)
+  subject        Subject          @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  topic          Topic            @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  cognitiveLevel CognitiveLevel   @relation(fields: [cognitiveLevelCode], references: [code], onDelete: Restrict)
+  itemFormat     ItemFormat       @relation(fields: [itemFormatCode], references: [code], onDelete: Restrict)
+  versionItems   ExamVersionItem[]
+
+  @@index([blueprintId])
+  @@map("blueprint_cells")
+}
+
+// --- exam ---
+
+model Exam {
+  id                 String         @id @default(uuid()) @db.Uuid
+  title              String
+  durationSec        Int            @map("duration_sec")
+  source             ExamSource
+  ownershipLayerCode String         @map("ownership_layer")
+  createdById        String         @map("created_by") @db.Uuid
+  organizationId     String?        @map("organization_id") @db.Uuid
+  createdAt          DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  ownershipLayer OwnershipLayer @relation(fields: [ownershipLayerCode], references: [code], onDelete: Restrict)
+  createdBy      User           @relation("ExamAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  organization   Organization?  @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  versions       ExamVersion[]
+
+  @@index([createdById])
+  @@map("exams")
+}
+
+model ExamVersion {
+  id             String            @id @default(uuid()) @db.Uuid
+  examId         String            @map("exam_id") @db.Uuid
+  blueprintId    String?           @map("blueprint_id") @db.Uuid
+  status         ExamVersionStatus @default(draft)
+  shuffleItems   Boolean           @default(false) @map("shuffle_items")
+  shuffleChoices Boolean           @default(false) @map("shuffle_choices")
+  lockedAt       DateTime?         @map("locked_at") @db.Timestamptz(6)
+  lockedById     String?           @map("locked_by") @db.Uuid
+  createdAt      DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  exam        Exam                 @relation(fields: [examId], references: [id], onDelete: Cascade)
+  blueprint   Blueprint?           @relation(fields: [blueprintId], references: [id], onDelete: SetNull)
+  lockedBy    User?                @relation("VersionLocker", fields: [lockedById], references: [id], onDelete: SetNull)
+  sections    ExamVersionSection[]
+  items       ExamVersionItem[]
+  spec        ExamSpec?
+  deliveries  ExamDelivery[]
+  attempts    Attempt[]
+
+  @@index([examId])
+  @@map("exam_versions")
+}
+
+model ExamVersionSection {
+  id             String      @id @default(uuid()) @db.Uuid
+  examVersionId  String      @map("exam_version_id") @db.Uuid
+  frameSectionId String?     @map("frame_section_id") @db.Uuid
+  position       Int
+  title          String
+  itemFormatCode String      @map("item_format")
+  scoringMode    ScoringMode @map("scoring_mode")
+  totalScore     Decimal     @map("total_score") @db.Decimal(8, 2)
+  itemCount      Int         @map("item_count")
+  tfPct          Json?       @map("tf_pct")
+  allowReorder   Boolean     @default(true) @map("allow_reorder")
+
+  examVersion  ExamVersion       @relation(fields: [examVersionId], references: [id], onDelete: Cascade)
+  frameSection ExamFrameSection? @relation(fields: [frameSectionId], references: [id], onDelete: SetNull)
+  itemFormat   ItemFormat        @relation(fields: [itemFormatCode], references: [code], onDelete: Restrict)
+  items        ExamVersionItem[]
+  scores       AttemptScore[]
+
+  @@unique([examVersionId, position])
+  @@map("exam_version_sections")
+}
+
+model ExamVersionItem {
+  id               String   @id @default(uuid()) @db.Uuid
+  examVersionId    String   @map("exam_version_id") @db.Uuid
+  sectionId        String   @map("section_id") @db.Uuid
+  questionId       String   @map("question_id") @db.Uuid
+  blueprintCellId  String?  @map("blueprint_cell_id") @db.Uuid
+  position         Int
+  scoreMax         Decimal  @map("score_max") @db.Decimal(8, 4)
+  contentSnapshot  Json?    @map("content_snapshot")
+  /// Copied for bundle shuffle. Not an FK — bank stimulus may change after lock.
+  stimulusId       String?  @map("stimulus_id") @db.Uuid
+
+  examVersion   ExamVersion        @relation(fields: [examVersionId], references: [id], onDelete: Cascade)
+  section       ExamVersionSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  question      Question           @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  blueprintCell BlueprintCell?     @relation(fields: [blueprintCellId], references: [id], onDelete: SetNull)
+  answers       AttemptAnswer[]
+
+  @@unique([examVersionId, questionId])
+  @@unique([examVersionId, position])
+  @@map("exam_version_items")
+}
+
+model ExamSpec {
+  id            String         @id @default(uuid()) @db.Uuid
+  examVersionId String         @unique @map("exam_version_id") @db.Uuid
+  status        ExamSpecStatus @default(draft)
+
+  examVersion ExamVersion   @relation(fields: [examVersionId], references: [id], onDelete: Cascade)
+  rows        ExamSpecRow[]
+
+  @@map("exam_specs")
+}
+
+model ExamSpecRow {
+  id                 String  @id @default(uuid()) @db.Uuid
+  examSpecId         String  @map("exam_spec_id") @db.Uuid
+  position           Int
+  sectionPosition    Int     @map("section_position")
+  yccd               String  @db.Text
+  topicLabel         String  @map("topic_label")
+  cognitiveLevelCode String  @map("cognitive_level")
+  itemFormatCode     String  @map("item_format")
+  questionId         String  @map("question_id") @db.Uuid
+  subjectId          String  @map("subject_id") @db.Uuid
+  scoreMax           Decimal @map("score_max") @db.Decimal(8, 4)
+
+  examSpec       ExamSpec       @relation(fields: [examSpecId], references: [id], onDelete: Cascade)
+  cognitiveLevel CognitiveLevel @relation(fields: [cognitiveLevelCode], references: [code], onDelete: Restrict)
+  itemFormat     ItemFormat     @relation(fields: [itemFormatCode], references: [code], onDelete: Restrict)
+  question       Question       @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  subject        Subject        @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+
+  @@unique([examSpecId, position])
+  @@map("exam_spec_rows")
+}
+
+// --- delivery / result ---
+
+model Classroom {
+  id             String   @id @default(uuid()) @db.Uuid
+  name           String
+  organizationId String?  @map("organization_id") @db.Uuid
+  createdById    String   @map("created_by") @db.Uuid
+  joinCode       String   @unique @map("join_code")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  organization Organization?  @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  createdBy    User           @relation("ClassroomAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  enrollments  Enrollment[]
+  campaigns    ExamCampaign[]
+  deliveries   ExamDelivery[]
+
+  @@index([createdById])
+  @@map("classrooms")
+}
+
+model Enrollment {
+  id          String           @id @default(uuid()) @db.Uuid
+  classroomId String           @map("classroom_id") @db.Uuid
+  userId      String           @map("user_id") @db.Uuid
+  role        EnrollmentRole   @default(student)
+  status      EnrollmentStatus @default(active)
+
+  classroom Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([classroomId, userId])
+  @@map("enrollments")
+}
+
+model ExamCampaign {
+  id             String    @id @default(uuid()) @db.Uuid
+  title          String
+  createdById    String    @map("created_by") @db.Uuid
+  organizationId String?   @map("organization_id") @db.Uuid
+  classroomId    String?   @map("classroom_id") @db.Uuid
+  opensAt        DateTime? @map("opens_at") @db.Timestamptz(6)
+  closesAt       DateTime? @map("closes_at") @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  createdBy    User          @relation("CampaignAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  classroom    Classroom?    @relation(fields: [classroomId], references: [id], onDelete: SetNull)
+  deliveries   ExamDelivery[]
+
+  @@map("exam_campaigns")
+}
+
+model ExamDelivery {
+  id            String             @id @default(uuid()) @db.Uuid
+  examVersionId String             @map("exam_version_id") @db.Uuid
+  campaignId    String?            @map("campaign_id") @db.Uuid
+  classroomId   String?            @map("classroom_id") @db.Uuid
+  shareCode     String             @unique @map("share_code")
+  mode          DeliveryMode
+  opensAt       DateTime?          @map("opens_at") @db.Timestamptz(6)
+  closesAt      DateTime?          @map("closes_at") @db.Timestamptz(6)
+  maxAttempts   Int                @default(1) @map("max_attempts")
+  showSolution  ShowSolutionPolicy @map("show_solution")
+  createdById   String             @map("created_by") @db.Uuid
+  createdAt     DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  examVersion ExamVersion   @relation(fields: [examVersionId], references: [id], onDelete: Restrict)
+  campaign    ExamCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  classroom   Classroom?    @relation(fields: [classroomId], references: [id], onDelete: SetNull)
+  createdBy   User          @relation("DeliveryAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  attempts    Attempt[]
+
+  @@index([examVersionId])
+  @@map("exam_deliveries")
+}
+
+model Attempt {
+  id            String        @id @default(uuid()) @db.Uuid
+  deliveryId    String        @map("delivery_id") @db.Uuid
+  examVersionId String        @map("exam_version_id") @db.Uuid
+  userId        String        @map("user_id") @db.Uuid
+  mode          DeliveryMode
+  status        AttemptStatus @default(in_progress)
+  startedAt     DateTime      @map("started_at") @db.Timestamptz(6)
+  submittedAt   DateTime?     @map("submitted_at") @db.Timestamptz(6)
+  deadlineAt    DateTime      @map("deadline_at") @db.Timestamptz(6)
+  totalScore    Decimal?      @map("total_score") @db.Decimal(8, 4)
+  presentation  Json
+  meta          Json          @default("{}")
+  /// Set to `userId:deliveryId` while in_progress; NULL after submit. Unique allows many NULLs.
+  activeSlot    String?       @unique @map("active_slot")
+
+  delivery    ExamDelivery    @relation(fields: [deliveryId], references: [id], onDelete: Restrict)
+  examVersion ExamVersion     @relation(fields: [examVersionId], references: [id], onDelete: Restrict)
+  user        User            @relation(fields: [userId], references: [id], onDelete: Restrict)
+  answers     AttemptAnswer[]
+  scores      AttemptScore[]
+
+  @@index([userId, deliveryId])
+  @@map("attempts")
+}
+
+model AttemptAnswer {
+  id                String   @id @default(uuid()) @db.Uuid
+  attemptId         String   @map("attempt_id") @db.Uuid
+  examVersionItemId String   @map("exam_version_item_id") @db.Uuid
+  payload           Json
+  isCorrect         Boolean? @map("is_correct")
+  score             Decimal? @db.Decimal(8, 4)
+
+  attempt         Attempt         @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  examVersionItem ExamVersionItem @relation(fields: [examVersionItemId], references: [id], onDelete: Restrict)
+
+  @@unique([attemptId, examVersionItemId])
+  @@map("attempt_answers")
+}
+
+model AttemptScore {
+  id                   String  @id @default(uuid()) @db.Uuid
+  attemptId            String  @map("attempt_id") @db.Uuid
+  examVersionSectionId String  @map("exam_version_section_id") @db.Uuid
+  score                Decimal @db.Decimal(8, 4)
+  detail               Json    @default("{}")
+
+  attempt            Attempt            @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  examVersionSection ExamVersionSection @relation(fields: [examVersionSectionId], references: [id], onDelete: Restrict)
+
+  @@unique([attemptId, examVersionSectionId])
+  @@map("attempt_scores")
 }

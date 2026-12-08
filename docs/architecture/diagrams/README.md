@@ -1,8 +1,10 @@
 # Draw.io diagrams
 
-> Tạo bằng MCP **user-drawio** (2026-11-24).  
-> **SoT đọc trên Git:** Mermaid trong [`../01-domain-schema.md`](../01-domain-schema.md) và [`../00-overview.md`](../00-overview.md).  
-> Nguồn Mermaid tái tạo diagram: thư mục này (`*.mmd`).
+> Cập nhật **schema v2** · 2026-12-07  
+> SoT đọc trên Git: Mermaid trong [`../01-domain-schema.md`](../01-domain-schema.md) và file `.mmd` cùng thư mục (hai bản cùng nội dung ERD).  
+> Prisma: `apps/api/prisma/schema.prisma`.
+
+[`educationalarena_schema.json`](../educationalarena_schema.json) là sơ đồ ChartDB (Share → Export Diagram → JSON; mở lại bằng Share → Import Diagram). Mỗi lần đổi schema trong hệ thống (`schema.prisma` và migration) phải cập nhật song song file JSON này, rồi export đè lên đúng file — không để schema Postgres và sơ đồ ChartDB lệch nhau.
 
 ## Sheets (mỗi file = 1 sheet / 1 lần `create_diagram`)
 
@@ -10,10 +12,11 @@
 |-------|------------|----------|
 | Compose topology | [`01-compose-topology.mmd`](./01-compose-topology.mmd) | FE + BE monolith + Postgres + MinIO |
 | Module deps | [`02-module-deps.mmd`](./02-module-deps.mmd) | Phụ thuộc module trong backend |
-| ERD A | [`erd-a-identity.mmd`](./erd-a-identity.mmd) | Identity / RBAC / Org / Entitlement |
-| ERD B | [`erd-b-bank.mmd`](./erd-b-bank.mmd) | Taxonomy / Bank / Files |
-| ERD C | [`erd-c-exam.mmd`](./erd-c-exam.mmd) | Frame / Blueprint / Exam / Spec |
-| ERD D | [`erd-d-delivery.mmd`](./erd-d-delivery.mmd) | Delivery / Attempt / Result |
+| ERD A | [`erd-a-identity.mmd`](./erd-a-identity.mmd) | Identity / RBAC / Org / Entitlement / Audit / Settings |
+| ERD B | [`erd-b-bank.mmd`](./erd-b-bank.mmd) | Taxonomy / Bank / Files / ImportJob |
+| ERD C | [`erd-c-exam.mmd`](./erd-c-exam.mmd) | Frame / Template / Blueprint / Exam / snapshot điểm |
+| ERD D | [`erd-d-delivery.mmd`](./erd-d-delivery.mmd) | Campaign / link / Attempt / xáo từng bài |
+| ERD full | [`erd-full.mmd`](./erd-full.mmd) | Một sơ đồ, đủ 49 bảng. Màu cụm: định danh, nhật ký, gói, phân loại, ngân hàng, ma trận, đề thi, giao đề, bài làm |
 
 ## Cách mở lại trên Draw.io
 

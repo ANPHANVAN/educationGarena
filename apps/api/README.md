@@ -23,7 +23,14 @@
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+NestJS API. Schema Postgres là **v2** (baseline `prisma/migrations/20261207140000_schema_v2`). DB local đã có migration init thì reset trên database **dev** `localhost:5433` / `educational_arena` (không đụng Postgres khác):
+
+```bash
+pnpm --filter @educational-arena/shared build
+pnpm --filter @educational-arena/api exec prisma migrate reset
+```
+
+Reset xóa dữ liệu DB đó, áp schema và seed lại.
 
 ## Project setup
 

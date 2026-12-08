@@ -1,116 +1,155 @@
 # Domain schema P0 — ERD & invariants
 
-> **Status:** Draft v1 · 2026-11-24  
-> Nguồn: BA `04`, `05`, `09`, `03`, `07` · ADR-02…05  
-> Diagrams: Mermaid dưới đây + Draw.io (MCP) trong [`diagrams/`](./diagrams/)
+> **Status:** Draft v2 · 2026-12-07 · thay sketch v1 (2026-11-24)  
+> Nguồn: BA `04`, `05`, `09`, `03`, `07`, `10`, `13` · ADR-02…05 · [ADR-06](./adr/06-schema-v2.md)  
+> Dictionary: [02-data-dictionary.md](./02-data-dictionary.md)  
+> Prisma: `apps/api/prisma/schema.prisma` (baseline `schema_v2`, không tương thích stub)
+
+Một database Postgres. “Owner module” là ranh giới code, không phải nhiều DB.
 
 ---
 
-## 1. Nguyên tắc mô hình
+## 1. Nguyên tắc
 
-1. Schema **agnostic môn** — `subject_id` everywhere cần filter.  
-2. **Đ/S** = 1 `questions` + đúng 4 `question_items`; `cognitive_level` trên câu.  
-3. Short answer thi: `accepted_answers` + normalize; **không** cột `tolerance`.  
-4. Lock ExamVersion → **snapshot** trên `exam_version_items` ([ADR-03](./adr/03-exam-version-snapshot.md)).  
-5. Delivery/link → **một** `exam_version_id`.  
-6. Ownership layer = bảng động; `organization_id` nullable từ đầu.  
-7. Entitlement stub sớm; UI billing sau.  
-8. File binary → MinIO; DB chỉ metadata ([ADR-05](./adr/05-file-storage-minio.md)).
+1. Schema **agnostic môn** — lọc theo `subject_id`. Đề trộn môn: mỗi ô / mỗi câu mang môn; `exams` không có môn bắt buộc.
+2. **Đ/S** = 1 `questions` + đúng 4 `question_items`. `cognitive_level` trên câu, không trên ý.
+3. Short answer: `accepted_answers` + normalize. **Không** cột `tolerance`.
+4. Lock ExamVersion → snapshot nội dung trên `exam_version_items` **và** snapshot cách tính trên `exam_version_sections` ([ADR-03](./adr/03-exam-version-snapshot.md), [ADR-06](./adr/06-schema-v2.md)).
+5. Một delivery / `share_code` → **một** `exam_version_id` đã khóa. Không random đề theo thí sinh.
+6. Xáo thứ tự câu và A–D nằm trên **attempt** (`presentation`), không phải một thứ tự chung của version.
+7. Ownership là bảng code. `organization_id` nullable. GV cá nhân tạo lớp không cần org.
+8. Entitlement (plan + cờ jsonb) có từ P0; UI thu tiền sau.
+9. Binary → MinIO. DB chỉ `file_objects` + `file_attachments` ([ADR-05](./adr/05-file-storage-minio.md)).
+10. Audit append-only. Session và magic link không vào Postgres.
+
+### Đọc nhanh bằng một buổi dạy
+
+Cô Lan (chưa thuộc trung tâm) soạn phiếu câu trong tủ `questions`. Cô nhân bản khung điểm hệ thống `TN_THPT_TOAN_2025` rồi điền ma trận. Hệ thống bốc câu ra đề **draft** + đặc tả. Cô khóa: photocopy nội dung và thang điểm. Một link lớp 12A1 trỏ đúng đề đó. Mỗi học sinh có một bài làm; thứ tự câu và A–D khác nhau, bộ câu thì giống. Sửa phiếu trong tủ sau đó không đổi bài đã khóa.
 
 ---
 
-## 2. ERD A — Identity / RBAC / Org / Entitlement stub
+## 2. ERD A — Identity / RBAC / Org / Entitlement / Audit
+
+Nguồn vẽ lại: [`diagrams/erd-a-identity.mmd`](./diagrams/erd-a-identity.mmd).
 
 ```mermaid
 erDiagram
+  ORGANIZATIONS |o--o{ USERS : "org nullable"
+  USERS ||--o{ USER_IDENTITIES : has
+  USERS ||--o{ USER_CONSENTS : accepts
+  USERS ||--o{ USER_SECRETS : stores
   USERS ||--o{ USER_ROLES : has
   ROLES ||--o{ USER_ROLES : grants
   ROLES ||--o{ ROLE_PERMISSIONS : includes
   PERMISSIONS ||--o{ ROLE_PERMISSIONS : in
-  USERS ||--o{ USER_PERMISSIONS : override
+  USERS ||--o{ USER_PERMISSIONS : extra
   PERMISSIONS ||--o{ USER_PERMISSIONS : grant
-  ORGANIZATIONS ||--o{ USERS : "member optional"
-  ORGANIZATIONS ||--o{ CLASSROOMS : has
-  CLASSROOMS ||--o{ ENROLLMENTS : has
-  USERS ||--o{ ENROLLMENTS : joins
-  USERS ||--o{ ENTITLEMENTS : has
+  USERS |o--o{ ENTITLEMENTS : "user side"
+  ORGANIZATIONS |o--o{ ENTITLEMENTS : "org side"
   SUBSCRIPTION_PLANS ||--o{ ENTITLEMENTS : defines
+  USERS |o--o{ AUDIT_LOGS : "actor nullable"
 
   USERS {
     uuid id PK
     string email UK
-    string password_hash
+    string password_hash "nullable OAuth"
     string display_name
+    string status "active or disabled"
     uuid organization_id FK "nullable"
-    timestamptz created_at
+    timestamptz email_verified_at "nullable"
+  }
+  USER_IDENTITIES {
+    uuid id PK
+    uuid user_id FK
+    string provider "local or google"
+    string provider_subject
+  }
+  USER_CONSENTS {
+    uuid id PK
+    uuid user_id FK
+    string document_code "terms or privacy"
+    string document_version
+    timestamptz accepted_at
+  }
+  USER_SECRETS {
+    uuid id PK
+    uuid user_id FK
+    string purpose "llm_api_key"
+    string ciphertext
+    string last4
   }
   ROLES {
     uuid id PK
-    string code UK "student|teacher|..."
+    string code UK
     string name
   }
   PERMISSIONS {
     uuid id PK
-    string code UK "exam.create|..."
-  }
-  USER_ROLES {
-    uuid user_id FK
-    uuid role_id FK
-  }
-  ROLE_PERMISSIONS {
-    uuid role_id FK
-    uuid permission_id FK
-  }
-  USER_PERMISSIONS {
-    uuid user_id FK
-    uuid permission_id FK
+    string code UK
   }
   ORGANIZATIONS {
     uuid id PK
     string name
   }
-  CLASSROOMS {
-    uuid id PK
-    uuid organization_id FK
-    string name
-  }
-  ENROLLMENTS {
-    uuid id PK
-    uuid classroom_id FK
-    uuid user_id FK
-  }
   SUBSCRIPTION_PLANS {
     uuid id PK
-    string code
+    string code UK
     jsonb feature_flags
   }
   ENTITLEMENTS {
     uuid id PK
-    uuid user_id FK
+    uuid user_id FK "nullable"
+    uuid organization_id FK "nullable"
     uuid plan_id FK
-    timestamptz valid_until
+    string status
+    timestamptz valid_until "nullable"
+  }
+  AUDIT_LOGS {
+    uuid id PK
+    timestamptz occurred_at
+    uuid actor_user_id FK "nullable"
+    string action_code
+    string entity_type
+    string entity_id
+    jsonb before
+    jsonb after
+    string request_id "nullable"
+  }
+  APP_SETTINGS {
+    string key PK
+    jsonb value
   }
 ```
+
+`user_roles` và `role_permissions`, `user_permissions` là khóa kép. Menu/API nhìn **union permission**, không nhìn tên role (ADR-04).
 
 ---
 
 ## 3. ERD B — Taxonomy + Bank + Files
 
+Nguồn vẽ lại: [`diagrams/erd-b-bank.mmd`](./diagrams/erd-b-bank.mmd). `file_attachments.entity_id` không có FK.
+
 ```mermaid
 erDiagram
   SUBJECTS ||--o{ TOPICS : contains
-  TOPICS ||--o{ TOPICS : "parent L1-L2"
+  TOPICS |o--o{ TOPICS : "parent L1-L2"
   SUBJECTS ||--o{ QUESTIONS : owns
-  OWNERSHIP_LAYERS ||--o{ QUESTIONS : classifies
-  USERS ||--o{ QUESTIONS : created_by
-  STIMULI ||--o{ QUESTIONS : "optional bundle"
+  TOPICS ||--o{ QUESTIONS : primary
+  QUESTIONS ||--o{ QUESTION_TOPICS : tagged
+  TOPICS ||--o{ QUESTION_TOPICS : on
+  GRADE_LEVELS ||--o{ QUESTION_GRADES : on
+  QUESTIONS ||--o{ QUESTION_GRADES : spans
+  COGNITIVE_LEVELS ||--o{ QUESTIONS : level
+  ITEM_FORMATS ||--o{ QUESTIONS : format
+  OWNERSHIP_LAYERS ||--o{ QUESTIONS : layer
+  COMPETENCIES |o--o{ QUESTIONS : optional
+  STIMULI |o--o{ QUESTIONS : optional
   QUESTIONS ||--o{ QUESTION_ITEMS : has
   QUESTION_ITEMS ||--o{ CHOICES : has
   QUESTION_ITEMS ||--o{ ACCEPTED_ANSWERS : has
-  QUESTIONS ||--o{ QUESTION_TOPICS : tagged
-  TOPICS ||--o{ QUESTION_TOPICS : on
-  FILES ||--o{ STIMULI : media
-  FILES ||--o{ QUESTIONS : media
+  FILE_OBJECTS ||--o{ FILE_ATTACHMENTS : linked
+  FILE_OBJECTS |o--o{ IMPORT_JOBS : "source file"
+  USERS ||--o{ IMPORT_JOBS : "P1 stub"
 
   SUBJECTS {
     uuid id PK
@@ -120,51 +159,70 @@ erDiagram
   TOPICS {
     uuid id PK
     uuid subject_id FK
-    uuid parent_id FK "nullable L1"
+    uuid parent_id FK "nullable"
     string code
+    int depth "1 or 2"
+    string curriculum_code "GDPT2018"
+    boolean elective
+  }
+  GRADE_LEVELS {
+    string code PK
     string name
-    int depth "1=L1 2=L2"
   }
   COGNITIVE_LEVELS {
-    string code PK "NB|TH|VD|VDC"
+    string code PK "NB TH VD VDC"
   }
   ITEM_FORMATS {
-    string code PK "MCQ_SINGLE|TRUE_FALSE_GROUP|SHORT_ANSWER"
+    string code PK "MCQ_SINGLE TRUE_FALSE_GROUP SHORT_ANSWER"
   }
   OWNERSHIP_LAYERS {
-    string code PK "personal|center|system|secret"
+    string code PK "personal center system secret"
+  }
+  COMPETENCIES {
+    string code PK "TD GQ MH"
+  }
+  QUESTIONS {
+    uuid id PK
+    uuid subject_id FK
+    uuid primary_topic_id FK
+    string item_format FK
+    string cognitive_level FK
+    string ownership_layer FK
+    string status
+    boolean practice_eligible
+    uuid stimulus_id FK "nullable"
+    uuid created_by FK
+    uuid organization_id FK "nullable"
+    text stem
+    text solution "nullable"
+    text yccd "nullable"
+  }
+  QUESTION_GRADES {
+    uuid question_id PK
+    string grade_code PK
+  }
+  QUESTION_TOPICS {
+    uuid question_id PK
+    uuid topic_id PK
+    boolean is_primary
   }
   STIMULI {
     uuid id PK
     uuid subject_id FK
     text content
-    uuid file_id FK "nullable"
-  }
-  QUESTIONS {
-    uuid id PK
-    uuid subject_id FK
-    string item_format
-    string cognitive_level
-    string ownership_layer
-    string status "draft|in_review|approved|..."
-    uuid stimulus_id FK "nullable"
-    uuid created_by FK
-    uuid organization_id FK "nullable"
-    text stem
-    string language
+    string bundle_policy "atomic or shared"
   }
   QUESTION_ITEMS {
     uuid id PK
     uuid question_id FK
-    int position "1..4 for TF"
-    text stem_idea "nullable MCQ"
-    boolean correct_tf "TF only"
+    int position
+    boolean correct_tf "nullable"
+    text explanation "nullable"
   }
   CHOICES {
     uuid id PK
     uuid question_item_id FK
-    string label "A-D"
-    text content
+    string label
     boolean is_correct
   }
   ACCEPTED_ANSWERS {
@@ -173,76 +231,100 @@ erDiagram
     string value_normalized
     jsonb aliases
   }
-  QUESTION_TOPICS {
-    uuid question_id FK
-    uuid topic_id FK
-    boolean is_primary
-  }
-  FILES {
+  FILE_OBJECTS {
     uuid id PK
     string bucket
-    string object_key
+    string object_key UK
     string mime
-    bigint size
+    bigint size_bytes
     string checksum
+  }
+  FILE_ATTACHMENTS {
+    uuid id PK
+    uuid file_id FK
+    string entity_type
+    uuid entity_id "no FK"
+    string role "stem audio import"
+  }
+  IMPORT_JOBS {
+    uuid id PK
+    uuid created_by FK
+    string status "pending done failed"
+    uuid source_file_id FK "nullable"
+    jsonb result "nullable"
   }
 ```
 
-**Ràng buộc app-level**
+Mã `cognitive_levels`, `item_formats`, `ownership_layers`, `grade_levels`, `competencies` là bảng PK = code. `competency_code` trên câu nullable.
 
-| Format | Items | Choices / answers |
-|--------|-------|-------------------|
-| `MCQ_SINGLE` | 1 item | 4 choices, đúng đúng 1 |
-| `TRUE_FALSE_GROUP` | đúng 4 items | `correct_tf` mỗi ý; không level riêng |
-| `SHORT_ANSWER` | 1 item | ≥1 `accepted_answers`; không tolerance |
+**Ràng buộc format (app, có test khi tới M3)**
+
+| Format | Items | Đáp án |
+|--------|-------|--------|
+| `MCQ_SINGLE` | 1 | 4 choices, đúng đúng 1 |
+| `TRUE_FALSE_GROUP` | đúng 4 | `correct_tf` mỗi ý; không level riêng |
+| `SHORT_ANSWER` | 1 | ≥1 `accepted_answers`; `answer_type` number \| string \| expression |
+
+`file_attachments` không FK tới câu/stimulus. Index `(entity_type, entity_id)`.
 
 ---
 
 ## 4. ERD C — Frame / Blueprint / Exam / Spec
 
+Nguồn vẽ lại: [`diagrams/erd-c-exam.mmd`](./diagrams/erd-c-exam.mmd).
+
 ```mermaid
 erDiagram
   EXAM_FRAMES ||--o{ EXAM_FRAME_SECTIONS : has
-  BLUEPRINT_TEMPLATES ||--o{ BLUEPRINTS : instantiates
+  EXAM_FRAMES ||--o{ BLUEPRINT_TEMPLATES : "default frame"
+  BLUEPRINT_TEMPLATES |o--o{ EXAM_FRAMES : "clone origin"
   EXAM_FRAMES ||--o{ BLUEPRINTS : uses
+  BLUEPRINT_TEMPLATES |o--o{ BLUEPRINTS : optional
   BLUEPRINTS ||--o{ BLUEPRINT_CELLS : has
+  EXAM_FRAME_SECTIONS ||--o{ BLUEPRINT_CELLS : "fills section"
   SUBJECTS ||--o{ BLUEPRINT_CELLS : "cell subject"
-  BLUEPRINTS ||--o{ EXAM_VERSIONS : generates
+  TOPICS ||--o{ BLUEPRINT_CELLS : topic
+  BLUEPRINTS |o--o{ EXAM_VERSIONS : "null if picked"
   EXAMS ||--o{ EXAM_VERSIONS : versions
-  EXAM_VERSIONS ||--o{ EXAM_VERSION_ITEMS : contains
-  EXAM_VERSIONS ||--o{ EXAM_SPECS : has
+  EXAM_VERSIONS ||--o{ EXAM_VERSION_SECTIONS : "score copy"
+  EXAM_FRAME_SECTIONS |o--o{ EXAM_VERSION_SECTIONS : trace
+  EXAM_VERSIONS ||--o| EXAM_SPECS : spec
   EXAM_SPECS ||--o{ EXAM_SPEC_ROWS : rows
-  QUESTIONS ||--o{ EXAM_VERSION_ITEMS : "ref draft only"
-  BLUEPRINT_CELLS ||--o{ EXAM_VERSION_ITEMS : "from cell"
+  EXAM_VERSIONS ||--o{ EXAM_VERSION_ITEMS : contains
+  EXAM_VERSION_SECTIONS ||--o{ EXAM_VERSION_ITEMS : in
+  QUESTIONS ||--o{ EXAM_VERSION_ITEMS : "audit ref"
+  BLUEPRINT_CELLS |o--o{ EXAM_VERSION_ITEMS : "from cell"
 
   EXAM_FRAMES {
     uuid id PK
     string name
     uuid subject_id FK "nullable if multi"
+    boolean is_system
+    uuid created_by FK "nullable"
+    uuid origin_template_id FK "nullable"
   }
   EXAM_FRAME_SECTIONS {
     uuid id PK
     uuid frame_id FK
     int position
-    string title
-    string scoring_mode "per_item|tf_pct"
+    string item_format
+    string scoring_mode "per_item or tf_pct"
     numeric total_score
     int item_count
-    jsonb tf_pct_policy "1..4 pct"
+    jsonb tf_pct "nullable"
   }
   BLUEPRINT_TEMPLATES {
     uuid id PK
-    string code UK "TN_THPT_TOAN_2025"
+    string code UK
     uuid default_frame_id FK
-    jsonb config
+    uuid subject_id FK "nullable"
   }
   BLUEPRINTS {
     uuid id PK
-    uuid template_id FK "nullable"
     uuid frame_id FK
-    string granularity "COARSE|FINE"
-    uuid created_by FK
-    string status
+    uuid template_id FK "nullable"
+    string granularity "COARSE or FINE"
+    string status "draft or ready"
   }
   BLUEPRINT_CELLS {
     uuid id PK
@@ -253,136 +335,256 @@ erDiagram
     string cognitive_level
     string item_format
     int count
-    jsonb extra_filters "L2 tags FINE"
+    jsonb extra_filters
   }
   EXAMS {
     uuid id PK
     string title
     int duration_sec
+    string source "generated or picked"
+    string ownership_layer
+    uuid created_by FK
+    uuid organization_id FK "nullable"
   }
   EXAM_VERSIONS {
     uuid id PK
     uuid exam_id FK
-    uuid blueprint_id FK "nullable picker"
-    string status "draft|locked"
+    uuid blueprint_id FK "nullable"
+    string status "draft or locked"
     boolean shuffle_items
     boolean shuffle_choices
-    timestamptz locked_at
+    timestamptz locked_at "nullable"
+  }
+  EXAM_VERSION_SECTIONS {
+    uuid id PK
+    uuid exam_version_id FK
+    uuid frame_section_id FK "nullable"
+    int position
+    string scoring_mode
+    numeric total_score
+    jsonb tf_pct "nullable"
   }
   EXAM_VERSION_ITEMS {
     uuid id PK
     uuid exam_version_id FK
-    uuid question_id FK "audit"
+    uuid section_id FK
+    uuid question_id FK
     uuid blueprint_cell_id FK "nullable"
     int position
     numeric score_max
     jsonb content_snapshot "required when locked"
+    uuid stimulus_id "denormalized no FK"
   }
   EXAM_SPECS {
     uuid id PK
-    uuid exam_version_id FK
-    string status "draft|locked"
+    uuid exam_version_id UK
+    string status "draft or locked"
   }
   EXAM_SPEC_ROWS {
     uuid id PK
     uuid exam_spec_id FK
     int position
+    int section_position
     text yccd
     string topic_label
-    string cognitive_level
-    string item_format
     uuid question_id FK
     numeric score_max
   }
 ```
 
+Khung `is_system` không sửa tại chỗ. “Dùng template” nhân bản frame + sections, blueprint trỏ bản sao. `blueprint_id` null = chọn tay.
+
 ---
 
 ## 5. ERD D — Delivery + Attempt + Result
 
+Nguồn vẽ lại: [`diagrams/erd-d-delivery.mmd`](./diagrams/erd-d-delivery.mmd).
+
 ```mermaid
 erDiagram
-  EXAM_VERSIONS ||--o{ EXAM_DELIVERIES : assigned
-  CLASSROOMS ||--o{ EXAM_DELIVERIES : "optional class"
+  USERS ||--o{ CLASSROOMS : creates
+  ORGANIZATIONS |o--o{ CLASSROOMS : "org nullable"
+  CLASSROOMS ||--o{ ENROLLMENTS : has
+  USERS ||--o{ ENROLLMENTS : joins
+  USERS ||--o{ EXAM_CAMPAIGNS : creates
+  CLASSROOMS |o--o{ EXAM_CAMPAIGNS : optional
+  EXAM_CAMPAIGNS |o--o{ EXAM_DELIVERIES : "optional cover"
+  EXAM_VERSIONS ||--o{ EXAM_DELIVERIES : "one locked version"
+  CLASSROOMS |o--o{ EXAM_DELIVERIES : optional
   EXAM_DELIVERIES ||--o{ ATTEMPTS : opens
   USERS ||--o{ ATTEMPTS : takes
   EXAM_VERSIONS ||--o{ ATTEMPTS : on
   ATTEMPTS ||--o{ ATTEMPT_ANSWERS : has
   EXAM_VERSION_ITEMS ||--o{ ATTEMPT_ANSWERS : targets
   ATTEMPTS ||--o{ ATTEMPT_SCORES : scored
+  EXAM_VERSION_SECTIONS ||--o{ ATTEMPT_SCORES : per_section
 
+  CLASSROOMS {
+    uuid id PK
+    string name
+    uuid organization_id FK "nullable"
+    uuid created_by FK
+    string join_code UK
+  }
+  ENROLLMENTS {
+    uuid id PK
+    uuid classroom_id FK
+    uuid user_id FK
+    string role "student or teacher"
+    string status "active or left"
+  }
+  EXAM_CAMPAIGNS {
+    uuid id PK
+    string title
+    uuid created_by FK
+    uuid classroom_id FK "nullable"
+    timestamptz opens_at "nullable"
+    timestamptz closes_at "nullable"
+  }
   EXAM_DELIVERIES {
     uuid id PK
-    uuid exam_version_id FK "exactly one locked"
-    string share_code UK
+    uuid exam_version_id FK
+    uuid campaign_id FK "nullable"
     uuid classroom_id FK "nullable"
-    string mode "exam|practice"
-    timestamptz opens_at
-    timestamptz closes_at
+    string share_code UK
+    string mode "exam or practice"
+    int max_attempts
+    string show_solution "after_submit never entitlement"
   }
   ATTEMPTS {
     uuid id PK
     uuid delivery_id FK
     uuid exam_version_id FK
     uuid user_id FK
-    string mode "exam|practice"
-    string status "in_progress|submitted|auto_submitted"
-    timestamptz started_at
-    timestamptz submitted_at
-    numeric total_score
+    string status
+    jsonb presentation "per student shuffle"
+    jsonb meta
+    string active_slot UK "nullable"
+    numeric total_score "nullable"
   }
   ATTEMPT_ANSWERS {
     uuid id PK
     uuid attempt_id FK
     uuid exam_version_item_id FK
-    jsonb payload "choice|tf map|short text"
-    boolean is_correct "nullable until grade"
-    numeric score
+    jsonb payload "choiceId or tf items or text"
+    boolean is_correct "nullable"
+    numeric score "nullable"
   }
   ATTEMPT_SCORES {
     uuid id PK
     uuid attempt_id FK
-    uuid section_id FK "nullable"
+    uuid exam_version_section_id FK
     numeric score
     jsonb detail
   }
 ```
 
-**Invariant:** `exam_deliveries.exam_version_id` trỏ version **locked**; không random version theo thí sinh.
+`exam_campaigns` là bìa gom nhiều link (đợt thi). Link cá nhân không cần campaign.
 
 ---
 
-## 6. Pipeline trạng thái (logic, không bảng riêng)
+## 6. Invariants
+
+- Đề `locked`: mọi item có `content_snapshot`; mọi section điểm nằm trên `exam_version_sections`. Chấm và hiển thị đề không join `questions` / `exam_frames` để lấy đáp án hoặc thang %.
+- `share_code` trỏ đúng một version **locked**.
+- Trong một version không trùng `question_id`.
+- Stimulus `atomic`: mọi câu anh em `approved` (cùng `stimulus_id`) phải có mặt trên version trước khi khóa.
+- MCQ / Đ/S / short như bảng §3. Đúng một `primary_topic_id`. Chủ đề chính cũng có mặt trong cách lọc: ô ma trận khớp `question_topics` **hoặc** primary (app ghi primary vào `question_topics` khi tạo câu).
+- Thi chính thức chỉ bốc `status = approved` và không lấy `secret`. Luyện được thêm `practice_eligible`.
+- Một attempt `in_progress` mỗi `(user, delivery)`: `active_slot` set khi bắt đầu, `NULL` khi nộp.
+- Đáp án không chứa lời giải. `presentation.choiceOrder` dùng id trong snapshot.
+- Audit không update/delete dòng. `actor_user_id` null hợp lệ.
+- Entitlement: đúng một trong `user_id` / `organization_id`.
+
+---
+
+## 7. Hợp đồng JSON
+
+### 7.1. `content_snapshot`
+
+Xem [ADR-06](./adr/06-schema-v2.md) § Snapshot. Id ý và choice là id copy lúc khóa.
+
+### 7.2. `attempts.presentation`
+
+```text
+{
+  itemOrder: uuid[],
+  choiceOrder: { [snapshotItemId]: uuid[] }
+}
+```
+
+`itemOrder` là `exam_version_item.id` (hàng trên đề, không phải id câu bank). Khối stimulus `atomic` xáo cả khối, không xé ý trong cụm ra hai đầu đề.
+
+### 7.3. `attempt_answers.payload`
+
+```text
+MCQ:   { "choiceId": "<snapshot choice id>" }
+TF:    { "items": [{ "itemId": "<snapshot item id>", "value": true }] }
+SHORT: { "text": "0.5" }
+```
+
+### 7.4. `exam_frame_sections.tf_pct` / bản copy trên version
+
+```text
+{ "1": 10, "2": 25, "3": 50, "4": 100 }
+```
+
+Số là **phần trăm** điểm câu. Điểm câu = percent/100 × (total_score / item_count). Nằm trên phần, không trên câu trong tủ.
+
+### 7.5. `subscription_plans.feature_flags`
+
+Object tự do. Seed `free`: `{ "solution.view": false }`. Quota để trống đến khi có UI.
+
+---
+
+## 8. Trạng thái
 
 | Entity | States |
 |--------|--------|
 | Question | `draft` → `in_review` → `approved` / `rejected` → `archived` |
+| Blueprint | `draft` \| `ready` |
 | ExamVersion | `draft` → `locked` |
 | ExamSpec | `draft` → `locked` (cùng lúc version) |
 | Attempt | `in_progress` → `submitted` \| `auto_submitted` |
+| ImportJob | `pending` \| `done` \| `failed` (chưa worker) |
 
 ---
 
-## 7. Index / query nóng (gợi ý)
+## 9. Index nóng
 
-- Tồn kho / bốc câu: `(subject_id, item_format, cognitive_level, status)` + join `question_topics`.  
-- Delivery by `share_code`.  
-- Attempt by `(user_id, delivery_id)` unique active.  
-- Files by `object_key`.
+- Tồn kho: `(subject_id, item_format, cognitive_level, status, ownership_layer)`.
+- Delivery: `share_code` unique.
+- Attempt đang làm: `active_slot` unique.
+- Audit: `(actor_user_id, occurred_at)`, `(entity_type, entity_id, occurred_at)`, `(action_code, occurred_at)`.
+- File: unique `(bucket, object_key)`; attachment `(entity_type, entity_id)`.
 
----
-
-## 8. Cột cố ý chưa làm P0
-
-- `ExamSession` (ca/phòng)  
-- `ImportJob` AI (P1 — có thể thêm bảng trống sau)  
-- `tolerance` short answer  
-- Proctoring events (optional log JSON trên Attempt sau)  
-- ESSAY / rubric  
+Full-text stem (`stem_normalized`) là cột sẵn; index `pg_trgm` để M3, không bắt baseline này.
 
 ---
 
-## 9. Draw.io
+## 10. Anti-patterns
 
-Các sheet ERD đầy đủ / chỉnh tay: xem [`diagrams/README.md`](./diagrams/README.md) (link edit từ MCP draw.io).  
-Mermaid trong file này là SoT đọc nhanh trên GitHub; Draw.io dùng khi cần kéo thả / in / họp.
+- Chấm hoặc render đề đã khóa từ bảng `questions` / `choices` / `exam_frames`.
+- Lưu đáp án là chữ cái A–D đang hiện trên màn hình.
+- Gắn thang % Đ/S lên từng câu trong bank.
+- Bắt `exams.subject_id` một giá trị khi đề trộn môn.
+- Bắt `organization_id` để GV tạo lớp hoặc câu `personal`.
+- Bảng session, magic link, tolerance, essay/rubric, `exam_sessions`, ranking ở P0.
+- Nhét binary hoặc API key thô vào Postgres (`user_secrets.ciphertext` only).
+- Coi `admin.all` là bypass trong guard. Guard đòi đủ mã; seed gán mọi permission cho role `admin`.
+
+---
+
+## 11. Cố ý chưa có
+
+- `ExamSession` (ca/phòng)
+- Proctoring table (dùng `attempts.meta` sau)
+- ESSAY / rubric / audio player (audio chỉ là `file_attachments.role = audio` khi có file)
+- UI billing, worker AI (`import_jobs` để trống)
+- Resource grant cho `secret` ngoài snapshot đề đã giao
+
+---
+
+## 12. Draw.io
+
+Sheet ERD A–D và module deps trong [`diagrams/`](./diagrams/) là **schema v2**, cùng nội dung Mermaid ở trên. Compose topology không đổi. Mở lại bằng cách dán file `.mmd` vào diagrams.net.

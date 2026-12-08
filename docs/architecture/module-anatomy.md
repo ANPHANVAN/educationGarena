@@ -36,10 +36,10 @@ platform/
 Cross-cutting nghiệp vụ nền:
 
 ```text
-modules/settings/    # AppSettingsPort + adapter
+modules/settings/    # AppSettingsPort + SettingsService (ghi kèm audit)
 modules/files/       # StoragePort
-# mail có thể platform/mail hoặc modules/mail
-# audit: ports + persistence — wire từ M1
+modules/audit/       # AuditPort + Prisma adapter (append-only)
+# mail: platform/mail
 ```
 
 ---

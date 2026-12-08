@@ -36,7 +36,7 @@ export class AuthService {
       include: userAuthInclude,
     });
 
-    if (!user) {
+    if (!user?.passwordHash) {
       throw new AppError(
         ERROR_CODES.AUTH_INVALID_CREDENTIALS,
         'Invalid credentials',

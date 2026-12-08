@@ -1,27 +1,55 @@
 ---
-title: ERD A — Identity RBAC Org Entitlement
+title: ERD A — Identity RBAC Org Entitlement Audit (schema v2)
 ---
 erDiagram
+  ORGANIZATIONS |o--o{ USERS : "org nullable"
+  USERS ||--o{ USER_IDENTITIES : has
+  USERS ||--o{ USER_CONSENTS : accepts
+  USERS ||--o{ USER_SECRETS : stores
   USERS ||--o{ USER_ROLES : has
   ROLES ||--o{ USER_ROLES : grants
   ROLES ||--o{ ROLE_PERMISSIONS : includes
   PERMISSIONS ||--o{ ROLE_PERMISSIONS : in
-  USERS ||--o{ USER_PERMISSIONS : override
+  USERS ||--o{ USER_PERMISSIONS : extra
   PERMISSIONS ||--o{ USER_PERMISSIONS : grant
-  ORGANIZATIONS ||--o{ USERS : optional
-  ORGANIZATIONS ||--o{ CLASSROOMS : has
-  CLASSROOMS ||--o{ ENROLLMENTS : has
-  USERS ||--o{ ENROLLMENTS : joins
-  USERS ||--o{ ENTITLEMENTS : has
+  USERS |o--o{ ENTITLEMENTS : "user side"
+  ORGANIZATIONS |o--o{ ENTITLEMENTS : "org side"
   SUBSCRIPTION_PLANS ||--o{ ENTITLEMENTS : defines
+  USERS |o--o{ AUDIT_LOGS : "actor nullable"
+
   USERS {
     uuid id PK
     string email UK
-    uuid organization_id FK
+    string password_hash "nullable OAuth"
+    string display_name
+    string status "active or disabled"
+    uuid organization_id FK "nullable"
+    timestamptz email_verified_at "nullable"
+  }
+  USER_IDENTITIES {
+    uuid id PK
+    uuid user_id FK
+    string provider "local or google"
+    string provider_subject
+  }
+  USER_CONSENTS {
+    uuid id PK
+    uuid user_id FK
+    string document_code "terms or privacy"
+    string document_version
+    timestamptz accepted_at
+  }
+  USER_SECRETS {
+    uuid id PK
+    uuid user_id FK
+    string purpose "llm_api_key"
+    string ciphertext
+    string last4
   }
   ROLES {
     uuid id PK
     string code UK
+    string name
   }
   PERMISSIONS {
     uuid id PK
@@ -31,12 +59,31 @@ erDiagram
     uuid id PK
     string name
   }
-  CLASSROOMS {
+  SUBSCRIPTION_PLANS {
     uuid id PK
-    uuid organization_id FK
+    string code UK
+    jsonb feature_flags
   }
   ENTITLEMENTS {
     uuid id PK
-    uuid user_id FK
+    uuid user_id FK "nullable"
+    uuid organization_id FK "nullable"
     uuid plan_id FK
+    string status
+    timestamptz valid_until "nullable"
+  }
+  AUDIT_LOGS {
+    uuid id PK
+    timestamptz occurred_at
+    uuid actor_user_id FK "nullable"
+    string action_code
+    string entity_type
+    string entity_id
+    jsonb before
+    jsonb after
+    string request_id "nullable"
+  }
+  APP_SETTINGS {
+    string key PK
+    jsonb value
   }

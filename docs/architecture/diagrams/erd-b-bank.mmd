@@ -1,44 +1,126 @@
 ---
-title: ERD B — Taxonomy Bank Files
+title: ERD B — Taxonomy Bank Files (schema v2)
 ---
 erDiagram
   SUBJECTS ||--o{ TOPICS : contains
-  TOPICS ||--o{ TOPICS : parent
+  TOPICS |o--o{ TOPICS : "parent L1-L2"
   SUBJECTS ||--o{ QUESTIONS : owns
-  OWNERSHIP_LAYERS ||--o{ QUESTIONS : classifies
-  STIMULI ||--o{ QUESTIONS : bundle
+  TOPICS ||--o{ QUESTIONS : primary
+  QUESTIONS ||--o{ QUESTION_TOPICS : tagged
+  TOPICS ||--o{ QUESTION_TOPICS : on
+  GRADE_LEVELS ||--o{ QUESTION_GRADES : on
+  QUESTIONS ||--o{ QUESTION_GRADES : spans
+  COGNITIVE_LEVELS ||--o{ QUESTIONS : level
+  ITEM_FORMATS ||--o{ QUESTIONS : format
+  OWNERSHIP_LAYERS ||--o{ QUESTIONS : layer
+  COMPETENCIES |o--o{ QUESTIONS : optional
+  STIMULI |o--o{ QUESTIONS : optional
   QUESTIONS ||--o{ QUESTION_ITEMS : has
   QUESTION_ITEMS ||--o{ CHOICES : has
   QUESTION_ITEMS ||--o{ ACCEPTED_ANSWERS : has
-  QUESTIONS ||--o{ QUESTION_TOPICS : tagged
-  TOPICS ||--o{ QUESTION_TOPICS : on
-  FILES ||--o{ STIMULI : media
-  FILES ||--o{ QUESTIONS : media
+  FILE_OBJECTS ||--o{ FILE_ATTACHMENTS : linked
+  FILE_OBJECTS |o--o{ IMPORT_JOBS : "source file"
+  USERS ||--o{ IMPORT_JOBS : "P1 stub"
+
   SUBJECTS {
     uuid id PK
     string code UK
+    string name
   }
   TOPICS {
     uuid id PK
     uuid subject_id FK
-    uuid parent_id FK
-    int depth
+    uuid parent_id FK "nullable"
+    string code
+    int depth "1 or 2"
+    string curriculum_code "GDPT2018"
+    boolean elective
+  }
+  GRADE_LEVELS {
+    string code PK
+    string name
+  }
+  COGNITIVE_LEVELS {
+    string code PK "NB TH VD VDC"
+  }
+  ITEM_FORMATS {
+    string code PK "MCQ_SINGLE TRUE_FALSE_GROUP SHORT_ANSWER"
+  }
+  OWNERSHIP_LAYERS {
+    string code PK "personal center system secret"
+  }
+  COMPETENCIES {
+    string code PK "TD GQ MH"
   }
   QUESTIONS {
     uuid id PK
     uuid subject_id FK
-    string item_format
-    string cognitive_level
+    uuid primary_topic_id FK
+    string item_format FK
+    string cognitive_level FK
+    string ownership_layer FK
     string status
-    uuid stimulus_id FK
+    boolean practice_eligible
+    uuid stimulus_id FK "nullable"
+    uuid created_by FK
+    uuid organization_id FK "nullable"
+    text stem
+    text solution "nullable"
+    text yccd "nullable"
+  }
+  QUESTION_GRADES {
+    uuid question_id PK
+    string grade_code PK
+  }
+  QUESTION_TOPICS {
+    uuid question_id PK
+    uuid topic_id PK
+    boolean is_primary
+  }
+  STIMULI {
+    uuid id PK
+    uuid subject_id FK
+    text content
+    string bundle_policy "atomic or shared"
   }
   QUESTION_ITEMS {
     uuid id PK
     uuid question_id FK
     int position
+    boolean correct_tf "nullable"
+    text explanation "nullable"
   }
-  FILES {
+  CHOICES {
+    uuid id PK
+    uuid question_item_id FK
+    string label
+    boolean is_correct
+  }
+  ACCEPTED_ANSWERS {
+    uuid id PK
+    uuid question_item_id FK
+    string value_normalized
+    jsonb aliases
+  }
+  FILE_OBJECTS {
     uuid id PK
     string bucket
-    string object_key
+    string object_key UK
+    string mime
+    bigint size_bytes
+    string checksum
+  }
+  FILE_ATTACHMENTS {
+    uuid id PK
+    uuid file_id FK
+    string entity_type
+    uuid entity_id "no FK"
+    string role "stem audio import"
+  }
+  IMPORT_JOBS {
+    uuid id PK
+    uuid created_by FK
+    string status "pending done failed"
+    uuid source_file_id FK "nullable"
+    jsonb result "nullable"
   }
