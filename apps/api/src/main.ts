@@ -1,4 +1,4 @@
-import { LoggerService } from '@nestjs/common';
+import { LoggerService, VersioningType } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
@@ -21,12 +21,16 @@ async function bootstrap() {
     credentials: true,
   });
   app.setGlobalPrefix('api');
+  app.enableVersioning({
+    type: VersioningType.URI,
+    defaultVersion: '1',
+  });
 
   const cookieName = config.get('SESSION_COOKIE_NAME', { infer: true });
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Educational Arena API')
-    .setDescription('Modular monolith REST API — init scaffold')
-    .setVersion('0.1.0')
+    .setDescription('Modular monolith REST API. Business routes are /api/v1. Health stays unversioned.')
+    .setVersion('1')
     .addCookieAuth(cookieName)
     .build();
   const document = SwaggerModule.createDocument(app, swaggerConfig);
@@ -39,7 +43,7 @@ async function bootstrap() {
 
   const port = config.get('API_PORT', { infer: true });
   await app.listen(port);
-  logger.log(`API listening on http://localhost:${port}/api`, 'Bootstrap');
+  logger.log(`API v1 on http://localhost:${port}/api/v1`, 'Bootstrap');
   logger.log(`Swagger UI on http://localhost:${port}/api/docs`, 'Bootstrap');
 }
 

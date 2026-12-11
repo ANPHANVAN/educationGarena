@@ -73,9 +73,9 @@ Web vẫn dùng `@/*` → `src/*` (Next). Không import `apps/web` ↔ `apps/api
 
 ## Web (Next.js)
 
-- Gọi API qua client tập trung (`lib/api` hoặc tương đương); credentials cookie.  
+- Gọi API qua client tập trung (`lib/api` hoặc tương đương); credentials cookie. Base là `/api/v1`.  
 - Config public qua env `NEXT_PUBLIC_*` một chỗ.  
-- Menu/route guard theo **permissions** từ `/auth/me`, không fork `/teacher/...` vs `/student/...`.
+- Menu/route guard theo **permissions** từ `/api/v1/auth/me`, không fork `/teacher/...` vs `/student/...`.
 
 ---
 

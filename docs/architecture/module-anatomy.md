@@ -29,7 +29,7 @@ platform/
   logging/
   errors/
   database/          # PrismaModule, TransactionPort, tx-context (ALS), PrismaTransactionAdapter
-  health/            # GET /health (live), GET /ready (DB + Redis)
+  health/            # GET /api/health (live), GET /api/ready (DB + Redis); không nằm trong /v1
   clock/             # ClockPort + SystemClock (+ FakeClock test helper)
 ```
 

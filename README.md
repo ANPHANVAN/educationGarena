@@ -47,7 +47,7 @@ Lệnh này xóa toàn bộ dữ liệu DB đó rồi áp baseline và seed lạ
 | Service | URL |
 |---------|-----|
 | Web | http://localhost:3000 |
-| API | http://localhost:3001/api |
+| API | http://localhost:3001/api/v1 |
 | Health (live) | http://localhost:3001/api/health |
 | Ready (DB+Redis) | http://localhost:3001/api/ready |
 | Swagger UI | http://localhost:3001/api/docs |
