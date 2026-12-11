@@ -89,7 +89,8 @@ Web vẫn dùng `@/*` → `src/*` (Next). Không import `apps/web` ↔ `apps/api
 
 ## Data & migrations
 
-- Schema thay đổi = Prisma **migration** (không coi `db push` là quy trình chính).  
+- Schema thay đổi = Prisma **migration** (không coi `db push` là quy trình chính).
+- Unique một phần (`users.email`, `classrooms.join_code`, `exam_deliveries.share_code` khi `deleted_at IS NULL`) nằm trong SQL migration. Prisma 6 không khai báo được `WHERE`. Nếu `migrate diff` đòi xóa `*_active_uidx`, giữ câu `CREATE UNIQUE INDEX ... WHERE deleted_at IS NULL`.  
   - Dev: `pnpm --filter @educational-arena/api prisma:migrate` → `prisma migrate dev`  
   - Deploy/CI: `pnpm --filter @educational-arena/api prisma:migrate:deploy` → `prisma migrate deploy`  
 - Thời gian nghiệp vụ qua `ClockPort.now()` — không `new Date()` trong rule cần test freeze.

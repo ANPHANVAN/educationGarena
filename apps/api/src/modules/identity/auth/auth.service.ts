@@ -31,8 +31,8 @@ export class AuthService {
   ) {}
 
   async login(input: LoginInput): Promise<{ sessionId: string; user: SessionUser }> {
-    const user = await this.prisma.user.findUnique({
-      where: { email: input.email.toLowerCase() },
+    const user = await this.prisma.user.findFirst({
+      where: { email: input.email.toLowerCase(), deletedAt: null },
       include: userAuthInclude,
     });
 

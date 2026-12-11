@@ -67,6 +67,8 @@ erDiagram
     text stem
     text solution "nullable"
     text yccd "nullable"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   QUESTION_GRADES {
     uuid question_id PK
@@ -82,6 +84,8 @@ erDiagram
     uuid subject_id FK
     text content
     string bundle_policy "atomic or shared"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   QUESTION_ITEMS {
     uuid id PK
@@ -109,6 +113,8 @@ erDiagram
     string mime
     bigint size_bytes
     string checksum
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   FILE_ATTACHMENTS {
     uuid id PK

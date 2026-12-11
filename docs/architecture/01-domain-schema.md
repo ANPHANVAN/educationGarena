@@ -21,6 +21,7 @@ Một database Postgres. “Owner module” là ranh giới code, không phải 
 8. Entitlement (plan + cờ jsonb) có từ P0; UI thu tiền sau.
 9. Binary → MinIO. DB chỉ `file_objects` + `file_attachments` ([ADR-05](./adr/05-file-storage-minio.md)).
 10. Audit append-only. Session và magic link không vào Postgres.
+11. Xóa mềm (`deleted_at`, `deleted_by`, kèm `updated_at` / `updated_by`) chỉ trên bảng gốc người dùng gỡ được mà lịch sử vẫn trỏ tới: `users`, `organizations`, `questions`, `stimuli`, `exam_frames`, `blueprints`, `exams`, `classrooms`, `exam_campaigns`, `exam_deliveries`, `file_objects`. `archived` / `disabled` / `left` / `revoked` là trạng thái nghiệp vụ, không thay `deleted_at`.
 
 ### Đọc nhanh bằng một buổi dạy
 
@@ -51,12 +52,14 @@ erDiagram
 
   USERS {
     uuid id PK
-    string email UK
+    string email UK "live rows"
     string password_hash "nullable OAuth"
     string display_name
     string status "active or disabled"
     uuid organization_id FK "nullable"
     timestamptz email_verified_at "nullable"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   USER_IDENTITIES {
     uuid id PK
@@ -90,6 +93,8 @@ erDiagram
   ORGANIZATIONS {
     uuid id PK
     string name
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   SUBSCRIPTION_PLANS {
     uuid id PK
@@ -196,6 +201,8 @@ erDiagram
     text stem
     text solution "nullable"
     text yccd "nullable"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   QUESTION_GRADES {
     uuid question_id PK
@@ -211,6 +218,8 @@ erDiagram
     uuid subject_id FK
     text content
     string bundle_policy "atomic or shared"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   QUESTION_ITEMS {
     uuid id PK
@@ -238,6 +247,8 @@ erDiagram
     string mime
     bigint size_bytes
     string checksum
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   FILE_ATTACHMENTS {
     uuid id PK
@@ -302,6 +313,8 @@ erDiagram
     boolean is_system
     uuid created_by FK "nullable"
     uuid origin_template_id FK "nullable"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   EXAM_FRAME_SECTIONS {
     uuid id PK
@@ -325,6 +338,8 @@ erDiagram
     uuid template_id FK "nullable"
     string granularity "COARSE or FINE"
     string status "draft or ready"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   BLUEPRINT_CELLS {
     uuid id PK
@@ -345,6 +360,8 @@ erDiagram
     string ownership_layer
     uuid created_by FK
     uuid organization_id FK "nullable"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   EXAM_VERSIONS {
     uuid id PK
@@ -424,7 +441,9 @@ erDiagram
     string name
     uuid organization_id FK "nullable"
     uuid created_by FK
-    string join_code UK
+    string join_code UK "live rows"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   ENROLLMENTS {
     uuid id PK
@@ -440,16 +459,20 @@ erDiagram
     uuid classroom_id FK "nullable"
     timestamptz opens_at "nullable"
     timestamptz closes_at "nullable"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   EXAM_DELIVERIES {
     uuid id PK
     uuid exam_version_id FK
     uuid campaign_id FK "nullable"
     uuid classroom_id FK "nullable"
-    string share_code UK
+    string share_code UK "live rows"
     string mode "exam or practice"
     int max_attempts
     string show_solution "after_submit never entitlement"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   ATTEMPTS {
     uuid id PK
@@ -494,6 +517,7 @@ erDiagram
 - Một attempt `in_progress` mỗi `(user, delivery)`: `active_slot` set khi bắt đầu, `NULL` khi nộp.
 - Đáp án không chứa lời giải. `presentation.choiceOrder` dùng id trong snapshot.
 - Audit không update/delete dòng. `actor_user_id` null hợp lệ.
+- Danh sách thường chỉ lấy dòng `deleted_at IS NULL`. Email, `join_code`, `share_code` unique trong tập dòng đó (index một phần). Khung `is_system` không set `deleted_at`.
 - Entitlement: đúng một trong `user_id` / `organization_id`.
 
 ---
@@ -553,7 +577,7 @@ Object tự do. Seed `free`: `{ "solution.view": false }`. Quota để trống �
 ## 9. Index nóng
 
 - Tồn kho: `(subject_id, item_format, cognitive_level, status, ownership_layer)`.
-- Delivery: `share_code` unique.
+- Delivery: `share_code` unique khi `deleted_at` null (`exam_deliveries_share_code_active_uidx`). Email và `join_code` cùng kiểu.
 - Attempt đang làm: `active_slot` unique.
 - Audit: `(actor_user_id, occurred_at)`, `(entity_type, entity_id, occurred_at)`, `(action_code, occurred_at)`.
 - File: unique `(bucket, object_key)`; attachment `(entity_type, entity_id)`.

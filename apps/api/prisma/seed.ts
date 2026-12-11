@@ -326,18 +326,18 @@ async function main() {
   const teacherRole = await prisma.role.findUniqueOrThrow({
     where: { code: ROLE_CODES.TEACHER },
   });
-  const demoTeacher = await prisma.user.upsert({
-    where: { email: 'teacher@demo.local' },
-    update: {
-      displayName: 'GV Demo',
-      passwordHash,
-    },
-    create: {
-      email: 'teacher@demo.local',
-      displayName: 'GV Demo',
-      passwordHash,
-    },
+  const demoEmail = 'teacher@demo.local';
+  const existingTeacher = await prisma.user.findFirst({
+    where: { email: demoEmail, deletedAt: null },
   });
+  const demoTeacher = existingTeacher
+    ? await prisma.user.update({
+        where: { id: existingTeacher.id },
+        data: { displayName: 'GV Demo', passwordHash },
+      })
+    : await prisma.user.create({
+        data: { email: demoEmail, displayName: 'GV Demo', passwordHash },
+      });
 
   await prisma.userRole.upsert({
     where: {

@@ -74,6 +74,7 @@ flowchart LR
 - `secret`: không hiện trong tồn kho; chỉ xuất hiện trong snapshot của đề đã giao. Chưa cần bảng grant.
 - Luyện vs thi chính thức: thi chỉ bốc `status = approved`. Luyện thêm câu `practice_eligible` (không thêm trạng thái thứ sáu).
 - Audit append-only. Session và token magic link **không** vào Postgres.
+- Xóa mềm (`deleted_at` / `deleted_by`) chỉ trên hồ sơ người dùng gỡ được: user, tổ chức, câu, ngữ liệu, khung, ma trận, đề, lớp, đợt thi, link giao, file. Không đặt lên audit, bài làm, snapshot đã khóa, danh mục, hay bảng con.
 
 ---
 

@@ -104,8 +104,9 @@ erDiagram
 
   USERS {
     uuid id PK
-    string email UK
+    string email UK "live rows"
     uuid organization_id FK
+    timestamptz deleted_at "nullable"
   }
   USER_IDENTITIES {
     uuid id PK
@@ -145,6 +146,7 @@ erDiagram
   ORGANIZATIONS {
     uuid id PK
     string name
+    timestamptz deleted_at "nullable"
   }
   APP_SETTINGS {
     string key PK
@@ -195,6 +197,7 @@ erDiagram
   FILE_OBJECTS {
     uuid id PK
     string object_key UK
+    timestamptz deleted_at "nullable"
   }
   FILE_ATTACHMENTS {
     uuid id PK
@@ -207,6 +210,7 @@ erDiagram
     uuid subject_id FK
     uuid created_by FK
     string bundle_policy
+    timestamptz deleted_at "nullable"
   }
   QUESTIONS {
     uuid id PK
@@ -218,6 +222,7 @@ erDiagram
     uuid stimulus_id FK
     uuid created_by FK
     string status
+    timestamptz deleted_at "nullable"
   }
   QUESTION_GRADES {
     uuid question_id PK
@@ -255,6 +260,7 @@ erDiagram
     uuid subject_id FK
     uuid origin_template_id FK
     boolean is_system
+    timestamptz deleted_at "nullable"
   }
   EXAM_FRAME_SECTIONS {
     uuid id PK
@@ -273,6 +279,7 @@ erDiagram
     uuid frame_id FK
     uuid template_id FK
     string granularity
+    timestamptz deleted_at "nullable"
   }
   BLUEPRINT_CELLS {
     uuid id PK
@@ -287,6 +294,7 @@ erDiagram
     uuid created_by FK
     string source
     string ownership_layer FK
+    timestamptz deleted_at "nullable"
   }
   EXAM_VERSIONS {
     uuid id PK
@@ -323,7 +331,8 @@ erDiagram
     uuid id PK
     uuid created_by FK
     uuid organization_id FK
-    string join_code UK
+    string join_code UK "live rows"
+    timestamptz deleted_at "nullable"
   }
   ENROLLMENTS {
     uuid id PK
@@ -334,12 +343,14 @@ erDiagram
     uuid id PK
     uuid created_by FK
     uuid classroom_id FK
+    timestamptz deleted_at "nullable"
   }
   EXAM_DELIVERIES {
     uuid id PK
     uuid exam_version_id FK
-    string share_code UK
+    string share_code UK "live rows"
     string show_solution
+    timestamptz deleted_at "nullable"
   }
   ATTEMPTS {
     uuid id PK

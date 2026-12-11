@@ -138,9 +138,14 @@ enum ImportJobStatus {
 
 // --- identity ---
 
+/// Soft-delete columns live only on aggregate roots a person can remove while
+/// other rows still reference them. Live-row uniqueness for email, join_code,
+/// and share_code is a partial index in the soft_delete migration (Prisma 6
+/// cannot declare `WHERE deleted_at IS NULL`).
 model User {
   id              String     @id @default(uuid()) @db.Uuid
-  email           String     @unique
+  /// Unique among live rows: users_email_active_uidx WHERE deleted_at IS NULL.
+  email           String
   passwordHash    String?    @map("password_hash")
   displayName     String     @map("display_name")
   status          UserStatus @default(active)
@@ -148,8 +153,15 @@ model User {
   emailVerifiedAt DateTime?  @map("email_verified_at") @db.Timestamptz(6)
   createdAt       DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt       DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedById     String?    @map("updated_by") @db.Uuid
+  deletedAt       DateTime?  @map("deleted_at") @db.Timestamptz(6)
+  deletedById     String?    @map("deleted_by") @db.Uuid
 
   organization       Organization?  @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  updatedBy          User?          @relation("UserUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  updatedUsers       User[]         @relation("UserUpdater")
+  deletedBy          User?          @relation("UserDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
+  deletedUsers       User[]         @relation("UserDeleter")
   identities         UserIdentity[]
   consents           UserConsent[]
   secrets            UserSecret[]
@@ -157,21 +169,42 @@ model User {
   userPermissions    UserPermission[]
   authoredQuestions  Question[]     @relation("QuestionAuthor")
   reviewedQuestions  Question[]     @relation("QuestionReviewer")
+  updatedQuestions   Question[]     @relation("QuestionUpdater")
+  deletedQuestions   Question[]     @relation("QuestionDeleter")
   authoredStimuli    Stimulus[]     @relation("StimulusAuthor")
+  updatedStimuli     Stimulus[]     @relation("StimulusUpdater")
+  deletedStimuli     Stimulus[]     @relation("StimulusDeleter")
   authoredFrames     ExamFrame[]    @relation("FrameAuthor")
+  updatedFrames      ExamFrame[]    @relation("FrameUpdater")
+  deletedFrames      ExamFrame[]    @relation("FrameDeleter")
   authoredBlueprints Blueprint[]    @relation("BlueprintAuthor")
+  updatedBlueprints  Blueprint[]    @relation("BlueprintUpdater")
+  deletedBlueprints  Blueprint[]    @relation("BlueprintDeleter")
   authoredExams      Exam[]         @relation("ExamAuthor")
+  updatedExams       Exam[]         @relation("ExamUpdater")
+  deletedExams       Exam[]         @relation("ExamDeleter")
   lockedVersions     ExamVersion[]  @relation("VersionLocker")
   authoredClassrooms Classroom[]    @relation("ClassroomAuthor")
+  updatedClassrooms  Classroom[]    @relation("ClassroomUpdater")
+  deletedClassrooms  Classroom[]    @relation("ClassroomDeleter")
   enrollments        Enrollment[]
   authoredCampaigns  ExamCampaign[] @relation("CampaignAuthor")
+  updatedCampaigns   ExamCampaign[] @relation("CampaignUpdater")
+  deletedCampaigns   ExamCampaign[] @relation("CampaignDeleter")
   authoredDeliveries ExamDelivery[] @relation("DeliveryAuthor")
+  updatedDeliveries  ExamDelivery[] @relation("DeliveryUpdater")
+  deletedDeliveries  ExamDelivery[] @relation("DeliveryDeleter")
   attempts           Attempt[]
   importJobs         ImportJob[]    @relation("ImportJobAuthor")
   entitlements       Entitlement[]  @relation("UserEntitlement")
   auditLogs          AuditLog[]     @relation("AuditActor")
+  updatedOrganizations Organization[] @relation("OrgUpdater")
+  deletedOrganizations Organization[] @relation("OrgDeleter")
+  updatedFiles       FileObject[]   @relation("FileUpdater")
+  deletedFiles       FileObject[]   @relation("FileDeleter")
 
   @@index([organizationId])
+  @@index([deletedAt])
   @@map("users")
 }
 
@@ -270,10 +303,16 @@ model UserPermission {
 }
 
 model Organization {
-  id        String   @id @default(uuid()) @db.Uuid
-  name      String
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  id          String    @id @default(uuid()) @db.Uuid
+  name        String
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedById String?   @map("updated_by") @db.Uuid
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(6)
+  deletedById String?   @map("deleted_by") @db.Uuid
 
+  updatedBy    User?         @relation("OrgUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  deletedBy    User?         @relation("OrgDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
   users        User[]
   questions    Question[]
   stimuli      Stimulus[]
@@ -282,8 +321,9 @@ model Organization {
   exams        Exam[]
   classrooms   Classroom[]
   campaigns    ExamCampaign[]
-  entitlements Entitlement[]  @relation("OrgEntitlement")
+  entitlements Entitlement[] @relation("OrgEntitlement")
 
+  @@index([deletedAt])
   @@map("organizations")
 }
 
@@ -449,13 +489,20 @@ model FileObject {
   objectKey String   @map("object_key")
   mime      String
   sizeBytes BigInt   @map("size_bytes")
-  checksum  String
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  checksum    String
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedById String?   @map("updated_by") @db.Uuid
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(6)
+  deletedById String?   @map("deleted_by") @db.Uuid
 
+  updatedBy   User?            @relation("FileUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  deletedBy   User?            @relation("FileDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
   attachments FileAttachment[]
   importJobs  ImportJob[]
 
   @@unique([bucket, objectKey])
+  @@index([deletedAt])
   @@map("file_objects")
 }
 
@@ -484,13 +531,20 @@ model Stimulus {
   createdById    String       @map("created_by") @db.Uuid
   organizationId String?      @map("organization_id") @db.Uuid
   createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedById    String?      @map("updated_by") @db.Uuid
+  deletedAt      DateTime?    @map("deleted_at") @db.Timestamptz(6)
+  deletedById    String?      @map("deleted_by") @db.Uuid
 
-  subject      Subject      @relation(fields: [subjectId], references: [id], onDelete: Restrict)
-  createdBy    User         @relation("StimulusAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  subject      Subject       @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  createdBy    User          @relation("StimulusAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy    User?         @relation("StimulusUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  deletedBy    User?         @relation("StimulusDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
   organization Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
   questions    Question[]
 
   @@index([subjectId])
+  @@index([deletedAt])
   @@map("stimuli")
 }
 
@@ -520,6 +574,9 @@ model Question {
   reviewNote         String?        @map("review_note") @db.Text
   createdAt          DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt          DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedById        String?        @map("updated_by") @db.Uuid
+  deletedAt          DateTime?      @map("deleted_at") @db.Timestamptz(6)
+  deletedById        String?        @map("deleted_by") @db.Uuid
 
   subject        Subject         @relation(fields: [subjectId], references: [id], onDelete: Restrict)
   primaryTopic   Topic           @relation("QuestionPrimaryTopic", fields: [primaryTopicId], references: [id], onDelete: Restrict)
@@ -530,6 +587,8 @@ model Question {
   stimulus       Stimulus?       @relation(fields: [stimulusId], references: [id], onDelete: SetNull)
   createdBy      User            @relation("QuestionAuthor", fields: [createdById], references: [id], onDelete: Restrict)
   reviewedBy     User?           @relation("QuestionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  updatedBy      User?           @relation("QuestionUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  deletedBy      User?           @relation("QuestionDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
   organization   Organization?   @relation(fields: [organizationId], references: [id], onDelete: SetNull)
   items          QuestionItem[]
   topics         QuestionTopic[]
@@ -540,6 +599,7 @@ model Question {
   @@index([subjectId, itemFormatCode, cognitiveLevelCode, status, ownershipLayerCode], map: "questions_inventory_idx")
   @@index([stimulusId])
   @@index([createdById])
+  @@index([deletedAt])
   @@map("questions")
 }
 
@@ -633,18 +693,25 @@ model ExamFrame {
   subjectId        String? @map("subject_id") @db.Uuid
   isSystem         Boolean @default(false) @map("is_system")
   originTemplateId String? @map("origin_template_id") @db.Uuid
-  createdById      String? @map("created_by") @db.Uuid
-  organizationId   String? @map("organization_id") @db.Uuid
-  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdById      String?   @map("created_by") @db.Uuid
+  organizationId   String?   @map("organization_id") @db.Uuid
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedById      String?   @map("updated_by") @db.Uuid
+  deletedAt        DateTime? @map("deleted_at") @db.Timestamptz(6)
+  deletedById      String?   @map("deleted_by") @db.Uuid
 
-  subject        Subject?            @relation(fields: [subjectId], references: [id], onDelete: SetNull)
-  originTemplate BlueprintTemplate?  @relation("FrameOriginTemplate", fields: [originTemplateId], references: [id], onDelete: SetNull)
-  createdBy      User?               @relation("FrameAuthor", fields: [createdById], references: [id], onDelete: SetNull)
-  organization   Organization?       @relation(fields: [organizationId], references: [id], onDelete: SetNull)
-  sections       ExamFrameSection[]
-  blueprints     Blueprint[]
+  subject          Subject?            @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  originTemplate   BlueprintTemplate?  @relation("FrameOriginTemplate", fields: [originTemplateId], references: [id], onDelete: SetNull)
+  createdBy        User?               @relation("FrameAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy        User?               @relation("FrameUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  deletedBy        User?               @relation("FrameDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
+  organization     Organization?       @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  sections         ExamFrameSection[]
+  blueprints       Blueprint[]
   templateDefaults BlueprintTemplate[] @relation("TemplateDefaultFrame")
 
+  @@index([deletedAt])
   @@map("exam_frames")
 }
 
@@ -694,15 +761,22 @@ model Blueprint {
   createdById    String          @map("created_by") @db.Uuid
   organizationId String?         @map("organization_id") @db.Uuid
   createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedById    String?         @map("updated_by") @db.Uuid
+  deletedAt      DateTime?       @map("deleted_at") @db.Timestamptz(6)
+  deletedById    String?         @map("deleted_by") @db.Uuid
 
   template     BlueprintTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
   frame        ExamFrame          @relation(fields: [frameId], references: [id], onDelete: Restrict)
   createdBy    User               @relation("BlueprintAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy    User?              @relation("BlueprintUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  deletedBy    User?              @relation("BlueprintDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
   organization Organization?      @relation(fields: [organizationId], references: [id], onDelete: SetNull)
   cells        BlueprintCell[]
   versions     ExamVersion[]
 
   @@index([createdById])
+  @@index([deletedAt])
   @@map("blueprints")
 }
 
@@ -740,13 +814,20 @@ model Exam {
   createdById        String         @map("created_by") @db.Uuid
   organizationId     String?        @map("organization_id") @db.Uuid
   createdAt          DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedById        String?        @map("updated_by") @db.Uuid
+  deletedAt          DateTime?      @map("deleted_at") @db.Timestamptz(6)
+  deletedById        String?        @map("deleted_by") @db.Uuid
 
   ownershipLayer OwnershipLayer @relation(fields: [ownershipLayerCode], references: [code], onDelete: Restrict)
   createdBy      User           @relation("ExamAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy      User?          @relation("ExamUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  deletedBy      User?          @relation("ExamDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
   organization   Organization?  @relation(fields: [organizationId], references: [id], onDelete: SetNull)
   versions       ExamVersion[]
 
   @@index([createdById])
+  @@index([deletedAt])
   @@map("exams")
 }
 
@@ -860,17 +941,25 @@ model Classroom {
   id             String   @id @default(uuid()) @db.Uuid
   name           String
   organizationId String?  @map("organization_id") @db.Uuid
-  createdById    String   @map("created_by") @db.Uuid
-  joinCode       String   @unique @map("join_code")
-  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdById    String    @map("created_by") @db.Uuid
+  /// Unique among live rows: classrooms_join_code_active_uidx WHERE deleted_at IS NULL.
+  joinCode       String    @map("join_code")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedById    String?   @map("updated_by") @db.Uuid
+  deletedAt      DateTime? @map("deleted_at") @db.Timestamptz(6)
+  deletedById    String?   @map("deleted_by") @db.Uuid
 
   organization Organization?  @relation(fields: [organizationId], references: [id], onDelete: SetNull)
   createdBy    User           @relation("ClassroomAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy    User?          @relation("ClassroomUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  deletedBy    User?          @relation("ClassroomDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
   enrollments  Enrollment[]
   campaigns    ExamCampaign[]
   deliveries   ExamDelivery[]
 
   @@index([createdById])
+  @@index([deletedAt])
   @@map("classrooms")
 }
 
@@ -897,12 +986,19 @@ model ExamCampaign {
   opensAt        DateTime? @map("opens_at") @db.Timestamptz(6)
   closesAt       DateTime? @map("closes_at") @db.Timestamptz(6)
   createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedById    String?   @map("updated_by") @db.Uuid
+  deletedAt      DateTime? @map("deleted_at") @db.Timestamptz(6)
+  deletedById    String?   @map("deleted_by") @db.Uuid
 
   createdBy    User          @relation("CampaignAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy    User?         @relation("CampaignUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  deletedBy    User?         @relation("CampaignDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
   organization Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
   classroom    Classroom?    @relation(fields: [classroomId], references: [id], onDelete: SetNull)
   deliveries   ExamDelivery[]
 
+  @@index([deletedAt])
   @@map("exam_campaigns")
 }
 
@@ -911,7 +1007,8 @@ model ExamDelivery {
   examVersionId String             @map("exam_version_id") @db.Uuid
   campaignId    String?            @map("campaign_id") @db.Uuid
   classroomId   String?            @map("classroom_id") @db.Uuid
-  shareCode     String             @unique @map("share_code")
+  /// Unique among live rows: exam_deliveries_share_code_active_uidx WHERE deleted_at IS NULL.
+  shareCode     String             @map("share_code")
   mode          DeliveryMode
   opensAt       DateTime?          @map("opens_at") @db.Timestamptz(6)
   closesAt      DateTime?          @map("closes_at") @db.Timestamptz(6)
@@ -919,14 +1016,21 @@ model ExamDelivery {
   showSolution  ShowSolutionPolicy @map("show_solution")
   createdById   String             @map("created_by") @db.Uuid
   createdAt     DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+  updatedById   String?            @map("updated_by") @db.Uuid
+  deletedAt     DateTime?          @map("deleted_at") @db.Timestamptz(6)
+  deletedById   String?            @map("deleted_by") @db.Uuid
 
   examVersion ExamVersion   @relation(fields: [examVersionId], references: [id], onDelete: Restrict)
   campaign    ExamCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
   classroom   Classroom?    @relation(fields: [classroomId], references: [id], onDelete: SetNull)
   createdBy   User          @relation("DeliveryAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy   User?         @relation("DeliveryUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  deletedBy   User?         @relation("DeliveryDeleter", fields: [deletedById], references: [id], onDelete: SetNull)
   attempts    Attempt[]
 
   @@index([examVersionId])
+  @@index([deletedAt])
   @@map("exam_deliveries")
 }
 

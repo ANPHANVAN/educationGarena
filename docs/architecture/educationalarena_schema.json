@@ -2,7 +2,7 @@
   "id": "0",
   "name": "educationalarena",
   "createdAt": "2026-12-08T14:06:52.737Z",
-  "updatedAt": "2026-12-08T14:56:53.608Z",
+  "updatedAt": "2026-12-11T15:17:35.803Z",
   "databaseType": "postgresql",
   "tables": [
     {
@@ -115,6 +115,58 @@
           "nullable": false,
           "createdAt": 1796656943146,
           "default": ""
+        },
+        {
+          "id": "620",
+          "name": "updated_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "621",
+          "name": "updated_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "623",
+          "name": "deleted_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "624",
+          "name": "deleted_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
         }
       ],
       "indexes": [
@@ -145,6 +197,15 @@
             "2"
           ],
           "createdAt": 1796656943146
+        },
+        {
+          "id": "626",
+          "name": "exams_deleted_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "623"
+          ],
+          "createdAt": 1797002255802
         }
       ],
       "color": "#8eb7ff",
@@ -1133,6 +1194,58 @@
           "increment": false,
           "createdAt": 1796656943145,
           "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "id": "634",
+          "name": "updated_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "635",
+          "name": "updated_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "637",
+          "name": "deleted_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "638",
+          "name": "deleted_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
         }
       ],
       "indexes": [
@@ -1154,6 +1267,15 @@
             "80"
           ],
           "createdAt": 1796656943145
+        },
+        {
+          "id": "640",
+          "name": "exam_campaigns_deleted_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "637"
+          ],
+          "createdAt": 1797002255802
         }
       ],
       "color": "#ff6b8a",
@@ -1804,6 +1926,45 @@
           "nullable": false,
           "createdAt": 1796656943147,
           "default": ""
+        },
+        {
+          "id": "580",
+          "name": "updated_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "582",
+          "name": "deleted_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "583",
+          "name": "deleted_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
         }
       ],
       "indexes": [
@@ -1834,6 +1995,24 @@
             "131"
           ],
           "createdAt": 1796656943147
+        },
+        {
+          "id": "585",
+          "name": "users_deleted_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "582"
+          ],
+          "createdAt": 1797002255802
+        },
+        {
+          "id": "655",
+          "name": "users_email_active_uidx",
+          "unique": true,
+          "fieldIds": [
+            "132"
+          ],
+          "createdAt": 1797002255802
         }
       ],
       "color": "#4dee8a",
@@ -2013,6 +2192,58 @@
           "increment": false,
           "createdAt": 1796656943146,
           "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "id": "648",
+          "name": "updated_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "649",
+          "name": "updated_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "651",
+          "name": "deleted_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "652",
+          "name": "deleted_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
         }
       ],
       "indexes": [
@@ -2034,6 +2265,15 @@
             "149"
           ],
           "createdAt": 1796656943146
+        },
+        {
+          "id": "654",
+          "name": "file_objects_deleted_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "651"
+          ],
+          "createdAt": 1797002255802
         }
       ],
       "color": "#ff6363",
@@ -2140,6 +2380,58 @@
           "nullable": false,
           "createdAt": 1796656943147,
           "default": ""
+        },
+        {
+          "id": "599",
+          "name": "updated_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "600",
+          "name": "updated_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "602",
+          "name": "deleted_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "603",
+          "name": "deleted_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
         }
       ],
       "indexes": [
@@ -2170,6 +2462,15 @@
             "159"
           ],
           "createdAt": 1796656943147
+        },
+        {
+          "id": "605",
+          "name": "stimuli_deleted_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "602"
+          ],
+          "createdAt": 1797002255802
         }
       ],
       "color": "#ff9f74",
@@ -2463,6 +2764,58 @@
           "increment": false,
           "createdAt": 1796656943147,
           "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "id": "586",
+          "name": "updated_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "587",
+          "name": "updated_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "589",
+          "name": "deleted_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "590",
+          "name": "deleted_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
         }
       ],
       "indexes": [
@@ -2484,6 +2837,15 @@
             "188"
           ],
           "createdAt": 1796656943147
+        },
+        {
+          "id": "592",
+          "name": "organizations_deleted_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "589"
+          ],
+          "createdAt": 1797002255802
         }
       ],
       "color": "#4dee8a",
@@ -3771,6 +4133,58 @@
           "nullable": false,
           "createdAt": 1796656943145,
           "default": ""
+        },
+        {
+          "id": "613",
+          "name": "updated_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "614",
+          "name": "updated_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "616",
+          "name": "deleted_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "617",
+          "name": "deleted_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
         }
       ],
       "indexes": [
@@ -3801,6 +4215,15 @@
             "284"
           ],
           "createdAt": 1796656943145
+        },
+        {
+          "id": "619",
+          "name": "blueprints_deleted_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "616"
+          ],
+          "createdAt": 1797002255802
         }
       ],
       "color": "#c05dcf",
@@ -4799,6 +5222,58 @@
           "nullable": false,
           "createdAt": 1796656943145,
           "default": ""
+        },
+        {
+          "id": "641",
+          "name": "updated_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "642",
+          "name": "updated_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "644",
+          "name": "deleted_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "645",
+          "name": "deleted_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
         }
       ],
       "indexes": [
@@ -4829,6 +5304,24 @@
             "360"
           ],
           "createdAt": 1796656943145
+        },
+        {
+          "id": "647",
+          "name": "exam_deliveries_deleted_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "644"
+          ],
+          "createdAt": 1797002255802
+        },
+        {
+          "id": "657",
+          "name": "exam_deliveries_share_code_active_uidx",
+          "unique": true,
+          "fieldIds": [
+            "364"
+          ],
+          "createdAt": 1797002255802
         }
       ],
       "color": "#ff6b8a",
@@ -4956,6 +5449,58 @@
           "increment": false,
           "createdAt": 1796656943145,
           "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "id": "606",
+          "name": "updated_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "607",
+          "name": "updated_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "609",
+          "name": "deleted_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "610",
+          "name": "deleted_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
         }
       ],
       "indexes": [
@@ -4977,6 +5522,15 @@
             "376"
           ],
           "createdAt": 1796656943145
+        },
+        {
+          "id": "612",
+          "name": "exam_frames_deleted_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "609"
+          ],
+          "createdAt": 1797002255802
         }
       ],
       "color": "#c05dcf",
@@ -5317,6 +5871,45 @@
           "nullable": false,
           "createdAt": 1796656943147,
           "default": ""
+        },
+        {
+          "id": "593",
+          "name": "updated_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "595",
+          "name": "deleted_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "596",
+          "name": "deleted_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
         }
       ],
       "indexes": [
@@ -5369,6 +5962,15 @@
             "387"
           ],
           "createdAt": 1796656943147
+        },
+        {
+          "id": "598",
+          "name": "questions_deleted_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "595"
+          ],
+          "createdAt": 1797002255802
         }
       ],
       "color": "#ff9f74",
@@ -5469,6 +6071,58 @@
           "increment": false,
           "createdAt": 1796656943145,
           "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "id": "627",
+          "name": "updated_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "628",
+          "name": "updated_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "630",
+          "name": "deleted_at",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
+        },
+        {
+          "id": "631",
+          "name": "deleted_by",
+          "type": {
+            "id": "uuid",
+            "name": "uuid"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1797002255802,
+          "default": ""
         }
       ],
       "indexes": [
@@ -5499,6 +6153,24 @@
             "418"
           ],
           "createdAt": 1796656943145
+        },
+        {
+          "id": "633",
+          "name": "classrooms_deleted_at_idx",
+          "unique": false,
+          "fieldIds": [
+            "630"
+          ],
+          "createdAt": 1797002255802
+        },
+        {
+          "id": "656",
+          "name": "classrooms_join_code_active_uidx",
+          "unique": true,
+          "fieldIds": [
+            "422"
+          ],
+          "createdAt": 1797002255802
         }
       ],
       "color": "#ff6b8a",
@@ -7595,6 +8267,314 @@
       "sourceCardinality": "one",
       "targetCardinality": "many",
       "createdAt": 1796656943147,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "581",
+      "name": "users_updated_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "130",
+      "sourceFieldId": "131",
+      "targetFieldId": "580",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "584",
+      "name": "users_deleted_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "130",
+      "sourceFieldId": "131",
+      "targetFieldId": "583",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "588",
+      "name": "organizations_updated_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "187",
+      "sourceFieldId": "131",
+      "targetFieldId": "587",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "591",
+      "name": "organizations_deleted_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "187",
+      "sourceFieldId": "131",
+      "targetFieldId": "590",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "594",
+      "name": "questions_updated_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "386",
+      "sourceFieldId": "131",
+      "targetFieldId": "593",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "597",
+      "name": "questions_deleted_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "386",
+      "sourceFieldId": "131",
+      "targetFieldId": "596",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "601",
+      "name": "stimuli_updated_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "158",
+      "sourceFieldId": "131",
+      "targetFieldId": "600",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "604",
+      "name": "stimuli_deleted_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "158",
+      "sourceFieldId": "131",
+      "targetFieldId": "603",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "608",
+      "name": "exam_frames_updated_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "375",
+      "sourceFieldId": "131",
+      "targetFieldId": "607",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "611",
+      "name": "exam_frames_deleted_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "375",
+      "sourceFieldId": "131",
+      "targetFieldId": "610",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "615",
+      "name": "blueprints_updated_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "283",
+      "sourceFieldId": "131",
+      "targetFieldId": "614",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "618",
+      "name": "blueprints_deleted_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "283",
+      "sourceFieldId": "131",
+      "targetFieldId": "617",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "622",
+      "name": "exams_updated_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "1",
+      "sourceFieldId": "131",
+      "targetFieldId": "621",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "625",
+      "name": "exams_deleted_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "1",
+      "sourceFieldId": "131",
+      "targetFieldId": "624",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "629",
+      "name": "classrooms_updated_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "417",
+      "sourceFieldId": "131",
+      "targetFieldId": "628",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "632",
+      "name": "classrooms_deleted_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "417",
+      "sourceFieldId": "131",
+      "targetFieldId": "631",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "636",
+      "name": "exam_campaigns_updated_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "79",
+      "sourceFieldId": "131",
+      "targetFieldId": "635",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "639",
+      "name": "exam_campaigns_deleted_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "79",
+      "sourceFieldId": "131",
+      "targetFieldId": "638",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "643",
+      "name": "exam_deliveries_updated_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "359",
+      "sourceFieldId": "131",
+      "targetFieldId": "642",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "646",
+      "name": "exam_deliveries_deleted_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "359",
+      "sourceFieldId": "131",
+      "targetFieldId": "645",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "650",
+      "name": "file_objects_updated_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "148",
+      "sourceFieldId": "131",
+      "targetFieldId": "649",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
+      "diagramId": "9d7aicp5kalr"
+    },
+    {
+      "id": "653",
+      "name": "file_objects_deleted_by_fkey",
+      "sourceSchema": "public",
+      "sourceTableId": "130",
+      "targetSchema": "public",
+      "targetTableId": "148",
+      "sourceFieldId": "131",
+      "targetFieldId": "652",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1797002255802,
       "diagramId": "9d7aicp5kalr"
     }
   ],

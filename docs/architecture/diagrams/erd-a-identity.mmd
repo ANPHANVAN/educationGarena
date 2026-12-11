@@ -19,12 +19,14 @@ erDiagram
 
   USERS {
     uuid id PK
-    string email UK
+    string email UK "live rows"
     string password_hash "nullable OAuth"
     string display_name
     string status "active or disabled"
     uuid organization_id FK "nullable"
     timestamptz email_verified_at "nullable"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   USER_IDENTITIES {
     uuid id PK
@@ -58,6 +60,8 @@ erDiagram
   ORGANIZATIONS {
     uuid id PK
     string name
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   SUBSCRIPTION_PLANS {
     uuid id PK

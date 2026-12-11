@@ -82,6 +82,7 @@ API làm bài không trả `is_correct`, `accepted_answers`, `solution`. Lời g
 - (−) Trùng dữ liệu snapshot + section. Đúng ADR-03.
 - (−) Reset DB local một lần khi áp baseline này.
 - (−) `file_attachments` không có FK nghiệp vụ — xóa file mồ côi là việc app.
+- Xóa mềm chỉ trên 11 bảng gốc (`deleted_at`, `deleted_by`, `updated_at`, `updated_by`). Email, `join_code`, `share_code` unique một phần trong SQL migration vì Prisma 6 không khai báo `WHERE deleted_at IS NULL`.
 
 ## Alternatives rejected
 
@@ -94,3 +95,4 @@ API làm bài không trả `is_correct`, `accepted_answers`, `solution`. Lời g
 | Bảng `frozen_questions` | JSON trên item đủ; ADR-03 đã bỏ |
 | Bảng session / magic link | ADR-02: Redis |
 | Check constraint entitlement trong SQL | Prisma migrate sau sẽ báo drift |
+| `deleted_at` trên mọi bảng | Bài làm, audit, snapshot và danh mục không được biến mất khỏi truy vấn |

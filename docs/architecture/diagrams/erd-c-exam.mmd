@@ -29,6 +29,8 @@ erDiagram
     boolean is_system
     uuid created_by FK "nullable"
     uuid origin_template_id FK "nullable"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   EXAM_FRAME_SECTIONS {
     uuid id PK
@@ -52,6 +54,8 @@ erDiagram
     uuid template_id FK "nullable"
     string granularity "COARSE or FINE"
     string status "draft or ready"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   BLUEPRINT_CELLS {
     uuid id PK
@@ -72,6 +76,8 @@ erDiagram
     string ownership_layer
     uuid created_by FK
     uuid organization_id FK "nullable"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   EXAM_VERSIONS {
     uuid id PK

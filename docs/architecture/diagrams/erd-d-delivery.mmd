@@ -24,7 +24,9 @@ erDiagram
     string name
     uuid organization_id FK "nullable"
     uuid created_by FK
-    string join_code UK
+    string join_code UK "live rows"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   ENROLLMENTS {
     uuid id PK
@@ -40,16 +42,20 @@ erDiagram
     uuid classroom_id FK "nullable"
     timestamptz opens_at "nullable"
     timestamptz closes_at "nullable"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   EXAM_DELIVERIES {
     uuid id PK
     uuid exam_version_id FK
     uuid campaign_id FK "nullable"
     uuid classroom_id FK "nullable"
-    string share_code UK
+    string share_code UK "live rows"
     string mode "exam or practice"
     int max_attempts
     string show_solution "after_submit never entitlement"
+    timestamptz deleted_at "nullable"
+    uuid deleted_by FK "nullable"
   }
   ATTEMPTS {
     uuid id PK

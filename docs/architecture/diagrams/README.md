@@ -4,7 +4,7 @@
 > SoT đọc trên Git: Mermaid trong [`../01-domain-schema.md`](../01-domain-schema.md) và file `.mmd` cùng thư mục (hai bản cùng nội dung ERD).  
 > Prisma: `apps/api/prisma/schema.prisma`.
 
-[`educationalarena_schema.json`](../educationalarena_schema.json) là sơ đồ ChartDB (Share → Export Diagram → JSON; mở lại bằng Share → Import Diagram). Mỗi lần đổi schema trong hệ thống (`schema.prisma` và migration) phải cập nhật song song file JSON này, rồi export đè lên đúng file — không để schema Postgres và sơ đồ ChartDB lệch nhau.
+[`educationalarena_schema.json`](../educationalarena_schema.json) là sơ đồ ChartDB (Share → Export Diagram → JSON; mở lại bằng Share → Import Diagram). Mỗi lần đổi schema trong hệ thống (`schema.prisma` và migration) phải cập nhật song song file JSON này, rồi export đè lên đúng file — không để schema Postgres và sơ đồ ChartDB lệch nhau. Index `*_active_uidx` trên ChartDB là unique một phần (`WHERE deleted_at IS NULL`); ChartDB không vẽ được mệnh đề WHERE.
 
 ## Sheets (mỗi file = 1 sheet / 1 lần `create_diagram`)
 
