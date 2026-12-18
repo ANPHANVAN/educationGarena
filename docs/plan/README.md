@@ -13,9 +13,9 @@
 
 | | |
 |--|--|
-| **Milestone** | **M1 — Schema v2 + Audit** |
-| **Slice doing** | M1.3 Human Approve (ADR-06 còn Proposed) |
-| **Next** | M1.2 Prisma schema + migrations + seed |
+| **Milestone** | **M2 — Identity shell** |
+| **Slice doing** | [M2.1 Auth email/password + Legal](./slices/M2.1-auth-email-legal.md) |
+| **Next** | [M2.2 Home hub + Profile + RBAC](./slices/M2.2-home-profile-rbac.md) |
 
 ---
 
@@ -24,8 +24,8 @@
 | Mốc | Mục tiêu | Status | Doc |
 |-----|----------|--------|-----|
 | **M0** | Platform & architecture kernel (Nest-flat + DIP, DX, module mẫu Taxonomy) | **done** | [M0](./milestones/M0-platform-kernel.md) |
-| **M1** | Schema v2 đủ P0 + stub mở rộng; **AuditPort implement**; human gate | **doing** | [M1](./milestones/M1-schema-v2.md) |
-| **M2** | Identity shell dọc: Auth (+ Google OAuth, magic link)/Legal/Home/RBAC trên schema v2 | todo | [M2](./milestones/M2-identity-shell.md) |
+| **M1** | Schema v2 đủ P0 + stub mở rộng; **AuditPort implement**; human gate | **done** (Approved 2026-12-18) | [M1](./milestones/M1-schema-v2.md) |
+| **M2** | Identity shell dọc: Auth (+ Google OAuth, magic link)/Legal/Home/RBAC trên schema v2 | **doing** | [M2](./milestones/M2-identity-shell.md) |
 | **M3** | Bank dọc: formats → stimulus → inventory | todo | [M3](./milestones/M3-bank.md) |
 | **M4** | Exam pipeline: fixed + matrix → spec → validate → lock | todo | [M4](./milestones/M4-exam-pipeline.md) |
 | **M5** | Delivery + CBT + Result (+ lớp/kỳ mỏng) | todo | [M5](./milestones/M5-delivery-cbt.md) |
@@ -88,4 +88,8 @@ docs/plan/
     M0.2.5-api-hash-import-aliases.md
     M0.3-database-tx-clock.md
     …
+    M2.1-auth-email-legal.md
+    M2.2-home-profile-rbac.md
+    M2.3-magic-link-reset.md
+    M2.4-google-oauth.md
 ```

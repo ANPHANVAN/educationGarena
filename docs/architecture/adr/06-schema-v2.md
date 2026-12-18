@@ -1,6 +1,6 @@
 # ADR-06 — Schema v2 (thay stub, đủ P0 + điểm cắm)
 
-- **Status:** Proposed — chờ Human Approve trước M2
+- **Status:** Accepted — Human Approve 2026-12-18 (AnPhan)
 - **Date:** 2026-12-07
 - **Context:** Sketch [01-domain-schema.md](../01-domain-schema.md) (v1, 2026-11-24) và Prisma init chỉ có auth stub + taxonomy mẫu. M1 chốt schema trước feature. BA freeze (`00-QUYET-DINH` → `09` → `06`) và ADR-02…05 giữ nguyên; file này ghi chỗ v1 không đủ để triển khai M2–M5 mà không migrate lại.
 

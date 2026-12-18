@@ -1,6 +1,6 @@
 # M1 — Schema v2 + Audit (human gate)
 
-> **Status:** doing · 2026-12-03  
+> **Status:** done · 2026-12-03 → Approved 2026-12-18  
 > **Gate:** User (mid/senior) **Approve** schema + migration trước khi mở M2.  
 > Sau M1: task feature chỉ nhìn schema/ADR mà triển khai — không vừa code vừa nghĩ bảng.
 
@@ -25,7 +25,7 @@ Kèm **AuditPort implement ghi DB** (đã chốt) — không chỉ bảng chết
 ## Done khi (mốc)
 
 - [x] `01-domain-schema.md` **v2** — ERD đủ, invariants, anti-patterns, owner module từng cụm bảng
-- [ ] ADR-06 Schema v2 (Accepted) — draft Proposed tại [`../../architecture/adr/06-schema-v2.md`](../../architecture/adr/06-schema-v2.md); **Accepted khi Human Approve**
+- [x] ADR-06 Schema v2 (Accepted) — [`../../architecture/adr/06-schema-v2.md`](../../architecture/adr/06-schema-v2.md)
 - [x] `schema.prisma` + **migration(s)** apply local sạch từ zero — baseline `20261207140000_schema_v2` đã reset + seed trên DB dev `localhost:5433` / `educational_arena`
 - [x] Seed: roles/permissions, settings defaults, taxonomy Toán, template `TN_THPT_TOAN_2025`, plan `free` (chạy sau reset)
 - [x] Data dictionary ngắn (bảng → module) — [`../../architecture/02-data-dictionary.md`](../../architecture/02-data-dictionary.md)
@@ -33,7 +33,7 @@ Kèm **AuditPort implement ghi DB** (đã chốt) — không chỉ bảng chết
 - [x] Action codes audit trong `packages/shared`
 - [x] Entitlement/plan **stub tables** (UI billing sau)
 - [x] Files metadata tables (binary MinIO)
-- [ ] **Human Approve** ghi vào ADR-06 / plan README
+- [x] **Human Approve** ghi vào ADR-06 / plan README (2026-12-18)
 
 **Không thuộc M1:** UI Bank/Exam/CBT; implement generate đề; Playwright.
 
@@ -65,7 +65,7 @@ Nguyên tắc: subject-agnostic · lock=snapshot · 1 link ↔ 1 ExamVersion · 
 |-------|------|--------|
 | M1.1 | Workshop ERD v2 + ADR-06 draft (doc trước code) | done |
 | M1.2 | Prisma schema + migrations + seed | done |
-| M1.3 | AuditPort implement + ghi settings/identity; dictionary; Approve | doing — code + test xong; Approve còn mở |
+| M1.3 | AuditPort implement + ghi settings/identity; dictionary; Approve | done |
 
 (Chi tiết file slice tạo khi chuyển milestone.)
 

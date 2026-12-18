@@ -1,6 +1,6 @@
 # Domain schema P0 — ERD & invariants
 
-> **Status:** Draft v2 · 2026-12-07 · thay sketch v1 (2026-11-24)  
+> **Status:** Approved v2 · 2026-12-18 (ADR-06 Accepted) · thay sketch v1 (2026-11-24)  
 > Nguồn: BA `04`, `05`, `09`, `03`, `07`, `10`, `13` · ADR-02…05 · [ADR-06](./adr/06-schema-v2.md)  
 > Dictionary: [02-data-dictionary.md](./02-data-dictionary.md)  
 > Prisma: `apps/api/prisma/schema.prisma` (baseline `schema_v2`, không tương thích stub)

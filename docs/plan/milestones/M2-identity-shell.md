@@ -1,6 +1,6 @@
 # M2 — Identity shell (dọc UI + API)
 
-> **Status:** todo · **Blocked by:** M0 Done · M1 Schema Approved  
+> **Status:** doing · 2026-12-18 (M0 done · M1 Approved)  
 > BA: `12` Legal · `13` §3.1 · ADR-02/04 · freeze #13–15 · Stack: Google OAuth + magic link
 
 ---
@@ -36,12 +36,14 @@ Trên schema v2: hoàn thiện vòng tài khoản + shell app **đủ dùng lâu
 
 ---
 
-## Slices gợi ý
+## Slices
 
-1. Auth email/password harden + Legal  
-2. Google OAuth + session map  
-3. Magic link reset password (`MailPort`)  
-4. Home hub + profile  
-5. Permission menu + API guard coverage  
+| Slice | Việc | Status |
+|-------|------|--------|
+| [M2.1](../slices/M2.1-auth-email-legal.md) | Register / login / logout / me harden + Legal + consent | doing |
+| [M2.2](../slices/M2.2-home-profile-rbac.md) | Home hub theo permission + Profile + guard coverage + audit đổi quyền | todo |
+| [M2.3](../slices/M2.3-magic-link-reset.md) | Magic link quên mật khẩu (Redis token + SMTP Mailpit adapter) | todo |
+| [M2.4](../slices/M2.4-google-oauth.md) | Google OAuth (Strategy provider) + map `user_identities` | todo |
 
-(Pattern disclose nếu dùng Strategy cho OAuth provider.)
+Thứ tự: M2.1 là nền session/`/me` cho mọi slice sau. Google OAuth để cuối vì cần credential ngoài và rủi ro cao nhất.  
+Mỗi slice = một PR, một prompt agent: trỏ file slice + `engineering-bar.md`.
