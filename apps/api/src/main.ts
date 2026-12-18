@@ -3,12 +3,12 @@ import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import cookieParser from 'cookie-parser';
-import { AppModule } from './app.module.js';
+import { AppModule, ObserveInstrument } from './app.module.js';
 import type { EnvConfig } from '#platform/config/env.schema.js';
 import { LOGGER } from '#platform/logging/logger.token.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, { bufferLogs: true });
+  const app = await NestFactory.create(AppModule, { bufferLogs: true, instrument: ObserveInstrument });
   const logger = app.get<LoggerService>(LOGGER);
   app.useLogger(logger);
 

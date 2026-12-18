@@ -18,9 +18,17 @@ import { ErrorsModule } from '#platform/errors/errors.module.js';
 import { HealthModule } from '#platform/health/health.module.js';
 import { LoggingModule } from '#platform/logging/logging.module.js';
 import { MailModule } from '#platform/mail/mail.module.js';
+import { createObserveModule } from '@nestjs/observe';
+
+export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
+    ObserveModule.forRoot({
+      appKey: process.env.OBSERVE_APP_KEY,
+      appSecret: process.env.OBSERVE_APP_SECRET,
+      serviceId: 'educationarena',
+    }),
     AppConfigModule,
     LoggingModule,
     ErrorsModule,
