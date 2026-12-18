@@ -21,6 +21,9 @@ Kiến trúc:
 - Background Jobs / Queue
 
 
+Cần bổ sung:
+- quy ước frontend về theme màu,...
+
 
 Tương lai có thể mở rộng:
 - Tạo đề format đẹp để in ra dùng luôn

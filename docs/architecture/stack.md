@@ -64,6 +64,7 @@ Hot reload = `next dev` / `nest start:dev` (ví dụ `turbo run dev --parallel`)
 |-----|------|---------|
 | Framework | Next.js App Router | `/app/*` theo BA `13`; CBT + authoring cùng app |
 | UI | Tailwind + shadcn/ui | Không Ant Design P0 (tránh hai design system) |
+| Design | Token + quy ước UI | [`../design/DESIGN.md`](../design/DESIGN.md) · Be Vietnam Pro · chỉ giao diện sáng (MVP) |
 | Form | react-hook-form + Zod | Schema trùng `packages/shared` khi được |
 | Table | TanStack Table | Tồn kho, DS câu, DS đề |
 | Toán | KaTeX (+ MathLive / toolbar khi nhập công thức) | Stem / đáp án |

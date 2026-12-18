@@ -32,24 +32,26 @@ export default function LoginPage() {
   return (
     <main className="mx-auto flex min-h-full w-full max-w-md flex-col justify-center gap-6 px-6 py-16">
       <div>
-        <h1 className="text-3xl font-semibold tracking-tight">Đăng nhập</h1>
-        <p className="mt-2 text-sm text-zinc-600">Dummy: teacher@demo.local / password123</p>
+        <h1 className="text-3xl">Đăng nhập</h1>
+        <p className="mt-2 text-sm text-ink-muted">
+          Dummy: <span className="font-mono">teacher@demo.local</span> / <span className="font-mono">password123</span>
+        </p>
       </div>
-      <form onSubmit={onSubmit} className="flex flex-col gap-4 rounded-lg border border-zinc-200 bg-white p-6">
-        <label className="flex flex-col gap-1 text-sm">
+      <form onSubmit={onSubmit} className="flex flex-col gap-4 rounded-lg border border-line bg-surface p-6">
+        <label className="flex flex-col gap-1 text-sm font-medium text-ink-muted">
           Email
           <input
-            className="rounded-md border border-zinc-300 px-3 py-2"
+            className="min-h-11 rounded-md border border-line-strong bg-surface px-3 text-base font-normal text-ink"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             type="email"
             required
           />
         </label>
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="flex flex-col gap-1 text-sm font-medium text-ink-muted">
           Mật khẩu
           <input
-            className="rounded-md border border-zinc-300 px-3 py-2"
+            className="min-h-11 rounded-md border border-line-strong bg-surface px-3 text-base font-normal text-ink"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             type="password"
@@ -57,11 +59,15 @@ export default function LoginPage() {
             minLength={8}
           />
         </label>
-        {error ? <p className="text-sm text-red-600">{error}</p> : null}
+        {error ? (
+          <p role="alert" className="rounded-md bg-pen-subtle px-3 py-2 text-sm text-pen">
+            {error}
+          </p>
+        ) : null}
         <button
           type="submit"
           disabled={loading}
-          className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 disabled:opacity-60"
+          className="min-h-11 rounded-md bg-primary px-4 text-sm font-medium text-white hover:bg-primary-hover disabled:opacity-60"
         >
           {loading ? 'Đang đăng nhập…' : 'Đăng nhập'}
         </button>
