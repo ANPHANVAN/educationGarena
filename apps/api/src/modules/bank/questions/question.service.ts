@@ -12,6 +12,7 @@ import {
   type QuestionInput,
   type QuestionListQuery,
   type QuestionPage,
+  type StimulusBrief,
   type StoredImage,
 } from '@educational-arena/shared';
 import { AUDIT_PORT, type AuditPort } from '#modules/audit/ports/audit.port.js';
@@ -22,6 +23,7 @@ import { TRANSACTION_PORT, type TransactionPort } from '#platform/database/trans
 import { toFieldValidationError } from '#platform/errors/validation-error.js';
 import { TaxonomyService } from '#modules/taxonomy/taxonomy.service.js';
 import type { BankActor } from '../bank-actor.js';
+import { StimulusService } from '../stimuli/stimulus.service.js';
 import {
   QUESTION_REPOSITORY,
   type QuestionDraft,
@@ -47,6 +49,7 @@ export class QuestionService {
     private readonly factory: QuestionFactory,
     private readonly taxonomy: TaxonomyService,
     private readonly files: FileService,
+    private readonly stimuli: StimulusService,
   ) {}
 
   async createQuestion(input: QuestionInput, actor: BankActor): Promise<QuestionDetail> {
@@ -92,7 +95,8 @@ export class QuestionService {
     const question = await this.getReadableQuestion(questionId, actor);
     const stemImageIds = await this.files.listAttachedFileIds(stemImagesOf(questionId));
     const stemImages = await this.files.presignImages(stemImageIds);
-    return this.toQuestionDetail(question, stemImages, actor);
+    const stimulus = question.stimulusId ? await this.stimuli.getBrief(question.stimulusId) : null;
+    return this.toQuestionDetail(question, stemImages, stimulus, actor);
   }
 
   async listQuestions(query: QuestionListQuery, actor: BankActor): Promise<QuestionPage> {
@@ -185,6 +189,12 @@ export class QuestionService {
       ...(await this.findClassificationErrors(input)),
       ...(await this.findTopicErrors(input)),
       ...(await this.findStemImageErrors(input)),
+      ...(await this.stimuli.findAttachErrors(
+        input.stimulusId,
+        input.subjectId,
+        actor,
+        existing?.stimulusId ?? null,
+      )),
       ...findOwnershipErrors(input.ownershipLayer, actor, existing),
     };
     if (Object.keys(fieldErrors).length > 0) throw toFieldValidationError(fieldErrors);
@@ -200,6 +210,7 @@ export class QuestionService {
       ownershipLayer: input.ownershipLayer,
       organizationId: resolveOrganizationId(input.ownershipLayer, actor, existing),
       competencyCode: input.competencyCode,
+      stimulusId: input.stimulusId,
       stem: input.stem,
       stemNormalized: normalizeStem(input.stem),
       solution: input.solution,
@@ -253,6 +264,7 @@ export class QuestionService {
   private toQuestionDetail(
     question: QuestionRecord,
     stemImages: StoredImage[],
+    stimulus: StimulusBrief | null,
     actor: BankActor,
   ): QuestionDetail {
     return {
@@ -264,9 +276,11 @@ export class QuestionService {
       cognitiveLevel: question.cognitiveLevel,
       ownershipLayer: question.ownershipLayer,
       competencyCode: question.competencyCode,
+      stimulusId: question.stimulusId,
       stem: question.stem,
       stemImageIds: stemImages.map((image) => image.fileId),
       stemImages,
+      stimulus,
       solution: question.solution,
       yccd: question.yccd,
       ...this.factory.restoreContent(question),

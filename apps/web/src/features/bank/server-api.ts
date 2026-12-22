@@ -6,6 +6,8 @@ import type {
   QuestionListQuery,
   QuestionPage,
   ReviewQueuePage,
+  StimulusDetail,
+  StimulusPage,
 } from '@educational-arena/shared';
 import { serverApiFetch } from '@/lib/server-api';
 import { toQuestionSearch } from './question-query';
@@ -29,4 +31,12 @@ export function listReviewQueue(page: number): Promise<ReviewQueuePage> {
 
 export function findDuplicateQuestions(stem: string, excludeId: string): Promise<QuestionDuplicates> {
   return serverApiFetch(`/bank/questions/duplicates?${new URLSearchParams({ stem, excludeId })}`);
+}
+
+export function listStimuli(page: number): Promise<StimulusPage> {
+  return serverApiFetch(`/bank/stimuli?page=${page}`);
+}
+
+export function getStimulus(stimulusId: string): Promise<StimulusDetail> {
+  return serverApiFetch(`/bank/stimuli/${stimulusId}`);
 }

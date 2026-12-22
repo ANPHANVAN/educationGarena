@@ -6,6 +6,7 @@ import {
   PHYSICS_TOPIC_ID,
   fakeFiles,
   fakeTaxonomy,
+  stimulusServiceFor,
   mcqQuestionInput,
   otherTeacherActor,
   passThroughTx,
@@ -32,6 +33,7 @@ function harness() {
     new QuestionFactory(),
     fakeTaxonomy(),
     fakeFiles([STORED_IMAGE_ID]),
+    stimulusServiceFor(questions).stimulusService,
   );
   return { questions, service, audits };
 }

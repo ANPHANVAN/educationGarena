@@ -7,6 +7,7 @@ import {
   type PermissionCode,
   type RoleCode,
 } from '@educational-arena/shared';
+import { seedDemoBank } from './seed-data/demo-bank.js';
 import { MATH_TOPICS } from './seed-data/math-topics.js';
 
 const prisma = new PrismaClient();
@@ -322,7 +323,7 @@ async function main() {
   });
 
   const passwordHash = await argon2.hash('password123');
-  await seedDemoUser('teacher@demo.local', 'GV Demo', ROLE_CODES.TEACHER, passwordHash);
+  const teacherId = await seedDemoUser('teacher@demo.local', 'GV Demo', ROLE_CODES.TEACHER, passwordHash);
   await seedDemoUser('admin@demo.local', 'Admin Demo', ROLE_CODES.ADMIN, passwordHash);
   await seedDemoUser('reviewer@demo.local', 'Người duyệt Demo', ROLE_CODES.CONTENT_ADMIN, passwordHash);
 
@@ -334,9 +335,10 @@ async function main() {
 
   await seedMathTopics(math.id);
   await seedTnMathFrame(math.id);
+  await seedDemoBank(prisma, { subjectId: math.id, authorId: teacherId });
 
   console.log(
-    'Seed OK: teacher@demo.local + admin@demo.local + reviewer@demo.local / password123, MATH topics, TN_THPT_TOAN_2025, plan free',
+    'Seed OK: teacher@demo.local + admin@demo.local + reviewer@demo.local / password123, MATH topics, TN_THPT_TOAN_2025, plan free, demo bank',
   );
 }
 

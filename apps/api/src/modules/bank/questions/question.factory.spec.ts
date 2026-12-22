@@ -27,6 +27,7 @@ function mcqInput(choices: { label: string; content: string; isCorrect: boolean 
     competencyCode: null,
     stem: 'Đạo hàm của $y = x^2$ là',
     stemImageIds: [],
+    stimulusId: null,
     solution: null,
     yccd: null,
     choices,

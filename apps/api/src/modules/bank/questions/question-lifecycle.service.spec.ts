@@ -8,6 +8,7 @@ import { FakeClock } from '#platform/clock/fake-clock.js';
 import {
   fakeFiles,
   fakeTaxonomy,
+  stimulusServiceFor,
   mcqQuestionInput,
   otherTeacherActor,
   passThroughTx,
@@ -34,6 +35,7 @@ function harness() {
     new QuestionFactory(),
     fakeTaxonomy(),
     fakeFiles(),
+    stimulusServiceFor(questions).stimulusService,
   );
   const lifecycle = new QuestionLifecycleService(
     questions,

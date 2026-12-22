@@ -1,6 +1,8 @@
+import Link from 'next/link';
 import type { BankLookups, QuestionDetail } from '@educational-arena/shared';
 import { MathText } from '@/components/math-text';
 import { findLookupName } from '../labels';
+import { StimulusView } from '../stimuli/stimulus-view';
 import { findTopicLabel } from '../topics';
 import { QuestionAnswerView } from './question-answer-view';
 import { QuestionImages } from './question-images';
@@ -40,6 +42,20 @@ export function QuestionView({ question, lookups }: QuestionViewProps) {
         <QuestionStatusTag status={question.status} />
         <QuestionTag>{findLookupName(lookups.ownershipLayers, question.ownershipLayer)}</QuestionTag>
       </div>
+
+      {question.stimulus ? (
+        <StimulusView
+          stimulus={question.stimulus}
+          footer={
+            <Link
+              href={`/app/bank?stimulusId=${question.stimulus.id}`}
+              className="inline-flex min-h-11 items-center self-start text-sm font-medium text-primary underline-offset-2 hover:underline"
+            >
+              Xem các câu cùng ngữ liệu
+            </Link>
+          }
+        />
+      ) : null}
 
       <section className="flex flex-col gap-4 rounded-lg border border-line bg-surface p-4 sm:p-6">
         <p className="text-lg text-ink">

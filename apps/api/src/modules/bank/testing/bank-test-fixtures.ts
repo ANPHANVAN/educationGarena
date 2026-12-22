@@ -4,7 +4,11 @@ import type { FileService } from '#modules/files/file.service.js';
 import type { AttachmentTarget } from '#modules/files/ports/file-object.repository.js';
 import type { TransactionPort } from '#platform/database/transaction.port.js';
 import type { TaxonomyService } from '#modules/taxonomy/taxonomy.service.js';
+import { FakeClock } from '#platform/clock/fake-clock.js';
 import type { BankActor } from '../bank-actor.js';
+import { StimulusService } from '../stimuli/stimulus.service.js';
+import type { InMemoryQuestionRepository } from './in-memory-question.repository.js';
+import { InMemoryStimulusRepository } from './in-memory-stimulus.repository.js';
 
 export const MATH_SUBJECT_ID = '00000000-0000-4000-8000-0000000000a1';
 export const PHYSICS_SUBJECT_ID = '00000000-0000-4000-8000-0000000000a2';
@@ -35,7 +39,7 @@ export function fakeTaxonomy(): TaxonomyService {
     },
   ];
   return {
-    listSubjects: async () => [],
+    listSubjects: async () => [{ id: MATH_SUBJECT_ID }, { id: PHYSICS_SUBJECT_ID }],
     listTopicsByIds: async (topicIds: readonly string[]) =>
       topics.filter((topic) => topicIds.includes(topic.id)),
     listClassificationLookups: async () => ({
@@ -91,6 +95,7 @@ export function mcqQuestionInput(overrides: Partial<QuestionInput> = {}): Questi
     competencyCode: null,
     stem: 'Đạo hàm của $y = x^2$ là',
     stemImageIds: [],
+    stimulusId: null,
     solution: null,
     yccd: null,
     choices: [
@@ -130,4 +135,20 @@ export function trueFalseQuestionInput(overrides: Record<string, unknown> = {}):
     ],
     ...overrides,
   } as unknown as QuestionInput;
+}
+
+/** Test helper: the bank services over in-memory repositories sharing one question store. */
+export function stimulusServiceFor(
+  questions: InMemoryQuestionRepository,
+  files: FileService = fakeFiles(),
+): { stimuli: InMemoryStimulusRepository; stimulusService: StimulusService } {
+  const stimuli = new InMemoryStimulusRepository(questions);
+  const stimulusService = new StimulusService(
+    stimuli,
+    passThroughTx,
+    new FakeClock(new Date('2026-12-22T00:00:00.000Z')),
+    fakeTaxonomy(),
+    files,
+  );
+  return { stimuli, stimulusService };
 }

@@ -1,14 +1,13 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useFormContext, useWatch, type Path } from 'react-hook-form';
-import type { QuestionFormValues } from '@educational-arena/shared';
+import { useFormContext, useWatch } from 'react-hook-form';
 import { MathText } from '@/components/math-text';
 import { TextareaField } from '@/components/ui/textarea-field';
 import { useFieldError } from './use-field-error';
 
 type MathTextareaFieldProps = {
-  name: Path<QuestionFormValues>;
+  name: string;
   label: string;
   hint?: ReactNode;
   rows?: number;
@@ -16,7 +15,7 @@ type MathTextareaFieldProps = {
 
 /** Textarea with a live KaTeX preview underneath. */
 export function MathTextareaField({ name, label, hint, rows }: MathTextareaFieldProps) {
-  const { register, control } = useFormContext<QuestionFormValues>();
+  const { register, control } = useFormContext();
   const text: unknown = useWatch({ control, name });
   const error = useFieldError(name);
   const hasPreview = typeof text === 'string' && text.trim().length > 0;

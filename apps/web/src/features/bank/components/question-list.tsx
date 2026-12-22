@@ -23,6 +23,7 @@ export function QuestionList({ questions, lookups }: QuestionListProps) {
               <QuestionTag>{findLookupName(lookups.itemFormats, question.itemFormat)}</QuestionTag>
               <QuestionTag>{findLookupName(lookups.cognitiveLevels, question.cognitiveLevel)}</QuestionTag>
               <QuestionTag>{question.primaryTopic.name}</QuestionTag>
+              {question.stimulusId ? <QuestionTag>Có ngữ liệu chung</QuestionTag> : null}
               <QuestionStatusTag status={question.status} />
               <QuestionTag>{findLookupName(lookups.ownershipLayers, question.ownershipLayer)}</QuestionTag>
               <span className="text-xs text-ink-subtle">

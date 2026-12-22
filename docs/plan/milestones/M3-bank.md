@@ -26,7 +26,7 @@ CRUD câu hỏi đa format + stimulus + tồn kho — mỗi slice **UI + applica
 - [x] LaTeX render (KaTeX) trên stem/đáp án  
 - [x] Ownership field; nộp system → review stub  
 - [ ] Tồn kho đọc được phục vụ M4  
-- [ ] Ít nhất 1 stimulus demo  
+- [x] Ít nhất 1 stimulus demo  
 - [x] Unit test normalize/chấm helper nếu đã đặt ở bank domain  
 - [x] Audit khi đổi ownership nhạy (nếu rule yêu cầu)  
 
@@ -43,7 +43,7 @@ CRUD câu hỏi đa format + stimulus + tồn kho — mỗi slice **UI + applica
 | [M3.3](../slices/M3.3-short-answer.md) | Trả lời ngắn: accepted answers + alias + normalize (shared, có test) | done |
 | [M3.4](../slices/M3.4-lifecycle-review-queue.md) | Vòng đời câu + nộp system → hàng đợi duyệt + audit + cảnh báo trùng stem | done |
 | [M3.5](../slices/M3.5-files-minio.md) | Files: `S3StorageAdapter` (MinIO) + upload ảnh + gắn ảnh vào câu | done |
-| [M3.6](../slices/M3.6-stimulus-bundle.md) | Stimulus dùng chung + gắn câu + seed 1 stimulus demo | todo |
+| [M3.6](../slices/M3.6-stimulus-bundle.md) | Stimulus dùng chung + gắn câu + seed 1 stimulus demo | done |
 | [M3.7](../slices/M3.7-inventory-seed.md) | Tồn kho topic × mức × format + `InventoryReader` cho M4 + seed bank demo | todo |
 
 Thứ tự: M3.1 đặt nền (aggregate, port, Factory, KaTeX, phạm vi đọc) cho mọi slice sau. M3.2 và M3.3 chỉ thêm builder vào Factory. M3.4 cần đủ 3 format để duyệt có ý nghĩa và mở trạng thái `approved` (thi chính thức chỉ bốc `approved`). M3.5 chỉ phụ thuộc M3.1, làm song song được nếu có người. M3.6 cần M3.5 cho ảnh. M3.7 cuối vì cần `approved` + stimulus và để mở khóa M4.  

@@ -20,6 +20,7 @@ import { TextareaField } from '@/components/ui/textarea-field';
 import { applyApiFieldErrors } from '@/lib/form-errors';
 import { createQuestion, updateQuestion } from '../api';
 import { createEmptyQuestionValues, toQuestionFormValues } from '../question-form-values';
+import { StimulusPicker } from '../stimuli/stimulus-picker';
 import { ImageUploadField } from './image-upload-field';
 import { MathTextareaField } from './math-textarea-field';
 import { QuestionClassificationFields } from './question-classification-fields';
@@ -73,6 +74,7 @@ export function QuestionForm({ lookups, question }: QuestionFormProps) {
 
         <section className="flex flex-col gap-4 rounded-lg border border-line bg-surface p-4 sm:p-6">
           <h2 className="text-xl">Nội dung</h2>
+          <StimulusPicker initialStimulus={question?.stimulus ?? null} />
           <MathTextareaField name="stem" label="Đề bài" rows={4} hint={MATH_HINT} />
           <StemDuplicateWarning questionId={question?.id} />
           <ImageUploadField
@@ -80,6 +82,7 @@ export function QuestionForm({ lookups, question }: QuestionFormProps) {
             label="Ảnh cho đề bài (không bắt buộc)"
             max={QUESTION_STEM_IMAGES_MAX}
             initialImages={question?.stemImages ?? []}
+            describes="đề bài"
           />
           <QuestionContentFields />
           <MathTextareaField name="solution" label="Lời giải (không bắt buộc)" rows={3} />

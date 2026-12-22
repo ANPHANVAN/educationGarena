@@ -68,6 +68,7 @@ export class InMemoryQuestionRepository implements QuestionRepository {
         organizationId: row.organizationId,
         primaryTopic: { id: row.primaryTopicId, name: row.primaryTopicId },
         gradeCodes: row.gradeCodes,
+        stimulusId: row.stimulusId,
         authorName: row.authorName,
         updatedAt: row.updatedAt,
       })),
@@ -142,6 +143,7 @@ export class InMemoryQuestionRepository implements QuestionRepository {
       ownershipLayer: question.ownershipLayer,
       organizationId: question.organizationId,
       competencyCode: question.competencyCode,
+      stimulusId: question.stimulusId,
       stem: question.stem,
       stemNormalized: question.stemNormalized,
       solution: question.solution,
@@ -158,6 +160,7 @@ function matchesFilter(row: StoredQuestion, filter: QuestionListFilter): boolean
     (!filter.cognitiveLevel || row.cognitiveLevel === filter.cognitiveLevel) &&
     (!filter.itemFormat || row.itemFormat === filter.itemFormat) &&
     (!filter.ownershipLayer || row.ownershipLayer === filter.ownershipLayer) &&
-    (!filter.status || row.status === filter.status)
+    (!filter.status || row.status === filter.status) &&
+    (!filter.stimulusId || row.stimulusId === filter.stimulusId)
   );
 }
