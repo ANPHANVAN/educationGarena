@@ -29,6 +29,19 @@ describe('envSchema', () => {
     expect(() => validateEnv(rest)).toThrow(/SESSION_SECRET/);
   });
 
+  it('accepts SMTP credentials set together and treats blanks as unset', () => {
+    const withAuth = validateEnv({ ...validEnv, SMTP_USER: 'arena@gmail.com', SMTP_PASS: 'app-pass' });
+    expect(withAuth.SMTP_USER).toBe('arena@gmail.com');
+    const blank = validateEnv({ ...validEnv, SMTP_USER: '', SMTP_PASS: '  ' });
+    expect(blank.SMTP_USER).toBeUndefined();
+    expect(blank.SMTP_PASS).toBeUndefined();
+  });
+
+  it('rejects SMTP_USER without SMTP_PASS and vice versa', () => {
+    expect(() => validateEnv({ ...validEnv, SMTP_USER: 'arena@gmail.com' })).toThrow(/SMTP_PASS/);
+    expect(() => validateEnv({ ...validEnv, SMTP_PASS: 'app-pass' })).toThrow(/SMTP_USER/);
+  });
+
   it('rejects invalid NODE_ENV', () => {
     expect(() => validateEnv({ ...validEnv, NODE_ENV: 'staging' })).toThrow(
       /NODE_ENV/,

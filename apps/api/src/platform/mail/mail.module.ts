@@ -6,6 +6,7 @@ import { LOGGER } from '../logging/logger.token.js';
 import { ConsoleMailAdapter } from './console-mail.adapter.js';
 import { MAIL_PORT, type MailPort } from './mail.port.js';
 import { SmtpMailAdapter } from './smtp-mail.adapter.js';
+import { buildSmtpTransportOptions } from './smtp-transport-options.js';
 
 function createMailAdapter(config: ConfigService<EnvConfig, true>, logger: LoggerService): MailPort {
   const host = config.get('SMTP_HOST', { infer: true });
@@ -13,9 +14,17 @@ function createMailAdapter(config: ConfigService<EnvConfig, true>, logger: Logge
     logger.log({ msg: 'mail.driver', driver: 'console' }, 'MailModule');
     return new ConsoleMailAdapter(logger);
   }
-  const port = config.get('SMTP_PORT', { infer: true });
-  logger.log({ msg: 'mail.driver', driver: 'smtp', host, port }, 'MailModule');
-  const transporter = createTransport({ host, port, secure: port === 465 });
+  const options = buildSmtpTransportOptions({
+    host,
+    port: config.get('SMTP_PORT', { infer: true }),
+    user: config.get('SMTP_USER', { infer: true }),
+    pass: config.get('SMTP_PASS', { infer: true }),
+  });
+  logger.log(
+    { msg: 'mail.driver', driver: 'smtp', host, port: options.port, auth: Boolean(options.auth) },
+    'MailModule',
+  );
+  const transporter = createTransport(options);
   return new SmtpMailAdapter(transporter, config.get('MAIL_FROM', { infer: true }));
 }
 
