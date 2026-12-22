@@ -10,5 +10,6 @@ describe('AUDIT_ACTIONS', () => {
     expect(AUDIT_ACTIONS.IDENTITY_ROLE_REVOKE).toBe('identity.role.revoke');
     expect(AUDIT_ACTIONS.IDENTITY_PERMISSION_REVOKE).toBe('identity.permission.revoke');
     expect(AUDIT_ACTIONS.IDENTITY_PASSWORD_RESET).toBe('identity.password.reset');
+    expect(AUDIT_ACTIONS.IDENTITY_IDENTITY_LINK).toBe('identity.identity.link');
   });
 });

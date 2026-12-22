@@ -9,6 +9,7 @@ import { ERROR_CODES } from '@educational-arena/shared';
 import { AppExceptionFilter } from '#platform/errors/app-exception.filter.js';
 import { toValidationError } from '#platform/errors/validation-error.js';
 import { LOGGER } from '#platform/logging/logger.token.js';
+import { AuthCookies } from './auth-cookies.js';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
 
@@ -30,6 +31,7 @@ describe('AuthController validation', () => {
       controllers: [AuthController],
       providers: [
         { provide: AuthService, useValue: { register, login } },
+        AuthCookies,
         {
           provide: ConfigService,
           useValue: {

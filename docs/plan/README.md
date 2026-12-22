@@ -13,9 +13,9 @@
 
 | | |
 |--|--|
-| **Milestone** | **M2 — Identity shell** |
-| **Slice doing** | [M2.4 Google OAuth](./slices/M2.4-google-oauth.md) |
-| **Next** | [M3 Bank](./milestones/M3-bank.md) (sau khi M2 done) |
+| **Milestone** | **M3 — Bank** (cần cắt slice) |
+| **Slice doing** | — (M2 done 2026-12-22; còn E2E Google thật khi có credential) |
+| **Next** | Cắt slice [M3 Bank](./milestones/M3-bank.md) |
 
 ---
 
@@ -25,7 +25,7 @@
 |-----|----------|--------|-----|
 | **M0** | Platform & architecture kernel (Nest-flat + DIP, DX, module mẫu Taxonomy) | **done** | [M0](./milestones/M0-platform-kernel.md) |
 | **M1** | Schema v2 đủ P0 + stub mở rộng; **AuditPort implement**; human gate | **done** (Approved 2026-12-18) | [M1](./milestones/M1-schema-v2.md) |
-| **M2** | Identity shell dọc: Auth (+ Google OAuth, magic link)/Legal/Home/RBAC trên schema v2 | **doing** | [M2](./milestones/M2-identity-shell.md) |
+| **M2** | Identity shell dọc: Auth (+ Google OAuth, magic link)/Legal/Home/RBAC trên schema v2 | **done** | [M2](./milestones/M2-identity-shell.md) |
 | **M3** | Bank dọc: formats → stimulus → inventory | todo | [M3](./milestones/M3-bank.md) |
 | **M4** | Exam pipeline: fixed + matrix → spec → validate → lock | todo | [M4](./milestones/M4-exam-pipeline.md) |
 | **M5** | Delivery + CBT + Result (+ lớp/kỳ mỏng) | todo | [M5](./milestones/M5-delivery-cbt.md) |

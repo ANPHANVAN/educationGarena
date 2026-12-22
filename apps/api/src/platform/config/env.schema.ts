@@ -20,6 +20,13 @@ export const envSchema = z.object({
   SMTP_PORT: z.coerce.number().int().positive().default(1025),
   MAIL_FROM: z.string().min(1).default('Educational Arena <noreply@educational-arena.local>'),
   PASSWORD_RESET_TTL_SECONDS: z.coerce.number().int().positive().default(30 * 60),
+  /** Both unset → "Đăng nhập bằng Google" answers with an "unavailable" notice. */
+  GOOGLE_CLIENT_ID: optionalString,
+  GOOGLE_CLIENT_SECRET: optionalString,
+  GOOGLE_CALLBACK_URL: z
+    .string()
+    .min(1)
+    .default('http://localhost:3001/api/v1/auth/google/callback'),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;
