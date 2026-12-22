@@ -13,9 +13,9 @@
 
 | | |
 |--|--|
-| **Milestone** | **M3 — Bank** (cần cắt slice) |
+| **Milestone** | **M3 — Bank** (đã cắt 7 slice) |
 | **Slice doing** | — (M2 done 2026-12-22; còn E2E Google thật khi có credential) |
-| **Next** | Cắt slice [M3 Bank](./milestones/M3-bank.md) |
+| **Next** | [M3.1 — Bank nền + MCQ + KaTeX](./slices/M3.1-bank-core-mcq.md) (quyết định M3 đã chốt 2026-12-22) |
 
 ---
 
@@ -92,4 +92,7 @@ docs/plan/
     M2.2-home-profile-rbac.md
     M2.3-magic-link-reset.md
     M2.4-google-oauth.md
+    M3.1-bank-core-mcq.md
+    …
+    M3.7-inventory-seed.md
 ```
