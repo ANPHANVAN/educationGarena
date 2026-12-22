@@ -53,6 +53,7 @@ function harness(overrides: Partial<UserAuthRepository> = {}) {
     findAccountById: async () => newStudent,
     createUser,
     recordConsents,
+    updatePasswordHash: async () => true,
     ...overrides,
   };
   const grantRole = vi.fn(async () => 'created' as const);

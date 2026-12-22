@@ -100,6 +100,14 @@ export class PrismaUserAuthRepository implements UserAuthRepository {
       skipDuplicates: true,
     });
   }
+
+  async updatePasswordHash(userId: string, passwordHash: string): Promise<boolean> {
+    const { count } = await this.db().user.updateMany({
+      where: { id: userId, deletedAt: null },
+      data: { passwordHash, updatedById: userId },
+    });
+    return count > 0;
+  }
 }
 
 function isUniqueViolation(error: unknown): boolean {

@@ -38,6 +38,15 @@ export const registerSchema = z.object({
 
 export type RegisterInput = z.infer<typeof registerSchema>;
 
+export const forgotPasswordSchema = z.object({ email: emailSchema });
+export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
+
+export const resetPasswordSchema = z.object({
+  token: z.string({ error: 'Thiếu mã đặt lại' }).min(1, { error: 'Thiếu mã đặt lại' }).max(256),
+  password: newPasswordSchema,
+});
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
+
 export const sessionUserSchema = z.object({
   id: z.uuid(),
   email: z.email(),

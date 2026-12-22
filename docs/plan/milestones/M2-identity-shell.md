@@ -27,7 +27,7 @@ Trên schema v2: hoàn thiện vòng tài khoản + shell app **đủ dùng lâu
 
 - [x] Register + login + logout E2E tay trên UI (email/password)  
 - [ ] Google OAuth: login thành công → session cookie + user/role đúng seed/default  
-- [ ] Magic link quên mật khẩu: gửi mail (Mailpit dev) → đặt lại MK → login được  
+- [x] Magic link quên mật khẩu: gửi mail (Mailpit dev) → đặt lại MK → login được  
 - [x] Legal pages reachable từ landing/register  
 - [x] Home menu ẩn/hiện đúng permission codes  
 - [x] Guard API từ chối thiếu permission (test)  
@@ -42,8 +42,8 @@ Trên schema v2: hoàn thiện vòng tài khoản + shell app **đủ dùng lâu
 |-------|------|--------|
 | [M2.1](../slices/M2.1-auth-email-legal.md) | Register / login / logout / me harden + Legal + consent | done |
 | [M2.2](../slices/M2.2-home-profile-rbac.md) | Home hub theo permission + Profile + guard coverage + audit đổi quyền | done |
-| [M2.3](../slices/M2.3-magic-link-reset.md) | Magic link quên mật khẩu (Redis token + SMTP Mailpit adapter) | doing |
-| [M2.4](../slices/M2.4-google-oauth.md) | Google OAuth (Strategy provider) + map `user_identities` | todo |
+| [M2.3](../slices/M2.3-magic-link-reset.md) | Magic link quên mật khẩu (Redis token + SMTP Mailpit adapter) | done |
+| [M2.4](../slices/M2.4-google-oauth.md) | Google OAuth (Strategy provider) + map `user_identities` | doing |
 
 Thứ tự: M2.1 là nền session/`/me` cho mọi slice sau. M2.1 mở đầu bằng commit trả nợ kiến trúc: `AuthService` bỏ `PrismaService`, đi qua port `UserAuthRepository` (xem "Bước 0" trong slice) trước khi thêm register. Google OAuth để cuối vì cần credential ngoài và rủi ro cao nhất.  
 Mỗi slice = một PR, một prompt agent: trỏ file slice + `engineering-bar.md`.

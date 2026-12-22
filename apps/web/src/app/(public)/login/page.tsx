@@ -1,8 +1,11 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { AuthCard } from '@/components/auth-card';
 import { LoginForm } from '@/features/auth/components/login-form';
+import { LoginNotice } from '@/features/auth/components/login-notice';
+import type { PageSearchParams } from '@/lib/search-params';
 
-export default function LoginPage() {
+export default function LoginPage({ searchParams }: { searchParams: PageSearchParams }) {
   return (
     <AuthCard
       title="Đăng nhập"
@@ -15,6 +18,9 @@ export default function LoginPage() {
         </>
       }
     >
+      <Suspense fallback={null}>
+        <LoginNotice searchParams={searchParams} />
+      </Suspense>
       <LoginForm />
     </AuthCard>
   );

@@ -35,4 +35,6 @@ export interface UserAuthRepository {
     documents: readonly ConsentDocument[],
     acceptedAt: Date,
   ): Promise<void>;
+  /** Returns false when the user no longer exists (or is soft-deleted). */
+  updatePasswordHash(userId: string, passwordHash: string): Promise<boolean>;
 }
