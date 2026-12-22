@@ -3,6 +3,7 @@ import { MathText } from '@/components/math-text';
 import { findLookupName } from '../labels';
 import { findTopicLabel } from '../topics';
 import { QuestionAnswerView } from './question-answer-view';
+import { QuestionImages } from './question-images';
 import { QuestionStatusTag } from './question-status-tag';
 import { QuestionTag } from './question-tag';
 
@@ -44,6 +45,7 @@ export function QuestionView({ question, lookups }: QuestionViewProps) {
         <p className="text-lg text-ink">
           <MathText text={question.stem} />
         </p>
+        <QuestionImages images={question.stemImages} />
         <QuestionAnswerView content={question} />
       </section>
 

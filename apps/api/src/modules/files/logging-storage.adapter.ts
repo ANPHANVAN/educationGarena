@@ -7,14 +7,11 @@ import type {
   StoredObjectRef,
 } from './ports/storage.port.js';
 
-/**
- * Dev log-only bucket. The MinIO adapter should read MINIO_BUCKET instead.
- */
 const LOG_ONLY_BUCKET = 'educational-arena';
 
 /**
- * Adapter: dev storage driver. Logs the operation and stores nothing.
- * Swap for a MinIO/S3 adapter later without changing call-sites.
+ * Adapter: storage driver used when `S3_*` is unset (tests, machines without MinIO).
+ * Logs the operation and stores nothing.
  */
 @Injectable()
 export class LoggingStorageAdapter implements StoragePort {

@@ -4,6 +4,7 @@ import { FakeClock } from '#platform/clock/fake-clock.js';
 import {
   MATH_TOPIC_2_ID,
   PHYSICS_TOPIC_ID,
+  fakeFiles,
   fakeTaxonomy,
   mcqQuestionInput,
   otherTeacherActor,
@@ -18,6 +19,7 @@ import { QuestionFactory } from './question.factory.js';
 import { QuestionService } from './question.service.js';
 
 const now = new Date('2026-12-22T09:00:00.000Z');
+const STORED_IMAGE_ID = '00000000-0000-4000-8000-0000000000f1';
 
 function harness() {
   const questions = new InMemoryQuestionRepository();
@@ -29,6 +31,7 @@ function harness() {
     new FakeClock(now),
     new QuestionFactory(),
     fakeTaxonomy(),
+    fakeFiles([STORED_IMAGE_ID]),
   );
   return { questions, service, audits };
 }
@@ -173,6 +176,32 @@ describe('QuestionService', () => {
     await expect(
       service.updateQuestion(created.id, trueFalseQuestionInput({ stem: 'Đề mới' }), teacherActor),
     ).resolves.toMatchObject({ itemFormat: 'TRUE_FALSE_GROUP', stem: 'Đề mới' });
+  });
+
+  it('attaches stem images and returns them with URLs; unknown images are a field error', async () => {
+    const { service } = harness();
+
+    const detail = await service.createQuestion(
+      mcqQuestionInput({ stemImageIds: [STORED_IMAGE_ID] }),
+      teacherActor,
+    );
+
+    expect(detail.stemImages).toEqual([
+      { fileId: STORED_IMAGE_ID, url: `https://storage.test/${STORED_IMAGE_ID}` },
+    ]);
+    expect(detail.stemImageIds).toEqual([STORED_IMAGE_ID]);
+    await expect(
+      service.updateQuestion(
+        detail.id,
+        mcqQuestionInput({ stemImageIds: ['00000000-0000-4000-8000-0000000000f9'] }),
+        teacherActor,
+      ),
+    ).rejects.toMatchObject({
+      details: { fieldErrors: { stemImageIds: 'Ảnh không còn tồn tại. Tải ảnh lên lại.' } },
+    });
+    await expect(
+      service.updateQuestion(detail.id, mcqQuestionInput({ stemImageIds: [] }), teacherActor),
+    ).resolves.toMatchObject({ stemImages: [] });
   });
 
   it('soft-deletes a draft at the clock time', async () => {

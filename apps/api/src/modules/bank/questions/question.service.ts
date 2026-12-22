@@ -12,8 +12,11 @@ import {
   type QuestionInput,
   type QuestionListQuery,
   type QuestionPage,
+  type StoredImage,
 } from '@educational-arena/shared';
 import { AUDIT_PORT, type AuditPort } from '#modules/audit/ports/audit.port.js';
+import { FileService } from '#modules/files/file.service.js';
+import type { AttachmentTarget } from '#modules/files/ports/file-object.repository.js';
 import { CLOCK_PORT, type ClockPort } from '#platform/clock/clock.port.js';
 import { TRANSACTION_PORT, type TransactionPort } from '#platform/database/transaction.port.js';
 import { toFieldValidationError } from '#platform/errors/validation-error.js';
@@ -43,12 +46,15 @@ export class QuestionService {
     @Inject(CLOCK_PORT) private readonly clock: ClockPort,
     private readonly factory: QuestionFactory,
     private readonly taxonomy: TaxonomyService,
+    private readonly files: FileService,
   ) {}
 
   async createQuestion(input: QuestionInput, actor: BankActor): Promise<QuestionDetail> {
     const questionId = await this.tx.run(async () => {
       const draft = await this.prepareDraft(input, actor, null);
-      return this.questions.create({ ...draft, createdById: actor.userId });
+      const createdId = await this.questions.create({ ...draft, createdById: actor.userId });
+      await this.files.replaceAttachments(stemImagesOf(createdId), input.stemImageIds);
+      return createdId;
     });
     return this.getQuestion(questionId, actor);
   }
@@ -67,6 +73,7 @@ export class QuestionService {
       }
       const draft = await this.prepareDraft(input, actor, existing);
       await this.questions.replace(questionId, { ...draft, updatedById: actor.userId });
+      await this.files.replaceAttachments(stemImagesOf(questionId), input.stemImageIds);
       await this.auditUpdate(existing, draft, actor);
     });
     return this.getQuestion(questionId, actor);
@@ -83,7 +90,9 @@ export class QuestionService {
 
   async getQuestion(questionId: string, actor: BankActor): Promise<QuestionDetail> {
     const question = await this.getReadableQuestion(questionId, actor);
-    return this.toQuestionDetail(question, actor);
+    const stemImageIds = await this.files.listAttachedFileIds(stemImagesOf(questionId));
+    const stemImages = await this.files.presignImages(stemImageIds);
+    return this.toQuestionDetail(question, stemImages, actor);
   }
 
   async listQuestions(query: QuestionListQuery, actor: BankActor): Promise<QuestionPage> {
@@ -175,6 +184,7 @@ export class QuestionService {
     const fieldErrors: FieldErrors = {
       ...(await this.findClassificationErrors(input)),
       ...(await this.findTopicErrors(input)),
+      ...(await this.findStemImageErrors(input)),
       ...findOwnershipErrors(input.ownershipLayer, actor, existing),
     };
     if (Object.keys(fieldErrors).length > 0) throw toFieldValidationError(fieldErrors);
@@ -232,7 +242,19 @@ export class QuestionService {
     return fieldErrors;
   }
 
-  private toQuestionDetail(question: QuestionRecord, actor: BankActor): QuestionDetail {
+  private async findStemImageErrors(input: QuestionInput): Promise<FieldErrors> {
+    if (new Set(input.stemImageIds).size !== input.stemImageIds.length) {
+      return { stemImageIds: 'Một ảnh chỉ gắn một lần' };
+    }
+    const unknownIds = await this.files.findUnknownFileIds(input.stemImageIds);
+    return unknownIds.length > 0 ? { stemImageIds: 'Ảnh không còn tồn tại. Tải ảnh lên lại.' } : {};
+  }
+
+  private toQuestionDetail(
+    question: QuestionRecord,
+    stemImages: StoredImage[],
+    actor: BankActor,
+  ): QuestionDetail {
     return {
       id: question.id,
       subjectId: question.subjectId,
@@ -243,6 +265,8 @@ export class QuestionService {
       ownershipLayer: question.ownershipLayer,
       competencyCode: question.competencyCode,
       stem: question.stem,
+      stemImageIds: stemImages.map((image) => image.fileId),
+      stemImages,
       solution: question.solution,
       yccd: question.yccd,
       ...this.factory.restoreContent(question),
@@ -258,6 +282,10 @@ export class QuestionService {
       allowedActions: listAllowedActions(question, actor),
     };
   }
+}
+
+function stemImagesOf(questionId: string): AttachmentTarget {
+  return { entityType: 'question', entityId: questionId, role: 'stem' };
 }
 
 function findOwnershipErrors(

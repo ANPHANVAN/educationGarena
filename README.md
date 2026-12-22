@@ -61,11 +61,14 @@ Lệnh này xóa toàn bộ dữ liệu DB đó rồi áp baseline và seed lạ
 
 Gửi mail thật qua Gmail (production MVP, xem `docs/architecture/stack.md`): bật xác minh 2 bước cho tài khoản Google, tạo App Password tại https://myaccount.google.com/apppasswords, rồi đặt `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465` (hoặc `587`), `SMTP_USER=<địa chỉ Gmail>`, `SMTP_PASS=<App Password 16 ký tự>`, `MAIL_FROM` dùng chính địa chỉ đó. `SMTP_USER` và `SMTP_PASS` phải có cả hai hoặc bỏ trống cả hai (API từ chối khởi động nếu chỉ có một). Có credential thì cổng khác 465 bắt buộc STARTTLS trước khi gửi AUTH. Log `mail.driver` lúc khởi động có trường `auth` để biết đã bật xác thực hay chưa. Gmail thường giới hạn khoảng 500 thư/ngày.
 
-API chưa gọi MinIO: `StoragePort` gắn `LoggingStorageAdapter` (log thao tác; `presignGet` trả `log-only://…`). Biến `MINIO_*` trong `.env.example` được giữ chỗ cho M3.
+`StoragePort` gắn `S3StorageAdapter` khi đủ `S3_ENDPOINT`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` (dev: MinIO, bucket `S3_BUCKET` tự tạo lúc API khởi động); thiếu thì gắn `LoggingStorageAdapter` (log thao tác, không lưu gì, `presignGet` trả `log-only://…`). Ảnh đọc qua presigned URL 10 phút, bucket không public.
+
+MinIO console: http://localhost:9001, đăng nhập `minioadmin` / `minioadmin` (giá trị trong `compose.yaml`), mở bucket `educational-arena` để xem file đã tải lên. Image MinIO không còn kéo được từ Docker Hub; `compose.yaml` ghim tag `RELEASE.2025-06-13T11-33-47Z`, máy chưa có image thì cần nguồn image khác.
 
 ### Tài khoản (dev)
 
 - Seed: `teacher@demo.local` / `password123` (role `teacher`).
+- Seed: `reviewer@demo.local` / `password123` (role `content_admin`, có `bank.review` để thử hàng đợi duyệt câu).
 - Tự đăng ký tại http://localhost:3000/register → role `student` + đồng ý ToS/Privacy (ghi `user_consents`, audit `identity.user.register`).
 - Phiên đăng nhập: cookie httpOnly `SESSION_COOKIE_NAME`, dữ liệu trong Redis. Web đọc phiên ở server qua `GET /auth/me` (chuyển tiếp cookie).
 - Mọi route API cần phiên trừ route gắn `@Public()`; quyền theo `@RequirePermissions(PERMISSIONS.*)`.

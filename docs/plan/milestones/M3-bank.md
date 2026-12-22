@@ -42,7 +42,7 @@ CRUD câu hỏi đa format + stimulus + tồn kho — mỗi slice **UI + applica
 | [M3.2](../slices/M3.2-true-false-group.md) | Đ/S 4 ý, level trên câu | done |
 | [M3.3](../slices/M3.3-short-answer.md) | Trả lời ngắn: accepted answers + alias + normalize (shared, có test) | done |
 | [M3.4](../slices/M3.4-lifecycle-review-queue.md) | Vòng đời câu + nộp system → hàng đợi duyệt + audit + cảnh báo trùng stem | done |
-| [M3.5](../slices/M3.5-files-minio.md) | Files: `S3StorageAdapter` (MinIO) + upload ảnh + gắn ảnh vào câu | todo |
+| [M3.5](../slices/M3.5-files-minio.md) | Files: `S3StorageAdapter` (MinIO) + upload ảnh + gắn ảnh vào câu | done |
 | [M3.6](../slices/M3.6-stimulus-bundle.md) | Stimulus dùng chung + gắn câu + seed 1 stimulus demo | todo |
 | [M3.7](../slices/M3.7-inventory-seed.md) | Tồn kho topic × mức × format + `InventoryReader` cho M4 + seed bank demo | todo |
 
