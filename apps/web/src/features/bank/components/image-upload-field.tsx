@@ -19,10 +19,18 @@ type ImageUploadFieldProps = {
   max: number;
   /** Images already saved, so their previews show before any new upload. */
   initialImages: StoredImage[];
+  /** What the images belong to, for the alt text ("đề bài", "ngữ liệu"). */
+  describes: string;
 };
 
 /** Uploads images one at a time and keeps their ids, in order, in a form field. */
-export function ImageUploadField({ name, label, max, initialImages }: ImageUploadFieldProps) {
+export function ImageUploadField({
+  name,
+  label,
+  max,
+  initialImages,
+  describes,
+}: ImageUploadFieldProps) {
   const inputId = useId();
   const { setValue, control } = useFormContext();
   const fileIds = (useWatch({ control, name }) as string[] | undefined) ?? [];
@@ -76,7 +84,7 @@ export function ImageUploadField({ name, label, max, initialImages }: ImageUploa
                 {url ? (
                   <Image
                     src={url}
-                    alt={`Ảnh ${index + 1} của đề bài`}
+                    alt={`Ảnh ${index + 1} của ${describes}`}
                     width={240}
                     height={160}
                     unoptimized

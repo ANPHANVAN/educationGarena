@@ -70,6 +70,9 @@ export function QuestionFilters({ lookups, query }: QuestionFiltersProps) {
           </option>
         ))}
       </SelectField>
+      {query.stimulusId ? (
+        <input type="hidden" name="stimulusId" value={query.stimulusId} />
+      ) : null}
       <div className="flex items-end gap-2 sm:col-span-2">
         <Button type="submit" variant="secondary">
           Lọc câu hỏi

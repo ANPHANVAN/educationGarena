@@ -31,6 +31,7 @@ export type QuestionDraft = {
   ownershipLayer: OwnershipLayer;
   organizationId: string | null;
   competencyCode: string | null;
+  stimulusId: string | null;
   stem: string;
   stemNormalized: string;
   solution: string | null;
@@ -56,6 +57,7 @@ export type QuestionRecord = QuestionAccessFacts & {
   answerType: AnswerType | null;
   cognitiveLevel: string;
   competencyCode: string | null;
+  stimulusId: string | null;
   stem: string;
   solution: string | null;
   yccd: string | null;
@@ -90,6 +92,7 @@ export type QuestionSummaryRecord = QuestionAccessFacts & {
   stem: string;
   primaryTopic: { id: string; name: string };
   gradeCodes: string[];
+  stimulusId: string | null;
   authorName: string;
   updatedAt: Date;
 };

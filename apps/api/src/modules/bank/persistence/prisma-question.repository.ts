@@ -40,6 +40,7 @@ const summarySelect = {
   ownershipLayerCode: true,
   status: true,
   stem: true,
+  stimulusId: true,
   createdById: true,
   organizationId: true,
   updatedAt: true,
@@ -87,6 +88,7 @@ function toQuestionRecord(row: QuestionRow): QuestionRecord {
     status: row.status,
     organizationId: row.organizationId,
     competencyCode: row.competencyCode,
+    stimulusId: row.stimulusId,
     stem: row.stem,
     solution: row.solution,
     yccd: row.yccd,
@@ -118,6 +120,7 @@ function toQuestionSummary(row: QuestionSummaryRow): QuestionSummaryRecord {
     organizationId: row.organizationId,
     primaryTopic: row.primaryTopic,
     gradeCodes: row.grades.map((grade) => grade.gradeCode),
+    stimulusId: row.stimulusId,
     authorName: row.createdBy.displayName,
     updatedAt: row.updatedAt,
   };
@@ -133,6 +136,7 @@ function toQuestionColumns(question: QuestionDraft) {
     ownershipLayerCode: question.ownershipLayer,
     organizationId: question.organizationId,
     competencyCode: question.competencyCode,
+    stimulusId: question.stimulusId,
     stem: question.stem,
     stemNormalized: question.stemNormalized,
     solution: question.solution,
@@ -181,6 +185,7 @@ function toFilterWhere(filter: QuestionListFilter): Prisma.QuestionWhereInput {
     itemFormatCode: filter.itemFormat,
     ownershipLayerCode: filter.ownershipLayer,
     status: filter.status,
+    stimulusId: filter.stimulusId,
     topics: filter.topicId ? { some: { topicId: filter.topicId } } : undefined,
   };
 }

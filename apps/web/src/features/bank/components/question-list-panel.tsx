@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import { Plus } from 'lucide-react';
+import { Layers, Plus } from 'lucide-react';
 import { PERMISSIONS } from '@educational-arena/shared';
 import { BackLink } from '@/components/back-link';
 import { NoAccessNotice } from '@/components/no-access-notice';
 import { buttonClassName } from '@/components/ui/button';
 import { requireCurrentUser } from '@/features/auth/session';
 import type { PageSearchParams } from '@/lib/search-params';
-import { toQuestionListQuery } from '../question-query';
+import { toQuestionListQuery, toQuestionSearch } from '../question-query';
 import { getBankLookups, listQuestions } from '../server-api';
 import { QuestionFilters } from './question-filters';
 import { QuestionList } from './question-list';
@@ -39,14 +39,31 @@ export async function QuestionListPanel({ searchParams }: { searchParams: PageSe
         {header}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="text-sm tabular-nums text-ink-muted">{page.total} câu hỏi</p>
-          {canWrite ? (
-            <Link href="/app/bank/new" className={buttonClassName('primary')}>
-              <Plus aria-hidden className="size-4" />
-              Tạo câu hỏi
+          <div className="flex flex-wrap gap-2">
+            <Link href="/app/bank/stimuli" className={buttonClassName('secondary')}>
+              <Layers aria-hidden className="size-4" />
+              Ngữ liệu chung
             </Link>
-          ) : null}
+            {canWrite ? (
+              <Link href="/app/bank/new" className={buttonClassName('primary')}>
+                <Plus aria-hidden className="size-4" />
+                Tạo câu hỏi
+              </Link>
+            ) : null}
+          </div>
         </div>
       </div>
+      {query.stimulusId ? (
+        <p className="flex flex-wrap items-center gap-2 text-sm text-ink">
+          Đang xem các câu cùng một ngữ liệu.
+          <Link
+            href={`/app/bank${toQuestionSearch({ ...query, stimulusId: undefined, page: 1 })}`}
+            className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-2 hover:underline"
+          >
+            Xem tất cả câu
+          </Link>
+        </p>
+      ) : null}
       <QuestionFilters lookups={lookups} query={query} />
       {page.items.length === 0 ? (
         <div className="rounded-lg border border-line bg-surface p-6">

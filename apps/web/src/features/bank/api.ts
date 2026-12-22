@@ -4,6 +4,9 @@ import {
   type QuestionDetail,
   type QuestionDuplicates,
   type QuestionInput,
+  type StimulusDetail,
+  type StimulusInput,
+  type StimulusPage,
   type StoredImage,
 } from '@educational-arena/shared';
 import { apiFetch, apiUpload } from '@/lib/api';
@@ -50,4 +53,24 @@ export function findDuplicateQuestions(stem: string, excludeId?: string): Promis
   const search = new URLSearchParams({ stem });
   if (excludeId) search.set('excludeId', excludeId);
   return apiFetch(`/bank/questions/duplicates?${search.toString()}`);
+}
+
+export function listStimuli(subjectId: string): Promise<StimulusPage> {
+  return apiFetch(`/bank/stimuli?${new URLSearchParams({ subjectId })}`);
+}
+
+export function getStimulus(stimulusId: string): Promise<StimulusDetail> {
+  return apiFetch(`/bank/stimuli/${stimulusId}`);
+}
+
+export function createStimulus(input: StimulusInput): Promise<StimulusDetail> {
+  return apiFetch('/bank/stimuli', { method: 'POST', json: input });
+}
+
+export function updateStimulus(stimulusId: string, input: StimulusInput): Promise<StimulusDetail> {
+  return apiFetch(`/bank/stimuli/${stimulusId}`, { method: 'PATCH', json: input });
+}
+
+export async function deleteStimulus(stimulusId: string): Promise<void> {
+  await apiFetch(`/bank/stimuli/${stimulusId}`, { method: 'DELETE' });
 }

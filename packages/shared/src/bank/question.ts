@@ -11,11 +11,12 @@ import {
 } from './constants.js';
 import { ANSWER_TYPES } from './short-answer.js';
 import type { StoredImage } from '../files.js';
+import type { StimulusBrief } from './stimulus.js';
 
 export const MATH_TEXT_MAX_LENGTH = 10_000;
 
 /** Plain text with LaTeX in `$…$` / `$$…$$`; no markdown or HTML (P0). */
-function mathTextSchema(emptyMessage: string) {
+export function mathTextSchema(emptyMessage: string) {
   return z
     .string({ error: emptyMessage })
     .trim()
@@ -65,6 +66,10 @@ const questionMetadataSchema = z.object({
     .array(z.uuid({ error: 'Ảnh không hợp lệ' }))
     .max(QUESTION_STEM_IMAGES_MAX, { error: `Tối đa ${QUESTION_STEM_IMAGES_MAX} ảnh cho đề bài` })
     .default([]),
+  stimulusId: z
+    .union([z.uuid({ error: 'Ngữ liệu không hợp lệ' }), z.literal('')])
+    .nullish()
+    .transform((stimulusId) => stimulusId || null),
   solution: optionalMathTextSchema,
   yccd: optionalMathTextSchema,
 });
@@ -165,6 +170,7 @@ export const questionListQuerySchema = z.object({
   itemFormat: optionalQueryParam(z.enum(Object.values(ITEM_FORMATS))),
   ownershipLayer: optionalQueryParam(z.enum(Object.values(OWNERSHIP_LAYERS))),
   status: optionalQueryParam(z.enum(Object.values(QUESTION_STATUSES))),
+  stimulusId: optionalQueryParam(z.uuid()),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce
     .number()
@@ -270,6 +276,7 @@ export type QuestionSummary = {
   stem: string;
   primaryTopic: { id: string; name: string };
   gradeCodes: string[];
+  stimulusId: string | null;
   authorName: string;
   isMine: boolean;
   updatedAt: string;
@@ -296,6 +303,8 @@ export type QuestionDetail = DistributiveOmit<QuestionInput, 'ownershipLayer'> &
   updatedAt: string;
   /** Same order as `stemImageIds`, each with a short-lived URL. */
   stemImages: StoredImage[];
+  /** Shared passage shown above the stem; readable with the question even if not authored by the reader. */
+  stimulus: StimulusBrief | null;
   /** Last review decision; earlier rounds live in the audit log only. */
   review: QuestionReview | null;
   allowedActions: QuestionAction[];
