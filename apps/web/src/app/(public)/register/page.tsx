@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { AuthCard } from '@/components/auth-card';
 import { DISCLAIMER_TEXT } from '@/components/site-footer';
+import { AuthDivider, GoogleSignInLink } from '@/features/auth/components/google-sign-in';
 import { RegisterForm } from '@/features/auth/components/register-form';
 
 export default function RegisterPage() {
@@ -18,6 +19,8 @@ export default function RegisterPage() {
       }
     >
       <RegisterForm />
+      <AuthDivider />
+      <GoogleSignInLink label="Đăng ký với Google" />
     </AuthCard>
   );
 }

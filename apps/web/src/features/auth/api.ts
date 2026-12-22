@@ -1,4 +1,5 @@
 import type {
+  CompleteOAuthSignupInput,
   ForgotPasswordInput,
   LoginInput,
   RegisterInput,
@@ -27,4 +28,8 @@ export function requestPasswordReset(input: ForgotPasswordInput): Promise<{ ok: 
 
 export function resetPassword(input: ResetPasswordInput): Promise<{ ok: true }> {
   return apiFetch('/auth/password/reset', { method: 'POST', json: input });
+}
+
+export function completeOAuthSignup(input: CompleteOAuthSignupInput): Promise<SessionResponse> {
+  return apiFetch('/auth/oauth/complete', { method: 'POST', json: input });
 }

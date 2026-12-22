@@ -57,9 +57,9 @@ Lệnh này xóa toàn bộ dữ liệu DB đó rồi áp baseline và seed lạ
 
 ### Mail và storage (dev)
 
-API chưa gửi SMTP và chưa gọi MinIO. `MailPort` gắn `ConsoleMailAdapter` (log `to`, `subject`, độ dài body — không log nội dung). `StoragePort` gắn `LoggingStorageAdapter` (log thao tác; `presignGet` trả `log-only://…`).
+`MailPort` gắn `SmtpMailAdapter` khi có `SMTP_HOST` (dev: Mailpit, xem mail ở http://localhost:8025); thiếu `SMTP_HOST` thì gắn `ConsoleMailAdapter` (log `to`, `subject`, độ dài body — không log nội dung).
 
-Mailpit và MinIO trong compose là hạ tầng sẵn cho adapter thật ở M2 (magic link) và M3 (stimulus). Biến `SMTP_*` và `MINIO_*` trong `.env.example` được giữ chỗ; schema boot chưa đọc chúng.
+API chưa gọi MinIO: `StoragePort` gắn `LoggingStorageAdapter` (log thao tác; `presignGet` trả `log-only://…`). Biến `MINIO_*` trong `.env.example` được giữ chỗ cho M3.
 
 ### Tài khoản (dev)
 
@@ -68,6 +68,7 @@ Mailpit và MinIO trong compose là hạ tầng sẵn cho adapter thật ở M2 
 - Phiên đăng nhập: cookie httpOnly `SESSION_COOKIE_NAME`, dữ liệu trong Redis. Web đọc phiên ở server qua `GET /auth/me` (chuyển tiếp cookie).
 - Mọi route API cần phiên trừ route gắn `@Public()`; quyền theo `@RequirePermissions(PERMISSIONS.*)`.
 - Quên mật khẩu: http://localhost:3000/forgot-password → mail vào Mailpit http://localhost:8025 (cần `SMTP_HOST` trong `.env`, xem `.env.example`; thiếu thì API chỉ ghi log). Link dùng một lần, hết hạn sau `PASSWORD_RESET_TTL_SECONDS`; đặt lại xong mọi phiên cũ bị đăng xuất.
+- Đăng nhập Google (tùy chọn): tạo OAuth client loại *Web application* trên Google Cloud Console, thêm Authorized redirect URI `http://localhost:3001/api/v1/auth/google/callback`, rồi điền `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` vào `apps/api/.env` và khởi động lại API. Thiếu hai biến này thì nút "Tiếp tục với Google" đưa về `/login` kèm thông báo chưa bật. Lần đầu đăng nhập: email Google đã xác minh trùng tài khoản có sẵn → tự liên kết; chưa có tài khoản → trang `/register/google` xin đồng ý ToS/Privacy rồi mới tạo (role `student`, không mật khẩu).
 - Cấp/thu quyền (không có UI): `POST /admin/users/:userId/roles` `{ roleCode }`, `DELETE /admin/users/:userId/roles/:roleCode`, tương tự `/permissions`. Cần `user.role.grant`; role `admin` và `admin.all` cần `admin.all`. Phiên đang sống của user đó được cập nhật ngay.
 
 ## Workspace layout

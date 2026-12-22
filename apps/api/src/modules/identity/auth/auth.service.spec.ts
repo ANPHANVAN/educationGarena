@@ -10,6 +10,7 @@ import type {
   UserAuthRepository,
   UserCredentials,
 } from '../ports/user-auth.repository.js';
+import { SelfSignupRegistrar } from '../registration/self-signup.registrar.js';
 import type { SessionService } from '../session.service.js';
 import { AuthService } from './auth.service.js';
 
@@ -82,7 +83,8 @@ function harness(overrides: Partial<UserAuthRepository> = {}) {
     return 'session-1';
   });
   const sessions = { create: createSession } as unknown as SessionService;
-  const service = new AuthService(users, access, audit, tx, new FakeClock(now), sessions);
+  const registrar = new SelfSignupRegistrar(users, access, audit, new FakeClock(now));
+  const service = new AuthService(users, tx, registrar, sessions);
   return { service, createUser, recordConsents, grantRole, audits, createSession };
 }
 
