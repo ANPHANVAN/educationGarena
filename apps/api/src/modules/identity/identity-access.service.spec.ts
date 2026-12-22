@@ -1,12 +1,18 @@
-import { describe, expect, it } from 'vitest';
-import { AppError, AUDIT_ACTIONS, ERROR_CODES } from '@educational-arena/shared';
+import { describe, expect, it, vi } from 'vitest';
+import { AppError, AUDIT_ACTIONS, ERROR_CODES, PERMISSIONS } from '@educational-arena/shared';
 import type { ClockPort } from '#platform/clock/clock.port.js';
 import type { TransactionPort } from '#platform/database/transaction.port.js';
 import type { AuditEntry, AuditPort } from '#modules/audit/ports/audit.port.js';
 import type { UserAccessRepository } from './ports/user-access.repository.js';
-import { IdentityAccessService } from './identity-access.service.js';
+import type { UserSessionSyncService } from './user-session-sync.service.js';
+import { IdentityAccessService, SYSTEM_ACTOR, type AccessActor } from './identity-access.service.js';
 
 const now = new Date('2026-12-07T12:00:00.000Z');
+
+const centerAdmin: AccessActor = {
+  userId: 'center-admin-1',
+  permissionCodes: [PERMISSIONS.USER_ROLE_GRANT],
+};
 
 function harness(overrides: Partial<UserAccessRepository> = {}) {
   const audits: AuditEntry[] = [];
@@ -15,7 +21,7 @@ function harness(overrides: Partial<UserAccessRepository> = {}) {
       return id === 'missing' ? null : { id };
     },
     async findRoleIdByCode(code) {
-      return code === 'teacher' ? 'role-teacher' : null;
+      return ['teacher', 'admin'].includes(code) ? `role-${code}` : null;
     },
     async findPermissionIdByCode(code) {
       return code === 'exam.create' ? 'perm-exam' : null;
@@ -23,8 +29,14 @@ function harness(overrides: Partial<UserAccessRepository> = {}) {
     async grantRole() {
       return 'created';
     },
+    async revokeRole() {
+      return 'removed';
+    },
     async grantPermission() {
       return 'created';
+    },
+    async revokePermission() {
+      return 'removed';
     },
     ...overrides,
   };
@@ -33,23 +45,37 @@ function harness(overrides: Partial<UserAccessRepository> = {}) {
       audits.push(entry);
     },
   };
-  const tx: TransactionPort = { run: (work) => work() };
+  let isInsideTransaction = false;
+  const tx: TransactionPort = {
+    run: async (work) => {
+      isInsideTransaction = true;
+      try {
+        return await work();
+      } finally {
+        isInsideTransaction = false;
+      }
+    },
+  };
   const clock: ClockPort = { now: () => now };
+  const refreshedInsideTransaction: boolean[] = [];
+  const refreshSessionsOf = vi.fn<UserSessionSyncService['refreshSessionsOf']>(async () => {
+    refreshedInsideTransaction.push(isInsideTransaction);
+    return null;
+  });
+  const sessionSync = { refreshSessionsOf } as unknown as UserSessionSyncService;
   return {
     audits,
-    service: new IdentityAccessService(access, audit, tx, clock),
+    refreshSessionsOf,
+    refreshedInsideTransaction,
+    service: new IdentityAccessService(access, audit, tx, clock, sessionSync),
   };
 }
 
 describe('IdentityAccessService', () => {
-  it('audits a new role grant, including a system actor', async () => {
-    const { service, audits } = harness();
+  it('audits a role grant and refreshes the user sessions after commit', async () => {
+    const { service, audits, refreshSessionsOf, refreshedInsideTransaction } = harness();
 
-    await service.grantRole({
-      actorUserId: null,
-      userId: 'user-1',
-      roleCode: 'teacher',
-    });
+    await service.grantRole({ actor: SYSTEM_ACTOR, userId: 'user-1', roleCode: 'teacher' });
 
     expect(audits).toEqual([
       {
@@ -63,50 +89,63 @@ describe('IdentityAccessService', () => {
         requestId: null,
       },
     ]);
+    expect(refreshSessionsOf).toHaveBeenCalledWith('user-1');
+    expect(refreshedInsideTransaction).toEqual([false]);
   });
 
-  it('does not audit when the role is already granted', async () => {
-    const { service, audits } = harness({
-      async grantRole() {
-        return 'exists';
-      },
-    });
-
-    await service.grantRole({
-      actorUserId: 'admin-1',
-      userId: 'user-1',
-      roleCode: 'teacher',
-    });
-
-    expect(audits).toEqual([]);
-  });
-
-  it('audits a new direct permission', async () => {
+  it('audits a revoke with the removed value in `before`', async () => {
     const { service, audits } = harness();
 
-    await service.grantPermission({
-      actorUserId: 'admin-1',
+    await service.revokePermission({
+      actor: centerAdmin,
       userId: 'user-1',
       permissionCode: 'exam.create',
       requestId: 'req-9',
     });
 
-    expect(audits[0]?.actionCode).toBe(AUDIT_ACTIONS.IDENTITY_PERMISSION_GRANT);
-    expect(audits[0]?.after).toEqual({ permissionCode: 'exam.create' });
-    expect(audits[0]?.requestId).toBe('req-9');
+    expect(audits[0]).toMatchObject({
+      actorUserId: 'center-admin-1',
+      actionCode: AUDIT_ACTIONS.IDENTITY_PERMISSION_REVOKE,
+      before: { permissionCode: 'exam.create' },
+      after: null,
+      requestId: 'req-9',
+    });
+  });
+
+  it('neither audits nor touches sessions when nothing changed', async () => {
+    const { service, audits, refreshSessionsOf } = harness({
+      async grantRole() {
+        return 'exists';
+      },
+      async revokeRole() {
+        return 'absent';
+      },
+    });
+
+    await service.grantRole({ actor: centerAdmin, userId: 'user-1', roleCode: 'teacher' });
+    await service.revokeRole({ actor: centerAdmin, userId: 'user-1', roleCode: 'teacher' });
+
+    expect(audits).toEqual([]);
+    expect(refreshSessionsOf).not.toHaveBeenCalled();
+  });
+
+  it('forbids granting the admin role without admin.all', async () => {
+    const { service, audits } = harness();
+
+    await expect(
+      service.grantRole({ actor: centerAdmin, userId: 'user-1', roleCode: 'admin' }),
+    ).rejects.toMatchObject({
+      code: ERROR_CODES.AUTH_FORBIDDEN,
+      status: 403,
+    } satisfies Partial<AppError>);
+    expect(audits).toEqual([]);
   });
 
   it('rejects an unknown user', async () => {
     const { service } = harness();
 
     await expect(
-      service.grantRole({
-        actorUserId: null,
-        userId: 'missing',
-        roleCode: 'teacher',
-      }),
-    ).rejects.toMatchObject({
-      code: ERROR_CODES.NOT_FOUND,
-    } satisfies Partial<AppError>);
+      service.grantRole({ actor: SYSTEM_ACTOR, userId: 'missing', roleCode: 'teacher' }),
+    ).rejects.toMatchObject({ code: ERROR_CODES.NOT_FOUND } satisfies Partial<AppError>);
   });
 });

@@ -3,7 +3,9 @@ export const AUDIT_ACTIONS = {
   SETTINGS_UPDATE: 'settings.update',
   IDENTITY_USER_REGISTER: 'identity.user.register',
   IDENTITY_ROLE_GRANT: 'identity.role.grant',
+  IDENTITY_ROLE_REVOKE: 'identity.role.revoke',
   IDENTITY_PERMISSION_GRANT: 'identity.permission.grant',
+  IDENTITY_PERMISSION_REVOKE: 'identity.permission.revoke',
 } as const;
 
 export type AuditActionCode = (typeof AUDIT_ACTIONS)[keyof typeof AUDIT_ACTIONS];

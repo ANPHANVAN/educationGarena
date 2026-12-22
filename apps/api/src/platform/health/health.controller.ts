@@ -5,10 +5,12 @@ import {
   VERSION_NEUTRAL,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Public } from '#modules/identity/guards/public.decorator.js';
 import { SessionService } from '#modules/identity/session.service.js';
 import { PrismaService } from '../database/prisma.service.js';
 
 @ApiTags('health')
+@Public()
 @Controller({ version: VERSION_NEUTRAL })
 export class HealthController {
   constructor(

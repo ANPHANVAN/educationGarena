@@ -1,5 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { AppError, AUDIT_ACTIONS, ERROR_CODES } from '@educational-arena/shared';
+import {
+  AppError,
+  AUDIT_ACTIONS,
+  ERROR_CODES,
+  PERMISSIONS,
+  ROLE_CODES,
+  type AuditActionCode,
+} from '@educational-arena/shared';
 import { CLOCK_PORT, type ClockPort } from '#platform/clock/clock.port.js';
 import { TRANSACTION_PORT, type TransactionPort } from '#platform/database/transaction.port.js';
 import { AUDIT_PORT, type AuditPort } from '#modules/audit/ports/audit.port.js';
@@ -7,20 +14,35 @@ import {
   USER_ACCESS_REPOSITORY,
   type UserAccessRepository,
 } from './ports/user-access.repository.js';
+import { UserSessionSyncService } from './user-session-sync.service.js';
 
-export type GrantRoleInput = {
-  actorUserId: string | null;
-  userId: string;
-  roleCode: string;
-  requestId?: string | null;
+/** Who changes access. `permissionCodes` gates privileged grants (admin role / admin.all). */
+export type AccessActor = { userId: string | null; permissionCodes: readonly string[] };
+
+export const SYSTEM_ACTOR: AccessActor = {
+  userId: null,
+  permissionCodes: Object.values(PERMISSIONS),
 };
 
-export type GrantPermissionInput = {
-  actorUserId: string | null;
-  userId: string;
-  permissionCode: string;
-  requestId?: string | null;
+type AccessChangeInput = { actor: AccessActor; userId: string; requestId?: string | null };
+export type RoleChangeInput = AccessChangeInput & { roleCode: string };
+export type PermissionChangeInput = AccessChangeInput & { permissionCode: string };
+
+type AccessOperation = 'grant' | 'revoke';
+
+type AccessChange = {
+  operation: AccessOperation;
+  isPrivileged: boolean;
+  findTargetId: () => Promise<string | null>;
+  targetNotFoundMessage: string;
+  /** Returns true when a row was actually inserted/deleted. */
+  applyToTarget: (targetId: string) => Promise<boolean>;
+  actionCode: AuditActionCode;
+  auditValue: Record<string, string>;
 };
+
+const PRIVILEGED_ROLE_CODES: readonly string[] = [ROLE_CODES.ADMIN];
+const PRIVILEGED_PERMISSION_CODES: readonly string[] = [PERMISSIONS.ADMIN_ALL];
 
 @Injectable()
 export class IdentityAccessService {
@@ -29,49 +51,104 @@ export class IdentityAccessService {
     @Inject(AUDIT_PORT) private readonly audit: AuditPort,
     @Inject(TRANSACTION_PORT) private readonly tx: TransactionPort,
     @Inject(CLOCK_PORT) private readonly clock: ClockPort,
+    private readonly sessionSync: UserSessionSyncService,
   ) {}
 
-  async grantRole(input: GrantRoleInput): Promise<void> {
-    await this.tx.run(async () => {
-      await this.requireUser(input.userId);
-      const roleId = await this.access.findRoleIdByCode(input.roleCode);
-      if (!roleId) {
-        throw new AppError(ERROR_CODES.NOT_FOUND, 'Role not found', 404);
-      }
-      const result = await this.access.grantRole(input.userId, roleId);
-      if (result === 'exists') return;
-      await this.audit.record({
-        occurredAt: this.clock.now(),
-        actorUserId: input.actorUserId,
-        actionCode: AUDIT_ACTIONS.IDENTITY_ROLE_GRANT,
-        entityType: 'user',
-        entityId: input.userId,
-        before: null,
-        after: { roleCode: input.roleCode },
-        requestId: input.requestId ?? null,
-      });
+  grantRole(input: RoleChangeInput): Promise<void> {
+    return this.applyChange(input, {
+      ...this.describeRoleChange(input),
+      operation: 'grant',
+      applyToTarget: async (roleId) =>
+        (await this.access.grantRole(input.userId, roleId)) === 'created',
+      actionCode: AUDIT_ACTIONS.IDENTITY_ROLE_GRANT,
     });
   }
 
-  async grantPermission(input: GrantPermissionInput): Promise<void> {
-    await this.tx.run(async () => {
+  revokeRole(input: RoleChangeInput): Promise<void> {
+    return this.applyChange(input, {
+      ...this.describeRoleChange(input),
+      operation: 'revoke',
+      applyToTarget: async (roleId) =>
+        (await this.access.revokeRole(input.userId, roleId)) === 'removed',
+      actionCode: AUDIT_ACTIONS.IDENTITY_ROLE_REVOKE,
+    });
+  }
+
+  grantPermission(input: PermissionChangeInput): Promise<void> {
+    return this.applyChange(input, {
+      ...this.describePermissionChange(input),
+      operation: 'grant',
+      applyToTarget: async (permissionId) =>
+        (await this.access.grantPermission(input.userId, permissionId)) === 'created',
+      actionCode: AUDIT_ACTIONS.IDENTITY_PERMISSION_GRANT,
+    });
+  }
+
+  revokePermission(input: PermissionChangeInput): Promise<void> {
+    return this.applyChange(input, {
+      ...this.describePermissionChange(input),
+      operation: 'revoke',
+      applyToTarget: async (permissionId) =>
+        (await this.access.revokePermission(input.userId, permissionId)) === 'removed',
+      actionCode: AUDIT_ACTIONS.IDENTITY_PERMISSION_REVOKE,
+    });
+  }
+
+  private describeRoleChange(input: RoleChangeInput) {
+    return {
+      isPrivileged: PRIVILEGED_ROLE_CODES.includes(input.roleCode),
+      findTargetId: () => this.access.findRoleIdByCode(input.roleCode),
+      targetNotFoundMessage: 'Role not found',
+      auditValue: { roleCode: input.roleCode },
+    };
+  }
+
+  private describePermissionChange(input: PermissionChangeInput) {
+    return {
+      isPrivileged: PRIVILEGED_PERMISSION_CODES.includes(input.permissionCode),
+      findTargetId: () => this.access.findPermissionIdByCode(input.permissionCode),
+      targetNotFoundMessage: 'Permission not found',
+      auditValue: { permissionCode: input.permissionCode },
+    };
+  }
+
+  private async applyChange(input: AccessChangeInput, change: AccessChange): Promise<void> {
+    this.assertActorMayChange(input.actor, change.isPrivileged);
+
+    const hasChanged = await this.tx.run(async () => {
       await this.requireUser(input.userId);
-      const permissionId = await this.access.findPermissionIdByCode(input.permissionCode);
-      if (!permissionId) {
-        throw new AppError(ERROR_CODES.NOT_FOUND, 'Permission not found', 404);
-      }
-      const result = await this.access.grantPermission(input.userId, permissionId);
-      if (result === 'exists') return;
-      await this.audit.record({
-        occurredAt: this.clock.now(),
-        actorUserId: input.actorUserId,
-        actionCode: AUDIT_ACTIONS.IDENTITY_PERMISSION_GRANT,
-        entityType: 'user',
-        entityId: input.userId,
-        before: null,
-        after: { permissionCode: input.permissionCode },
-        requestId: input.requestId ?? null,
-      });
+      const targetId = await change.findTargetId();
+      if (!targetId) throw new AppError(ERROR_CODES.NOT_FOUND, change.targetNotFoundMessage, 404);
+
+      const hasRowChanged = await change.applyToTarget(targetId);
+      if (hasRowChanged) await this.recordAudit(input, change);
+      return hasRowChanged;
+    });
+
+    if (hasChanged) await this.sessionSync.refreshSessionsOf(input.userId);
+  }
+
+  private assertActorMayChange(actor: AccessActor, isPrivileged: boolean): void {
+    if (isPrivileged && !actor.permissionCodes.includes(PERMISSIONS.ADMIN_ALL)) {
+      throw new AppError(
+        ERROR_CODES.AUTH_FORBIDDEN,
+        'Only admin.all may change admin access',
+        403,
+      );
+    }
+  }
+
+  private async recordAudit(input: AccessChangeInput, change: AccessChange): Promise<void> {
+    const isGrant = change.operation === 'grant';
+    await this.audit.record({
+      occurredAt: this.clock.now(),
+      actorUserId: input.actor.userId,
+      actionCode: change.actionCode,
+      entityType: 'user',
+      entityId: input.userId,
+      before: isGrant ? null : change.auditValue,
+      after: isGrant ? change.auditValue : null,
+      requestId: input.requestId ?? null,
     });
   }
 

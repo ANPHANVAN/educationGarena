@@ -33,6 +33,7 @@ Hạ tầng không nghiệp vụ nằm ở `platform/`. Module mẫu: `modules/t
 
 - Lỗi nghiệp vụ: `throw new AppError(ERROR_CODES.X, message, status)`; global filter lo HTTP body. Không `catch` chỉ để log rồi rethrow.
 - Phân quyền theo `PERMISSIONS.*` + guard `@RequirePermissions`, không so tên role.
+- `PermissionGuard` là guard toàn cục: route mặc định cần phiên. Route không cần đăng nhập phải gắn `@Public()`; lấy user bằng `@CurrentUser()`.
 - Env tĩnh qua `ConfigService`; cờ đổi runtime qua `AppSettingsPort`; quyền theo gói qua `entitlement`.
 - Hành động nhạy (settings, role/permission, khóa đề...) ghi `AuditPort` với action code trong `shared`.
 
