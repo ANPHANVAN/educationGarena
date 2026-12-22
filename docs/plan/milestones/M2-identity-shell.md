@@ -45,5 +45,5 @@ Trên schema v2: hoàn thiện vòng tài khoản + shell app **đủ dùng lâu
 | [M2.3](../slices/M2.3-magic-link-reset.md) | Magic link quên mật khẩu (Redis token + SMTP Mailpit adapter) | todo |
 | [M2.4](../slices/M2.4-google-oauth.md) | Google OAuth (Strategy provider) + map `user_identities` | todo |
 
-Thứ tự: M2.1 là nền session/`/me` cho mọi slice sau. Google OAuth để cuối vì cần credential ngoài và rủi ro cao nhất.  
+Thứ tự: M2.1 là nền session/`/me` cho mọi slice sau. M2.1 mở đầu bằng commit trả nợ kiến trúc: `AuthService` bỏ `PrismaService`, đi qua port `UserAuthRepository` (xem "Bước 0" trong slice) trước khi thêm register. Google OAuth để cuối vì cần credential ngoài và rủi ro cao nhất.  
 Mỗi slice = một PR, một prompt agent: trỏ file slice + `engineering-bar.md`.

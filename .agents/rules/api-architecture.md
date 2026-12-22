@@ -39,12 +39,8 @@ Hạ tầng không nghiệp vụ nằm ở `platform/`. Module mẫu: `modules/t
 ## Pattern và abstraction
 
 - Abstraction chỉ khi có lý do đổi impl hoặc cần fake trong test. Không thêm lớp "cho đẹp".
-- Thêm Strategy/Factory/Specification/... phải báo user: tên pattern, chỗ dùng, vấn đề giải quyết, vì sao không làm đơn giản hơn. Cấm mặc định: CQRS/Event Sourcing, Mediator, GenericRepository.
+- Thêm Strategy/Factory/Specification/... phải báo user: tên pattern, chỗ dùng, vấn đề giải quyết, vì sao không làm đơn giản hơn và để user học thêm về design pattern. Cấm mặc định: CQRS/Event Sourcing, Mediator, GenericRepository.
 
 ## Test
 
 Rule nghiệp vụ (chấm, validate, khóa, permission) có `*.spec.ts` cạnh code, test service bằng fake port và `FakeClock`, mock bằng `vi.fn()`.
-
-## Nợ hiện tại
-
-`identity/auth/auth.service.ts` inject `PrismaService` trực tiếp, vi phạm rule trên. Khi sửa file này, chuyển truy vấn sang `UserAccessRepository` thay vì nhân rộng cách làm đó.
