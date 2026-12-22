@@ -1,4 +1,10 @@
-import type { LoginInput, RegisterInput, SessionUser } from '@educational-arena/shared';
+import type {
+  ForgotPasswordInput,
+  LoginInput,
+  RegisterInput,
+  ResetPasswordInput,
+  SessionUser,
+} from '@educational-arena/shared';
 import { apiFetch } from '@/lib/api';
 
 type SessionResponse = { user: SessionUser };
@@ -13,4 +19,12 @@ export function register(input: RegisterInput): Promise<SessionResponse> {
 
 export function logout(): Promise<{ ok: true }> {
   return apiFetch('/auth/logout', { method: 'POST' });
+}
+
+export function requestPasswordReset(input: ForgotPasswordInput): Promise<{ ok: true }> {
+  return apiFetch('/auth/password/forgot', { method: 'POST', json: input });
+}
+
+export function resetPassword(input: ResetPasswordInput): Promise<{ ok: true }> {
+  return apiFetch('/auth/password/reset', { method: 'POST', json: input });
 }

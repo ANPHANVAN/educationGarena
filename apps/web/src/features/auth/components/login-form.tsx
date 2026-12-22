@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -56,6 +57,12 @@ export function LoginForm() {
         error={errors.password?.message}
         {...register('password')}
       />
+      <Link
+        href="/forgot-password"
+        className="-my-2 inline-flex min-h-11 items-center self-end text-sm font-medium text-primary underline-offset-2 hover:underline"
+      >
+        Quên mật khẩu?
+      </Link>
       {formError ? <FormAlert tone="error">{formError}</FormAlert> : null}
       <Button type="submit" disabled={isSubmitting}>
         {isSubmitting ? 'Đang đăng nhập…' : 'Đăng nhập'}

@@ -2,6 +2,7 @@
 export const AUDIT_ACTIONS = {
   SETTINGS_UPDATE: 'settings.update',
   IDENTITY_USER_REGISTER: 'identity.user.register',
+  IDENTITY_PASSWORD_RESET: 'identity.password.reset',
   IDENTITY_ROLE_GRANT: 'identity.role.grant',
   IDENTITY_ROLE_REVOKE: 'identity.role.revoke',
   IDENTITY_PERMISSION_GRANT: 'identity.permission.grant',

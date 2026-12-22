@@ -7,5 +7,8 @@ describe('AUDIT_ACTIONS', () => {
     expect(AUDIT_ACTIONS.IDENTITY_USER_REGISTER).toBe('identity.user.register');
     expect(AUDIT_ACTIONS.IDENTITY_ROLE_GRANT).toBe('identity.role.grant');
     expect(AUDIT_ACTIONS.IDENTITY_PERMISSION_GRANT).toBe('identity.permission.grant');
+    expect(AUDIT_ACTIONS.IDENTITY_ROLE_REVOKE).toBe('identity.role.revoke');
+    expect(AUDIT_ACTIONS.IDENTITY_PERMISSION_REVOKE).toBe('identity.permission.revoke');
+    expect(AUDIT_ACTIONS.IDENTITY_PASSWORD_RESET).toBe('identity.password.reset');
   });
 });

@@ -14,8 +14,8 @@
 | | |
 |--|--|
 | **Milestone** | **M2 — Identity shell** |
-| **Slice doing** | [M2.3 Magic link đặt lại mật khẩu](./slices/M2.3-magic-link-reset.md) |
-| **Next** | [M2.4 Google OAuth](./slices/M2.4-google-oauth.md) |
+| **Slice doing** | [M2.4 Google OAuth](./slices/M2.4-google-oauth.md) |
+| **Next** | [M3 Bank](./milestones/M3-bank.md) (sau khi M2 done) |
 
 ---
 

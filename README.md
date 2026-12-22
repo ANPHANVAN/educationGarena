@@ -67,6 +67,7 @@ Mailpit và MinIO trong compose là hạ tầng sẵn cho adapter thật ở M2 
 - Tự đăng ký tại http://localhost:3000/register → role `student` + đồng ý ToS/Privacy (ghi `user_consents`, audit `identity.user.register`).
 - Phiên đăng nhập: cookie httpOnly `SESSION_COOKIE_NAME`, dữ liệu trong Redis. Web đọc phiên ở server qua `GET /auth/me` (chuyển tiếp cookie).
 - Mọi route API cần phiên trừ route gắn `@Public()`; quyền theo `@RequirePermissions(PERMISSIONS.*)`.
+- Quên mật khẩu: http://localhost:3000/forgot-password → mail vào Mailpit http://localhost:8025 (cần `SMTP_HOST` trong `.env`, xem `.env.example`; thiếu thì API chỉ ghi log). Link dùng một lần, hết hạn sau `PASSWORD_RESET_TTL_SECONDS`; đặt lại xong mọi phiên cũ bị đăng xuất.
 - Cấp/thu quyền (không có UI): `POST /admin/users/:userId/roles` `{ roleCode }`, `DELETE /admin/users/:userId/roles/:roleCode`, tương tự `/permissions`. Cần `user.role.grant`; role `admin` và `admin.all` cần `admin.all`. Phiên đang sống của user đó được cập nhật ngay.
 
 ## Workspace layout

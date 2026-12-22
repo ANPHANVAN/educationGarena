@@ -18,6 +18,7 @@ import { ErrorsModule } from '#platform/errors/errors.module.js';
 import { HealthModule } from '#platform/health/health.module.js';
 import { LoggingModule } from '#platform/logging/logging.module.js';
 import { MailModule } from '#platform/mail/mail.module.js';
+import { RedisModule } from '#platform/redis/redis.module.js';
 import { createObserveModule } from '@nestjs/observe';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -33,6 +34,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     LoggingModule,
     ErrorsModule,
     PrismaModule,
+    RedisModule,
     ClockModule,
     MailModule,
     AuditModule,

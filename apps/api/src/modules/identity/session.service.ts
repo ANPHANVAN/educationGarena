@@ -1,9 +1,10 @@
-import { Injectable, OnModuleDestroy } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { randomUUID } from 'node:crypto';
-import { Redis } from 'ioredis';
+import type { Redis } from 'ioredis';
 import type { SessionUser } from '@educational-arena/shared';
 import type { EnvConfig } from '#platform/config/env.schema.js';
+import { REDIS_CLIENT } from '#platform/redis/redis.module.js';
 
 const SESSION_PREFIX = 'session:';
 const USER_SESSIONS_PREFIX = 'user-sessions:';
@@ -21,28 +22,17 @@ function userSessionsKey(userId: string): string {
  * `user-sessions:{userId}` indexes live ids so one user's sessions can be rewritten or revoked.
  */
 @Injectable()
-export class SessionService implements OnModuleDestroy {
-  private readonly redis: Redis;
+export class SessionService {
   private readonly ttlSeconds: number;
 
-  constructor(config: ConfigService<EnvConfig, true>) {
-    const url = config.get('REDIS_URL', { infer: true });
-    this.redis = new Redis(url, { maxRetriesPerRequest: 2, lazyConnect: true });
+  constructor(
+    @Inject(REDIS_CLIENT) private readonly redis: Redis,
+    config: ConfigService<EnvConfig, true>,
+  ) {
     this.ttlSeconds = config.get('SESSION_TTL_SECONDS', { infer: true });
   }
 
-  async onModuleDestroy() {
-    await this.redis.quit();
-  }
-
-  async ensureConnected() {
-    if (this.redis.status === 'wait' || this.redis.status === 'end') {
-      await this.redis.connect();
-    }
-  }
-
   async create(user: SessionUser): Promise<string> {
-    await this.ensureConnected();
     const sessionId = randomUUID();
     await this.redis
       .multi()
@@ -54,14 +44,12 @@ export class SessionService implements OnModuleDestroy {
   }
 
   async get(sessionId: string): Promise<SessionUser | null> {
-    await this.ensureConnected();
     const raw = await this.redis.get(sessionKey(sessionId));
     if (!raw) return null;
     return JSON.parse(raw) as SessionUser;
   }
 
   async destroy(sessionId: string): Promise<void> {
-    await this.ensureConnected();
     const user = await this.get(sessionId);
     const pipeline = this.redis.multi().del(sessionKey(sessionId));
     if (user) pipeline.srem(userSessionsKey(user.id), sessionId);
@@ -70,7 +58,6 @@ export class SessionService implements OnModuleDestroy {
 
   /** Rewrites every live session of `user.id` with the fresh snapshot, keeping each TTL. */
   async replaceUser(user: SessionUser): Promise<number> {
-    await this.ensureConnected();
     const sessionIds = await this.redis.smembers(userSessionsKey(user.id));
     let replacedCount = 0;
     for (const sessionId of sessionIds) {
@@ -90,7 +77,6 @@ export class SessionService implements OnModuleDestroy {
   }
 
   async destroyAllForUser(userId: string): Promise<void> {
-    await this.ensureConnected();
     const sessionIds = await this.redis.smembers(userSessionsKey(userId));
     await this.redis
       .multi()
@@ -99,7 +85,6 @@ export class SessionService implements OnModuleDestroy {
   }
 
   async ping(): Promise<void> {
-    await this.ensureConnected();
     const pong = await this.redis.ping();
     if (pong !== 'PONG') {
       throw new Error(`Unexpected Redis PING response: ${String(pong)}`);
