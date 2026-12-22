@@ -1,4 +1,5 @@
 import type {
+  AnswerType,
   ItemFormat,
   OwnershipLayer,
   QuestionListQuery,
@@ -25,6 +26,7 @@ export type QuestionDraft = {
   topicIds: string[];
   gradeCodes: string[];
   itemFormat: ItemFormat;
+  answerType: AnswerType | null;
   cognitiveLevel: string;
   ownershipLayer: OwnershipLayer;
   organizationId: string | null;
@@ -51,6 +53,7 @@ export type QuestionRecord = QuestionAccessFacts & {
   secondaryTopicIds: string[];
   gradeCodes: string[];
   itemFormat: ItemFormat;
+  answerType: AnswerType | null;
   cognitiveLevel: string;
   competencyCode: string | null;
   stem: string;

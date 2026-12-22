@@ -10,18 +10,21 @@ export const trueFalseGroupBuilder: QuestionFormatBuilder<TrueFalseContent> = {
   itemFormat: ITEM_FORMATS.TRUE_FALSE_GROUP,
   contentSchema: trueFalseContentSchema,
 
-  toItems(content) {
-    return content.ideas.map((idea, index) => ({
-      position: index + 1,
-      stemIdea: idea.stemIdea,
-      correctTf: idea.correctTf,
-      explanation: idea.explanation,
-      choices: [],
-      acceptedAnswers: [],
-    }));
+  toStored(content) {
+    return {
+      answerType: null,
+      items: content.ideas.map((idea, index) => ({
+        position: index + 1,
+        stemIdea: idea.stemIdea,
+        correctTf: idea.correctTf,
+        explanation: idea.explanation,
+        choices: [],
+        acceptedAnswers: [],
+      })),
+    };
   },
 
-  fromItems({ items }) {
+  fromStored({ items }) {
     return {
       itemFormat: ITEM_FORMATS.TRUE_FALSE_GROUP,
       ideas: [...items]

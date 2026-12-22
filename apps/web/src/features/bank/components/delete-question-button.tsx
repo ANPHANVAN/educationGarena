@@ -28,7 +28,7 @@ export function DeleteQuestionButton({ questionId }: { questionId: string }) {
 
   if (!isConfirming) {
     return (
-      <Button variant="danger" onClick={() => setIsConfirming(true)}>
+      <Button variant="danger" className="self-start" onClick={() => setIsConfirming(true)}>
         <Trash2 aria-hidden className="size-4" />
         Xóa câu hỏi
       </Button>

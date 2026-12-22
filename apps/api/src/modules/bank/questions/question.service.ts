@@ -139,6 +139,7 @@ export class QuestionService {
       topicIds: [...new Set([input.primaryTopicId, ...input.secondaryTopicIds])],
       gradeCodes: [...new Set(input.gradeCodes)],
       itemFormat: content.itemFormat,
+      answerType: content.answerType,
       cognitiveLevel: input.cognitiveLevel,
       ownershipLayer: input.ownershipLayer,
       organizationId: resolveOrganizationId(input.ownershipLayer, actor, existing),

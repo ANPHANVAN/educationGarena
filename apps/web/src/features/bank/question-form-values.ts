@@ -1,4 +1,5 @@
 import {
+  ANSWER_TYPES,
   ITEM_FORMATS,
   MCQ_CHOICE_LABELS,
   OWNERSHIP_LAYERS,
@@ -16,7 +17,7 @@ type DistributivePick<T, K extends PropertyKey> = T extends unknown
 /** The format-specific form fields (everything that changes when the format changes). */
 export type QuestionContentFormValues = DistributivePick<
   QuestionFormValues,
-  'itemFormat' | 'choices' | 'ideas'
+  'itemFormat' | 'choices' | 'ideas' | 'answerType' | 'acceptedAnswers'
 >;
 
 export function createEmptyContent(itemFormat: ItemFormat): QuestionContentFormValues {
@@ -30,6 +31,12 @@ export function createEmptyContent(itemFormat: ItemFormat): QuestionContentFormV
       return {
         itemFormat,
         ideas: TRUE_FALSE_IDEA_LABELS.map(() => ({ stemIdea: '', correctTf: null, explanation: '' })),
+      };
+    case ITEM_FORMATS.SHORT_ANSWER:
+      return {
+        itemFormat,
+        answerType: ANSWER_TYPES.NUMBER,
+        acceptedAnswers: [{ value: '', aliases: [] }],
       };
   }
 }
@@ -58,6 +65,12 @@ function toContentFormValues(question: QuestionDetail): QuestionContentFormValue
       return {
         itemFormat: question.itemFormat,
         ideas: question.ideas.map((idea) => ({ ...idea, explanation: idea.explanation ?? '' })),
+      };
+    case ITEM_FORMATS.SHORT_ANSWER:
+      return {
+        itemFormat: question.itemFormat,
+        answerType: question.answerType,
+        acceptedAnswers: question.acceptedAnswers,
       };
   }
 }

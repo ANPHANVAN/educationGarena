@@ -11,20 +11,23 @@ export const mcqSingleBuilder: QuestionFormatBuilder<McqContent> = {
   itemFormat: ITEM_FORMATS.MCQ_SINGLE,
   contentSchema: mcqContentSchema,
 
-  toItems(content) {
-    return [
-      {
-        position: 1,
-        stemIdea: null,
-        correctTf: null,
-        explanation: null,
-        choices: content.choices.map((choice, index) => ({ ...choice, position: index + 1 })),
-        acceptedAnswers: [],
-      },
-    ];
+  toStored(content) {
+    return {
+      answerType: null,
+      items: [
+        {
+          position: 1,
+          stemIdea: null,
+          correctTf: null,
+          explanation: null,
+          choices: content.choices.map((choice, index) => ({ ...choice, position: index + 1 })),
+          acceptedAnswers: [],
+        },
+      ],
+    };
   },
 
-  fromItems({ items }) {
+  fromStored({ items }) {
     const choices = items[0]?.choices ?? [];
     return {
       itemFormat: ITEM_FORMATS.MCQ_SINGLE,

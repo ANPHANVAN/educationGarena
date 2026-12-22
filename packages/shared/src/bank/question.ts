@@ -9,6 +9,7 @@ import {
   type OwnershipLayer,
   type QuestionStatus,
 } from './constants.js';
+import { ANSWER_TYPES } from './short-answer.js';
 
 export const MATH_TEXT_MAX_LENGTH = 10_000;
 
@@ -102,12 +103,41 @@ export const trueFalseContentSchema = z.object({
 
 export type TrueFalseContent = z.output<typeof trueFalseContentSchema>;
 
+export const SHORT_ANSWER_MAX_LENGTH = 200;
+export const SHORT_ANSWER_MAX_ACCEPTED = 10;
+
+const shortAnswerTextSchema = z
+  .string()
+  .trim()
+  .max(SHORT_ANSWER_MAX_LENGTH, { error: `Tối đa ${SHORT_ANSWER_MAX_LENGTH} ký tự` });
+
+const acceptedAnswerSchema = z.object({
+  value: shortAnswerTextSchema.min(1, { error: 'Nhập đáp án' }),
+  aliases: z
+    .array(shortAnswerTextSchema.min(1, { error: 'Bỏ cách viết trống' }))
+    .max(SHORT_ANSWER_MAX_ACCEPTED, { error: `Tối đa ${SHORT_ANSWER_MAX_ACCEPTED} cách viết khác` })
+    .default([]),
+});
+
+/** No tolerance field on purpose: P0 grades short answers by exact match only. */
+export const shortAnswerContentSchema = z.object({
+  itemFormat: z.literal(ITEM_FORMATS.SHORT_ANSWER),
+  answerType: z.enum(Object.values(ANSWER_TYPES), { error: 'Chọn kiểu đáp án' }),
+  acceptedAnswers: z
+    .array(acceptedAnswerSchema)
+    .min(1, { error: 'Cần ít nhất một đáp án đúng' })
+    .max(SHORT_ANSWER_MAX_ACCEPTED, { error: `Tối đa ${SHORT_ANSWER_MAX_ACCEPTED} đáp án` }),
+});
+
+export type ShortAnswerContent = z.output<typeof shortAnswerContentSchema>;
+
 /** Format-specific part of a question; the same shape is used for input and for reading back. */
-export type QuestionContent = McqContent | TrueFalseContent;
+export type QuestionContent = McqContent | TrueFalseContent | ShortAnswerContent;
 
 export const questionInputSchema = z.discriminatedUnion('itemFormat', [
   questionMetadataSchema.extend(mcqContentSchema.shape),
   questionMetadataSchema.extend(trueFalseContentSchema.shape),
+  questionMetadataSchema.extend(shortAnswerContentSchema.shape),
 ]);
 
 export type QuestionInput = z.output<typeof questionInputSchema>;

@@ -1,8 +1,16 @@
 import {
+  ANSWER_TYPES,
   QUESTION_STATUSES,
+  type AnswerType,
   type LookupOption,
   type QuestionStatus,
 } from '@educational-arena/shared';
+
+export const ANSWER_TYPE_LABELS: Record<AnswerType, string> = {
+  [ANSWER_TYPES.NUMBER]: 'Số',
+  [ANSWER_TYPES.STRING]: 'Chữ',
+  [ANSWER_TYPES.EXPRESSION]: 'Biểu thức',
+};
 
 export const QUESTION_STATUS_LABELS: Record<QuestionStatus, string> = {
   [QUESTION_STATUSES.DRAFT]: 'Nháp',
