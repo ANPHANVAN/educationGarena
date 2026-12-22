@@ -25,10 +25,10 @@ Trên schema v2: hoàn thiện vòng tài khoản + shell app **đủ dùng lâu
 
 ## Done khi
 
-- [ ] Register + login + logout E2E tay trên UI (email/password)  
+- [x] Register + login + logout E2E tay trên UI (email/password)  
 - [ ] Google OAuth: login thành công → session cookie + user/role đúng seed/default  
 - [ ] Magic link quên mật khẩu: gửi mail (Mailpit dev) → đặt lại MK → login được  
-- [ ] Legal pages reachable từ landing/register  
+- [x] Legal pages reachable từ landing/register  
 - [ ] Home menu ẩn/hiện đúng permission codes  
 - [ ] Guard API từ chối thiếu permission (test)  
 - [ ] Đổi role/permission (seed/admin path) có **audit**  
@@ -40,8 +40,8 @@ Trên schema v2: hoàn thiện vòng tài khoản + shell app **đủ dùng lâu
 
 | Slice | Việc | Status |
 |-------|------|--------|
-| [M2.1](../slices/M2.1-auth-email-legal.md) | Register / login / logout / me harden + Legal + consent | doing |
-| [M2.2](../slices/M2.2-home-profile-rbac.md) | Home hub theo permission + Profile + guard coverage + audit đổi quyền | todo |
+| [M2.1](../slices/M2.1-auth-email-legal.md) | Register / login / logout / me harden + Legal + consent | done |
+| [M2.2](../slices/M2.2-home-profile-rbac.md) | Home hub theo permission + Profile + guard coverage + audit đổi quyền | doing |
 | [M2.3](../slices/M2.3-magic-link-reset.md) | Magic link quên mật khẩu (Redis token + SMTP Mailpit adapter) | todo |
 | [M2.4](../slices/M2.4-google-oauth.md) | Google OAuth (Strategy provider) + map `user_identities` | todo |
 

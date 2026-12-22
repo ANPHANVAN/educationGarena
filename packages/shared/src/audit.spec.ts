@@ -4,6 +4,7 @@ import { AUDIT_ACTIONS } from './audit.js';
 describe('AUDIT_ACTIONS', () => {
   it('uses stable dotted codes', () => {
     expect(AUDIT_ACTIONS.SETTINGS_UPDATE).toBe('settings.update');
+    expect(AUDIT_ACTIONS.IDENTITY_USER_REGISTER).toBe('identity.user.register');
     expect(AUDIT_ACTIONS.IDENTITY_ROLE_GRANT).toBe('identity.role.grant');
     expect(AUDIT_ACTIONS.IDENTITY_PERMISSION_GRANT).toBe('identity.permission.grant');
   });

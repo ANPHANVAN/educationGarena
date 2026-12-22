@@ -40,6 +40,7 @@ src/lib/                      # api client, tiện ích không thuộc feature
 - Ẩn trên UI không thay cho kiểm tra quyền ở API.
 - Màn CBT/làm bài: không lộ đáp án hay đúng/sai trong payload hoặc state trước khi nộp.
 
-## Nợ hiện tại
+## Phiên đăng nhập
 
-`app/app/page.tsx` và `app/login/page.tsx` đang là client page tự fetch, khai báo lại type và import tương đối. Khi sửa, chuyển theo rule trên thay vì nhân rộng.
+- Server Component đọc user qua `features/auth/session.ts` (`requireCurrentUser`, `findCurrentUser`); gọi bên trong `<Suspense>` vì đọc cookie (Cache Components).
+- Server gọi API qua `@/lib/server-api` (chuyển tiếp cookie), client gọi qua `@/lib/api`.

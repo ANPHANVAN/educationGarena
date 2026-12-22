@@ -1,8 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import type { Prisma } from '@prisma/client';
+import { Prisma } from '@prisma/client';
+import type { ConsentDocument } from '@educational-arena/shared';
 import { PrismaService } from '#platform/database/prisma.service.js';
 import { getTx } from '#platform/database/tx-context.js';
 import type {
+  CreateUserResult,
+  NewUser,
   UserAccount,
   UserAuthRepository,
   UserCredentials,
@@ -56,4 +59,49 @@ export class PrismaUserAuthRepository implements UserAuthRepository {
     if (!user) return null;
     return { ...toUserAccount(user), passwordHash: user.passwordHash };
   }
+
+  async findAccountById(userId: string): Promise<UserAccount | null> {
+    const user = await this.db().user.findFirst({
+      where: { id: userId, deletedAt: null },
+      include: accountInclude,
+    });
+    return user ? toUserAccount(user) : null;
+  }
+
+  async createUser(user: NewUser): Promise<CreateUserResult> {
+    try {
+      const created = await this.db().user.create({
+        data: {
+          email: user.email.toLowerCase(),
+          displayName: user.displayName,
+          passwordHash: user.passwordHash,
+        },
+        select: { id: true },
+      });
+      return { status: 'created', userId: created.id };
+    } catch (error) {
+      if (isUniqueViolation(error)) return { status: 'email_taken' };
+      throw error;
+    }
+  }
+
+  async recordConsents(
+    userId: string,
+    documents: readonly ConsentDocument[],
+    acceptedAt: Date,
+  ): Promise<void> {
+    await this.db().userConsent.createMany({
+      data: documents.map((document) => ({
+        userId,
+        documentCode: document.code,
+        documentVersion: document.version,
+        acceptedAt,
+      })),
+      skipDuplicates: true,
+    });
+  }
+}
+
+function isUniqueViolation(error: unknown): boolean {
+  return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';
 }
