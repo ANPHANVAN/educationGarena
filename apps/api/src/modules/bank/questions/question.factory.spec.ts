@@ -6,6 +6,7 @@ import {
   questionInputSchema,
   type QuestionInput,
 } from '@educational-arena/shared';
+import { trueFalseQuestionInput } from '../testing/bank-test-fixtures.js';
 import { QuestionFactory } from './question.factory.js';
 
 const SUBJECT_ID = '00000000-0000-4000-8000-000000000001';
@@ -73,11 +74,53 @@ describe('QuestionFactory (MCQ_SINGLE)', () => {
     });
   });
 
-  it('shares its rule with the HTTP schema so the form and the API agree', () => {
+  it('shares its rule with the HTTP schema so the form and the API agree (MCQ)', () => {
     expect(questionInputSchema.safeParse(mcqInput(fourChoices)).success).toBe(true);
     expect(
       questionInputSchema.safeParse(mcqInput(fourChoices.map((c) => ({ ...c, isCorrect: false }))))
         .success,
     ).toBe(false);
+  });
+});
+
+describe('QuestionFactory (TRUE_FALSE_GROUP)', () => {
+  const factory = new QuestionFactory();
+  const { ideas } = trueFalseQuestionInput() as Extract<QuestionInput, { ideas: unknown }>;
+
+  it('builds four items at positions 1-4 with no choices and restores the same ideas', () => {
+    const built = factory.build(trueFalseQuestionInput());
+
+    expect(built.items.map((item) => item.position)).toEqual([1, 2, 3, 4]);
+    expect(built.items.every((item) => item.choices.length === 0)).toBe(true);
+    expect(built.items.map((item) => item.correctTf)).toEqual([true, false, true, false]);
+    expect(factory.restoreContent(built)).toEqual({
+      itemFormat: ITEM_FORMATS.TRUE_FALSE_GROUP,
+      ideas,
+    });
+  });
+
+  it('rejects a missing idea and a fifth idea', () => {
+    expect(fieldErrorsOf(() => factory.build(trueFalseQuestionInput({ ideas: ideas.slice(0, 3) }))))
+      .toEqual({ ideas: 'Cần đúng 4 ý a, b, c, d' });
+    expect(
+      fieldErrorsOf(() => factory.build(trueFalseQuestionInput({ ideas: [...ideas, ideas[0]] }))),
+    ).toEqual({ ideas: 'Cần đúng 4 ý a, b, c, d' });
+  });
+
+  it('rejects an idea without a true/false answer', () => {
+    const withoutAnswer = ideas.map((idea, index) =>
+      index === 2 ? { ...idea, correctTf: null } : idea,
+    );
+    expect(fieldErrorsOf(() => factory.build(trueFalseQuestionInput({ ideas: withoutAnswer }))))
+      .toEqual({ 'ideas.2.correctTf': 'Chọn Đúng hoặc Sai' });
+  });
+
+  it('rejects a cognitive level set on an idea', () => {
+    const withLevel = ideas.map((idea, index) =>
+      index === 0 ? { ...idea, cognitiveLevel: 'VDC' } : idea,
+    );
+    expect(
+      fieldErrorsOf(() => factory.build(trueFalseQuestionInput({ ideas: withLevel }))),
+    ).toHaveProperty('ideas.0');
   });
 });

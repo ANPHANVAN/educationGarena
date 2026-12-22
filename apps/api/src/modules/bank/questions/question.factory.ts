@@ -4,6 +4,7 @@ import type { ItemFormat, QuestionContent, QuestionInput } from '@educational-ar
 import { toValidationError } from '#platform/errors/validation-error.js';
 import type { QuestionItemDraft } from '../ports/question.repository.js';
 import { mcqSingleBuilder } from './builders/mcq-single.builder.js';
+import { trueFalseGroupBuilder } from './builders/true-false-group.builder.js';
 
 /** Format-specific part of the aggregate as stored: items plus question-level answer data. */
 export type StoredQuestionContent = {
@@ -31,7 +32,10 @@ export interface QuestionFormatBuilder<TContent extends QuestionContent = Questi
 @Injectable()
 export class QuestionFactory {
   private readonly builders = new Map<ItemFormat, QuestionFormatBuilder>(
-    [mcqSingleBuilder].map((builder) => [builder.itemFormat, builder as QuestionFormatBuilder]),
+    [mcqSingleBuilder, trueFalseGroupBuilder].map((builder) => [
+      builder.itemFormat,
+      builder as QuestionFormatBuilder,
+    ]),
   );
 
   build(input: QuestionInput): BuiltQuestionContent {

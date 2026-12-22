@@ -4,6 +4,7 @@ import {
   MCQ_CHOICE_LABELS,
   OWNERSHIP_LAYERS,
   QUESTION_STATUSES,
+  TRUE_FALSE_IDEA_LABELS,
   type ItemFormat,
   type OwnershipLayer,
   type QuestionStatus,
@@ -82,11 +83,31 @@ export const mcqContentSchema = z.object({
 
 export type McqContent = z.output<typeof mcqContentSchema>;
 
+/** Strict: the cognitive level belongs to the whole question, never to one idea. */
+const trueFalseIdeaSchema = z.strictObject(
+  {
+    stemIdea: mathTextSchema('Nhập nội dung ý'),
+    correctTf: z.boolean().nullable().pipe(z.boolean({ error: 'Chọn Đúng hoặc Sai' })),
+    explanation: optionalMathTextSchema,
+  },
+  { error: 'Ý chỉ gồm nội dung, đáp án Đúng/Sai và giải thích; mức độ đặt trên cả câu' },
+);
+
+export const trueFalseContentSchema = z.object({
+  itemFormat: z.literal(ITEM_FORMATS.TRUE_FALSE_GROUP),
+  ideas: z
+    .array(trueFalseIdeaSchema)
+    .length(TRUE_FALSE_IDEA_LABELS.length, { error: 'Cần đúng 4 ý a, b, c, d' }),
+});
+
+export type TrueFalseContent = z.output<typeof trueFalseContentSchema>;
+
 /** Format-specific part of a question; the same shape is used for input and for reading back. */
-export type QuestionContent = McqContent;
+export type QuestionContent = McqContent | TrueFalseContent;
 
 export const questionInputSchema = z.discriminatedUnion('itemFormat', [
   questionMetadataSchema.extend(mcqContentSchema.shape),
+  questionMetadataSchema.extend(trueFalseContentSchema.shape),
 ]);
 
 export type QuestionInput = z.output<typeof questionInputSchema>;

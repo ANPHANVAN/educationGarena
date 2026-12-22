@@ -1,14 +1,17 @@
 'use client';
 
-import { useFormContext, useWatch } from 'react-hook-form';
+import type { ChangeEvent } from 'react';
+import { useFormContext, useWatch, type Path } from 'react-hook-form';
 import {
   ITEM_FORMATS,
   type BankLookups,
+  type ItemFormat,
   type OwnershipLayer,
   type QuestionFormValues,
 } from '@educational-arena/shared';
 import { SelectField } from '@/components/ui/select-field';
 import { findLookupName } from '../labels';
+import { createEmptyContent } from '../question-form-values';
 import { listTopicOptions } from '../topics';
 import { useFieldError } from './use-field-error';
 
@@ -60,7 +63,15 @@ function CheckboxGroup({
 }
 
 export function QuestionClassificationFields({ lookups, saved }: QuestionClassificationFieldsProps) {
-  const { register, control, setValue } = useFormContext<QuestionFormValues>();
+  const { register, control, setValue, getValues } = useFormContext<QuestionFormValues>();
+
+  /** Switching format keeps what was typed for the other format, so switching back loses nothing. */
+  function fillMissingContent(itemFormat: ItemFormat) {
+    for (const [key, value] of Object.entries(createEmptyContent(itemFormat))) {
+      const path = key as Path<QuestionFormValues>;
+      if (key !== 'itemFormat' && getValues(path) === undefined) setValue(path, value as never);
+    }
+  }
   const subjectId = useWatch({ control, name: 'subjectId' });
   const primaryTopicId = useWatch({ control, name: 'primaryTopicId' });
   const itemFormat = useWatch({ control, name: 'itemFormat' });
@@ -124,7 +135,14 @@ export function QuestionClassificationFields({ lookups, saved }: QuestionClassif
           hint="Không đổi được dạng thức sau khi lưu."
         />
       ) : (
-        <SelectField label="Dạng thức" error={formatError} {...register('itemFormat')}>
+        <SelectField
+          label="Dạng thức"
+          error={formatError}
+          {...register('itemFormat', {
+            onChange: (event: ChangeEvent<HTMLSelectElement>) =>
+              fillMissingContent(event.target.value as ItemFormat),
+          })}
+        >
           {formatOptions.map((format) => (
             <option key={format.code} value={format.code}>
               {format.name}

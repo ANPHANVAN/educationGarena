@@ -14,8 +14,8 @@
 | | |
 |--|--|
 | **Milestone** | **M3 — Bank** (đã cắt 7 slice) |
-| **Slice doing** | [M3.2 — Đ/S 4 ý](./slices/M3.2-true-false-group.md) (M3.1 done 2026-12-22) |
-| **Next** | [M3.3 — Trả lời ngắn](./slices/M3.3-short-answer.md) |
+| **Slice doing** | [M3.3 — Trả lời ngắn](./slices/M3.3-short-answer.md) (M3.1–M3.2 done 2026-12-22) |
+| **Next** | [M3.4 — Vòng đời + hàng đợi duyệt](./slices/M3.4-lifecycle-review-queue.md) |
 
 ---
 

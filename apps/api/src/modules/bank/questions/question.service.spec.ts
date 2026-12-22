@@ -10,6 +10,7 @@ import {
   passThroughTx,
   reviewerActor,
   teacherActor,
+  trueFalseQuestionInput,
 } from '../testing/bank-test-fixtures.js';
 import { InMemoryQuestionRepository } from '../testing/in-memory-question.repository.js';
 import { QuestionFactory } from './question.factory.js';
@@ -110,6 +111,23 @@ describe('QuestionService', () => {
 
     expect(page.total).toBe(1);
     expect(page.items[0]).toMatchObject({ isMine: true });
+  });
+
+  it('keeps a true/false group as one question and refuses switching its format on update', async () => {
+    const { service, questions } = harness();
+    const created = await service.createQuestion(trueFalseQuestionInput(), teacherActor);
+
+    expect(questions.rows.get(created.id)?.items).toHaveLength(4);
+    expect((await service.listQuestions({ page: 1, pageSize: 20 }, teacherActor)).total).toBe(1);
+    await expect(
+      service.updateQuestion(created.id, mcqQuestionInput(), teacherActor),
+    ).rejects.toMatchObject({
+      code: ERROR_CODES.VALIDATION,
+      details: { fieldErrors: { itemFormat: expect.any(String) } },
+    });
+    await expect(
+      service.updateQuestion(created.id, trueFalseQuestionInput({ stem: 'Đề mới' }), teacherActor),
+    ).resolves.toMatchObject({ itemFormat: 'TRUE_FALSE_GROUP', stem: 'Đề mới' });
   });
 
   it('soft-deletes a draft at the clock time', async () => {

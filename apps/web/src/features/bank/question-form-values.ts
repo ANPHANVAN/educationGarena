@@ -2,18 +2,40 @@ import {
   ITEM_FORMATS,
   MCQ_CHOICE_LABELS,
   OWNERSHIP_LAYERS,
+  TRUE_FALSE_IDEA_LABELS,
   type BankLookups,
+  type ItemFormat,
   type QuestionDetail,
   type QuestionFormValues,
 } from '@educational-arena/shared';
 
-function emptyMcqChoices() {
-  return MCQ_CHOICE_LABELS.map((label) => ({ label, content: '', isCorrect: false }));
+type DistributivePick<T, K extends PropertyKey> = T extends unknown
+  ? Pick<T, Extract<keyof T, K>>
+  : never;
+
+/** The format-specific form fields (everything that changes when the format changes). */
+export type QuestionContentFormValues = DistributivePick<
+  QuestionFormValues,
+  'itemFormat' | 'choices' | 'ideas'
+>;
+
+export function createEmptyContent(itemFormat: ItemFormat): QuestionContentFormValues {
+  switch (itemFormat) {
+    case ITEM_FORMATS.MCQ_SINGLE:
+      return {
+        itemFormat,
+        choices: MCQ_CHOICE_LABELS.map((label) => ({ label, content: '', isCorrect: false })),
+      };
+    case ITEM_FORMATS.TRUE_FALSE_GROUP:
+      return {
+        itemFormat,
+        ideas: TRUE_FALSE_IDEA_LABELS.map(() => ({ stemIdea: '', correctTf: null, explanation: '' })),
+      };
+  }
 }
 
 export function createEmptyQuestionValues(lookups: BankLookups): QuestionFormValues {
   return {
-    itemFormat: ITEM_FORMATS.MCQ_SINGLE,
     subjectId: lookups.subjects[0]?.id ?? '',
     primaryTopicId: '',
     secondaryTopicIds: [],
@@ -24,13 +46,25 @@ export function createEmptyQuestionValues(lookups: BankLookups): QuestionFormVal
     stem: '',
     solution: '',
     yccd: '',
-    choices: emptyMcqChoices(),
+    ...createEmptyContent(ITEM_FORMATS.MCQ_SINGLE),
   };
+}
+
+function toContentFormValues(question: QuestionDetail): QuestionContentFormValues {
+  switch (question.itemFormat) {
+    case ITEM_FORMATS.MCQ_SINGLE:
+      return { itemFormat: question.itemFormat, choices: question.choices };
+    case ITEM_FORMATS.TRUE_FALSE_GROUP:
+      return {
+        itemFormat: question.itemFormat,
+        ideas: question.ideas.map((idea) => ({ ...idea, explanation: idea.explanation ?? '' })),
+      };
+  }
 }
 
 /** Saved question → form fields (drops read-only fields such as status and author). */
 export function toQuestionFormValues(question: QuestionDetail): QuestionFormValues {
-  const metadata = {
+  return {
     subjectId: question.subjectId,
     primaryTopicId: question.primaryTopicId,
     secondaryTopicIds: question.secondaryTopicIds,
@@ -41,9 +75,6 @@ export function toQuestionFormValues(question: QuestionDetail): QuestionFormValu
     stem: question.stem,
     solution: question.solution ?? '',
     yccd: question.yccd ?? '',
+    ...toContentFormValues(question),
   };
-  switch (question.itemFormat) {
-    case ITEM_FORMATS.MCQ_SINGLE:
-      return { ...metadata, itemFormat: question.itemFormat, choices: question.choices };
-  }
 }

@@ -69,3 +69,20 @@ export function mcqQuestionInput(overrides: Partial<QuestionInput> = {}): Questi
     ...overrides,
   } as QuestionInput;
 }
+
+export function trueFalseQuestionInput(overrides: Record<string, unknown> = {}): QuestionInput {
+  return {
+    ...mcqQuestionInput(),
+    choices: undefined,
+    itemFormat: ITEM_FORMATS.TRUE_FALSE_GROUP,
+    cognitiveLevel: 'TH',
+    stem: 'Cho hàm số $f(x) = x^3 - 3x$. Xét tính đúng sai của các mệnh đề sau.',
+    ideas: [
+      { stemIdea: "$f'(x) = 3x^2 - 3$", correctTf: true, explanation: null },
+      { stemIdea: 'Hàm số đồng biến trên $\\mathbb{R}$', correctTf: false, explanation: null },
+      { stemIdea: 'Cực đại tại $x = -1$', correctTf: true, explanation: "$f'$ đổi dấu" },
+      { stemIdea: 'Giá trị cực tiểu bằng $2$', correctTf: false, explanation: null },
+    ],
+    ...overrides,
+  } as unknown as QuestionInput;
+}
