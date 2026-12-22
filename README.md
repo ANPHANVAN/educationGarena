@@ -69,6 +69,7 @@ MinIO console: http://localhost:9001, đăng nhập `minioadmin` / `minioadmin` 
 
 - Seed: `teacher@demo.local` / `password123` (role `teacher`).
 - Seed: `reviewer@demo.local` / `password123` (role `content_admin`, có `bank.review` để thử hàng đợi duyệt câu).
+- Seed bank demo (Toán): 43 câu `system approved` (2 chủ đề × 3 mức × 6 MCQ, vài câu Đ/S và trả lời ngắn) + 1 ngữ liệu chung có 3 câu. Xem ở `/app/bank/inventory`.
 - Tự đăng ký tại http://localhost:3000/register → role `student` + đồng ý ToS/Privacy (ghi `user_consents`, audit `identity.user.register`).
 - Phiên đăng nhập: cookie httpOnly `SESSION_COOKIE_NAME`, dữ liệu trong Redis. Web đọc phiên ở server qua `GET /auth/me` (chuyển tiếp cookie).
 - Mọi route API cần phiên trừ route gắn `@Public()`; quyền theo `@RequirePermissions(PERMISSIONS.*)`.

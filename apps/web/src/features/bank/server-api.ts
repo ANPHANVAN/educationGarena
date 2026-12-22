@@ -1,6 +1,8 @@
 import 'server-only';
 import type {
   BankLookups,
+  InventoryGrid,
+  InventoryQuery,
   QuestionDetail,
   QuestionDuplicates,
   QuestionListQuery,
@@ -39,4 +41,11 @@ export function listStimuli(page: number): Promise<StimulusPage> {
 
 export function getStimulus(stimulusId: string): Promise<StimulusDetail> {
   return serverApiFetch(`/bank/stimuli/${stimulusId}`);
+}
+
+export function getInventory(query: InventoryQuery): Promise<InventoryGrid> {
+  const search = new URLSearchParams({ subjectId: query.subjectId });
+  if (query.gradeCode) search.set('gradeCode', query.gradeCode);
+  if (query.ownershipLayer) search.set('ownershipLayer', query.ownershipLayer);
+  return serverApiFetch(`/bank/inventory?${search}`);
 }
