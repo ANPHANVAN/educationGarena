@@ -85,6 +85,7 @@ export class InMemoryQuestionRepository implements QuestionRepository {
       topicIds: question.topicIds,
       gradeCodes: question.gradeCodes,
       itemFormat: question.itemFormat,
+      answerType: question.answerType,
       cognitiveLevel: question.cognitiveLevel,
       ownershipLayer: question.ownershipLayer,
       organizationId: question.organizationId,

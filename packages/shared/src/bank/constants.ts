@@ -2,6 +2,7 @@
 export const ITEM_FORMATS = {
   MCQ_SINGLE: 'MCQ_SINGLE',
   TRUE_FALSE_GROUP: 'TRUE_FALSE_GROUP',
+  SHORT_ANSWER: 'SHORT_ANSWER',
 } as const;
 
 export type ItemFormat = (typeof ITEM_FORMATS)[keyof typeof ITEM_FORMATS];

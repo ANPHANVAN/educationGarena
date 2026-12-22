@@ -6,7 +6,10 @@ import {
   questionInputSchema,
   type QuestionInput,
 } from '@educational-arena/shared';
-import { trueFalseQuestionInput } from '../testing/bank-test-fixtures.js';
+import {
+  shortAnswerQuestionInput,
+  trueFalseQuestionInput,
+} from '../testing/bank-test-fixtures.js';
 import { QuestionFactory } from './question.factory.js';
 
 const SUBJECT_ID = '00000000-0000-4000-8000-000000000001';
@@ -80,6 +83,43 @@ describe('QuestionFactory (MCQ_SINGLE)', () => {
       questionInputSchema.safeParse(mcqInput(fourChoices.map((c) => ({ ...c, isCorrect: false }))))
         .success,
     ).toBe(false);
+  });
+});
+
+describe('QuestionFactory (SHORT_ANSWER)', () => {
+  const factory = new QuestionFactory();
+
+  it('stores one item with normalized values and aliases, merging duplicates', () => {
+    const built = factory.build(
+      shortAnswerQuestionInput({
+        acceptedAnswers: [
+          { value: '0,50', aliases: ['1/2', ' 0.5 ', '1/2'] },
+          { value: '.5', aliases: ['2/4'] },
+        ],
+      }),
+    );
+
+    expect(built.answerType).toBe('number');
+    expect(built.items).toHaveLength(1);
+    expect(built.items[0]?.acceptedAnswers).toEqual([
+      { valueNormalized: '0.5', aliases: ['1/2', '2/4'] },
+    ]);
+    expect(factory.restoreContent(built)).toEqual({
+      itemFormat: ITEM_FORMATS.SHORT_ANSWER,
+      answerType: 'number',
+      acceptedAnswers: [{ value: '0.5', aliases: ['1/2', '2/4'] }],
+    });
+  });
+
+  it('requires at least one accepted answer', () => {
+    expect(fieldErrorsOf(() => factory.build(shortAnswerQuestionInput({ acceptedAnswers: [] }))))
+      .toEqual({ acceptedAnswers: 'Cần ít nhất một đáp án đúng' });
+  });
+
+  it('requires an answer type', () => {
+    expect(
+      fieldErrorsOf(() => factory.build(shortAnswerQuestionInput({ answerType: undefined }))),
+    ).toEqual({ answerType: 'Chọn kiểu đáp án' });
   });
 });
 

@@ -22,12 +22,12 @@ CRUD câu hỏi đa format + stimulus + tồn kho — mỗi slice **UI + applica
 
 ## Done khi
 
-- [ ] 3 format tạo/sửa/list trên UI với `subject_id`  
+- [x] 3 format tạo/sửa/list trên UI với `subject_id`  
 - [x] LaTeX render (KaTeX) trên stem/đáp án  
 - [ ] Ownership field; nộp system → review stub  
 - [ ] Tồn kho đọc được phục vụ M4  
 - [ ] Ít nhất 1 stimulus demo  
-- [ ] Unit test normalize/chấm helper nếu đã đặt ở bank domain  
+- [x] Unit test normalize/chấm helper nếu đã đặt ở bank domain  
 - [ ] Audit khi đổi ownership nhạy (nếu rule yêu cầu)  
 
 **Ngoài scope:** AI PDF import (P1); audio.
@@ -40,7 +40,7 @@ CRUD câu hỏi đa format + stimulus + tồn kho — mỗi slice **UI + applica
 |-------|------|--------|
 | [M3.1](../slices/M3.1-bank-core-mcq.md) | Bank nền: aggregate `Question` + Factory + MCQ dọc (list/form/xem/sửa) + KaTeX + phạm vi đọc/sửa | done |
 | [M3.2](../slices/M3.2-true-false-group.md) | Đ/S 4 ý, level trên câu | done |
-| [M3.3](../slices/M3.3-short-answer.md) | Trả lời ngắn: accepted answers + alias + normalize (shared, có test) | todo |
+| [M3.3](../slices/M3.3-short-answer.md) | Trả lời ngắn: accepted answers + alias + normalize (shared, có test) | done |
 | [M3.4](../slices/M3.4-lifecycle-review-queue.md) | Vòng đời câu + nộp system → hàng đợi duyệt + audit + cảnh báo trùng stem | todo |
 | [M3.5](../slices/M3.5-files-minio.md) | Files: `S3StorageAdapter` (MinIO) + upload ảnh + gắn ảnh vào câu | todo |
 | [M3.6](../slices/M3.6-stimulus-bundle.md) | Stimulus dùng chung + gắn câu + seed 1 stimulus demo | todo |

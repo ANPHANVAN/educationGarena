@@ -70,6 +70,18 @@ export function mcqQuestionInput(overrides: Partial<QuestionInput> = {}): Questi
   } as QuestionInput;
 }
 
+export function shortAnswerQuestionInput(overrides: Record<string, unknown> = {}): QuestionInput {
+  return {
+    ...mcqQuestionInput(),
+    choices: undefined,
+    itemFormat: ITEM_FORMATS.SHORT_ANSWER,
+    stem: 'Tính $\\int_0^1 x\\,dx$ (ghi kết quả dạng số thập phân).',
+    answerType: 'number',
+    acceptedAnswers: [{ value: '0,5', aliases: ['1/2'] }],
+    ...overrides,
+  } as unknown as QuestionInput;
+}
+
 export function trueFalseQuestionInput(overrides: Record<string, unknown> = {}): QuestionInput {
   return {
     ...mcqQuestionInput(),
