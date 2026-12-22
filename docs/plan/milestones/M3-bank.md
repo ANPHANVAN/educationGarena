@@ -39,7 +39,7 @@ CRUD câu hỏi đa format + stimulus + tồn kho — mỗi slice **UI + applica
 | Slice | Việc | Status |
 |-------|------|--------|
 | [M3.1](../slices/M3.1-bank-core-mcq.md) | Bank nền: aggregate `Question` + Factory + MCQ dọc (list/form/xem/sửa) + KaTeX + phạm vi đọc/sửa | done |
-| [M3.2](../slices/M3.2-true-false-group.md) | Đ/S 4 ý, level trên câu | todo |
+| [M3.2](../slices/M3.2-true-false-group.md) | Đ/S 4 ý, level trên câu | done |
 | [M3.3](../slices/M3.3-short-answer.md) | Trả lời ngắn: accepted answers + alias + normalize (shared, có test) | todo |
 | [M3.4](../slices/M3.4-lifecycle-review-queue.md) | Vòng đời câu + nộp system → hàng đợi duyệt + audit + cảnh báo trùng stem | todo |
 | [M3.5](../slices/M3.5-files-minio.md) | Files: `S3StorageAdapter` (MinIO) + upload ảnh + gắn ảnh vào câu | todo |
