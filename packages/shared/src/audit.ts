@@ -1,6 +1,7 @@
 /** Audit action codes. Persist via AuditPort — not the application logger. */
 export const AUDIT_ACTIONS = {
   SETTINGS_UPDATE: 'settings.update',
+  IDENTITY_USER_REGISTER: 'identity.user.register',
   IDENTITY_ROLE_GRANT: 'identity.role.grant',
   IDENTITY_PERMISSION_GRANT: 'identity.permission.grant',
 } as const;

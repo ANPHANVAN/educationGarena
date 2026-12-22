@@ -61,10 +61,11 @@ API chưa gửi SMTP và chưa gọi MinIO. `MailPort` gắn `ConsoleMailAdapter
 
 Mailpit và MinIO trong compose là hạ tầng sẵn cho adapter thật ở M2 (magic link) và M3 (stimulus). Biến `SMTP_*` và `MINIO_*` trong `.env.example` được giữ chỗ; schema boot chưa đọc chúng.
 
-### Dummy login
+### Tài khoản (dev)
 
-- Email: `teacher@demo.local`
-- Password: `password123`
+- Seed: `teacher@demo.local` / `password123` (role `teacher`).
+- Tự đăng ký tại http://localhost:3000/register → role `student` + đồng ý ToS/Privacy (ghi `user_consents`, audit `identity.user.register`).
+- Phiên đăng nhập: cookie httpOnly `SESSION_COOKIE_NAME`, dữ liệu trong Redis. Web đọc phiên ở server qua `GET /auth/me` (chuyển tiếp cookie).
 
 ## Workspace layout
 
@@ -89,8 +90,7 @@ Import rules: `web` → `shared`, `api` → `shared`, `web` ⟷ `api` only via H
 | [`docs/architecture/module-anatomy.md`](docs/architecture/module-anatomy.md) | Cấu trúc module |
 | [`docs/BA/BA chốt/`](docs/BA/BA%20chốt/00-Muc-luc.md) | SoT nghiệp vụ |
 
-**Hiện tại:** M0 Platform kernel **done**. Tiếp [`M1` Schema v2](docs/plan/milestones/M1-schema-v2.md) (slice M1.1 — ERD + ADR-06, file slice tạo khi bắt đầu).  
-**Gate:** M1 Schema v2 + Audit phải **Approved** trước Bank/Exam.
+**Hiện tại:** M0 **done** · M1 Schema v2 **Approved** · đang làm [`M2` Identity shell](docs/plan/milestones/M2-identity-shell.md).
 
 **Git:** Conventional Commits — `feat|fix|chore|docs|refactor|test(scope): …` (chi tiết [`engineering-bar.md`](docs/plan/engineering-bar.md) §8).
 

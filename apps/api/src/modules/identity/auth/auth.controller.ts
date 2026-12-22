@@ -2,18 +2,33 @@ import {
   Body,
   Controller,
   Get,
+  HttpCode,
+  HttpStatus,
   Post,
   Req,
   Res,
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { ApiCookieAuth, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBody,
+  ApiConflictResponse,
+  ApiCookieAuth,
+  ApiCreatedResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
 import type { Request, Response } from 'express';
-import { loginSchema } from '@educational-arena/shared';
+import {
+  loginSchema,
+  registerSchema,
+  type LoginInput,
+  type RegisterInput,
+} from '@educational-arena/shared';
 import type { EnvConfig } from '#platform/config/env.schema.js';
 import { AuthService } from './auth.service.js';
-import { LoginDto } from './login.dto.js';
+import { LoginDto, RegisterDto } from './auth.dto.js';
 
 @ApiTags('auth')
 @Controller('auth')
@@ -31,32 +46,40 @@ export class AuthController {
     this.isProduction = config.get('NODE_ENV', { infer: true }) === 'production';
   }
 
-  @Post('login')
-  @ApiOperation({ summary: 'Login with email/password (sets httpOnly session cookie)' })
-  @ApiOkResponse({ description: 'Authenticated user + session cookie' })
-  async login(@Body() body: LoginDto, @Res({ passthrough: true }) res: Response) {
-    const parsed = loginSchema.safeParse(body);
-    if (!parsed.success) {
-      throw new UnauthorizedException('Invalid login payload');
-    }
+  @Post('register')
+  @ApiOperation({ summary: 'Self sign-up (role student) + ToS/Privacy consent; sets session cookie' })
+  @ApiBody({ type: RegisterDto })
+  @ApiCreatedResponse({ description: 'Created user + session cookie' })
+  @ApiConflictResponse({ description: 'AUTH_EMAIL_TAKEN' })
+  async register(
+    @Body({ schema: registerSchema }) body: RegisterInput,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const { sessionId, user } = await this.auth.register(body);
+    this.setSessionCookie(res, sessionId);
+    return { user };
+  }
 
-    const { sessionId, user } = await this.auth.login(parsed.data);
-    res.cookie(this.cookieName, sessionId, {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: this.isProduction,
-      path: '/',
-      maxAge: this.ttlSeconds * 1000,
-    });
+  @Post('login')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Login with email/password (sets httpOnly session cookie)' })
+  @ApiBody({ type: LoginDto })
+  @ApiOkResponse({ description: 'Authenticated user + session cookie' })
+  async login(
+    @Body({ schema: loginSchema }) body: LoginInput,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const { sessionId, user } = await this.auth.login(body);
+    this.setSessionCookie(res, sessionId);
     return { user };
   }
 
   @Post('logout')
+  @HttpCode(HttpStatus.OK)
   @ApiCookieAuth()
   @ApiOperation({ summary: 'Clear session cookie' })
   async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
-    const sessionId = req.cookies?.[this.cookieName] as string | undefined;
-    await this.auth.logout(sessionId);
+    await this.auth.logout(this.readSessionId(req));
     res.clearCookie(this.cookieName, { path: '/' });
     return { ok: true };
   }
@@ -65,11 +88,24 @@ export class AuthController {
   @ApiCookieAuth()
   @ApiOperation({ summary: 'Current session user' })
   async me(@Req() req: Request) {
-    const sessionId = req.cookies?.[this.cookieName] as string | undefined;
-    const user = await this.auth.me(sessionId);
+    const user = await this.auth.me(this.readSessionId(req));
     if (!user) {
       throw new UnauthorizedException('Not authenticated');
     }
     return { user };
+  }
+
+  private readSessionId(req: Request): string | undefined {
+    return req.cookies?.[this.cookieName] as string | undefined;
+  }
+
+  private setSessionCookie(res: Response, sessionId: string): void {
+    res.cookie(this.cookieName, sessionId, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: this.isProduction,
+      path: '/',
+      maxAge: this.ttlSeconds * 1000,
+    });
   }
 }
