@@ -7,7 +7,6 @@ import {
   Post,
   Req,
   Res,
-  UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
@@ -25,8 +24,11 @@ import {
   registerSchema,
   type LoginInput,
   type RegisterInput,
+  type SessionUser,
 } from '@educational-arena/shared';
 import type { EnvConfig } from '#platform/config/env.schema.js';
+import { CurrentUser } from '../guards/current-user.decorator.js';
+import { Public } from '../guards/public.decorator.js';
 import { AuthService } from './auth.service.js';
 import { LoginDto, RegisterDto } from './auth.dto.js';
 
@@ -47,6 +49,7 @@ export class AuthController {
   }
 
   @Post('register')
+  @Public()
   @ApiOperation({ summary: 'Self sign-up (role student) + ToS/Privacy consent; sets session cookie' })
   @ApiBody({ type: RegisterDto })
   @ApiCreatedResponse({ description: 'Created user + session cookie' })
@@ -61,6 +64,7 @@ export class AuthController {
   }
 
   @Post('login')
+  @Public()
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Login with email/password (sets httpOnly session cookie)' })
   @ApiBody({ type: LoginDto })
@@ -75,6 +79,7 @@ export class AuthController {
   }
 
   @Post('logout')
+  @Public()
   @HttpCode(HttpStatus.OK)
   @ApiCookieAuth()
   @ApiOperation({ summary: 'Clear session cookie' })
@@ -87,11 +92,7 @@ export class AuthController {
   @Get('me')
   @ApiCookieAuth()
   @ApiOperation({ summary: 'Current session user' })
-  async me(@Req() req: Request) {
-    const user = await this.auth.me(this.readSessionId(req));
-    if (!user) {
-      throw new UnauthorizedException('Not authenticated');
-    }
+  me(@CurrentUser() user: SessionUser) {
     return { user };
   }
 

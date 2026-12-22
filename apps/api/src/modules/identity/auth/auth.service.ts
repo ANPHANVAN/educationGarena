@@ -55,11 +55,6 @@ export class AuthService {
     return this.startSession(account);
   }
 
-  async me(sessionId: string | undefined): Promise<SessionUser | null> {
-    if (!sessionId) return null;
-    return this.sessions.get(sessionId);
-  }
-
   async logout(sessionId: string | undefined): Promise<void> {
     if (!sessionId) return;
     await this.sessions.destroy(sessionId);

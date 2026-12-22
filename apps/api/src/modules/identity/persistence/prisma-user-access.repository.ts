@@ -4,6 +4,7 @@ import { PrismaService } from '#platform/database/prisma.service.js';
 import { getTx } from '#platform/database/tx-context.js';
 import type {
   GrantResult,
+  RevokeResult,
   UserAccessRepository,
 } from '../ports/user-access.repository.js';
 
@@ -47,6 +48,11 @@ export class PrismaUserAccessRepository implements UserAccessRepository {
     return 'created';
   }
 
+  async revokeRole(userId: string, roleId: string): Promise<RevokeResult> {
+    const { count } = await this.db().userRole.deleteMany({ where: { userId, roleId } });
+    return count > 0 ? 'removed' : 'absent';
+  }
+
   async grantPermission(userId: string, permissionId: string): Promise<GrantResult> {
     const existing = await this.db().userPermission.findUnique({
       where: { userId_permissionId: { userId, permissionId } },
@@ -54,5 +60,12 @@ export class PrismaUserAccessRepository implements UserAccessRepository {
     if (existing) return 'exists';
     await this.db().userPermission.create({ data: { userId, permissionId } });
     return 'created';
+  }
+
+  async revokePermission(userId: string, permissionId: string): Promise<RevokeResult> {
+    const { count } = await this.db().userPermission.deleteMany({
+      where: { userId, permissionId },
+    });
+    return count > 0 ? 'removed' : 'absent';
   }
 }

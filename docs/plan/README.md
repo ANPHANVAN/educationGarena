@@ -14,8 +14,8 @@
 | | |
 |--|--|
 | **Milestone** | **M2 — Identity shell** |
-| **Slice doing** | [M2.2 Home hub + Profile + RBAC](./slices/M2.2-home-profile-rbac.md) |
-| **Next** | [M2.3 Magic link đặt lại mật khẩu](./slices/M2.3-magic-link-reset.md) |
+| **Slice doing** | [M2.3 Magic link đặt lại mật khẩu](./slices/M2.3-magic-link-reset.md) |
+| **Next** | [M2.4 Google OAuth](./slices/M2.4-google-oauth.md) |
 
 ---
 
