@@ -57,6 +57,17 @@ export async function apiFetch<T>(path: string, request: ApiRequest = {}): Promi
   return (await response.json()) as T;
 }
 
+/** Multipart upload; the browser sets the multipart Content-Type with its boundary. */
+export async function apiUpload<T>(path: string, formData: FormData): Promise<T> {
+  const response = await fetch(`${API_URL}${path}`, {
+    method: 'POST',
+    credentials: 'include',
+    body: formData,
+  });
+  if (!response.ok) throw await toApiError(response);
+  return (await response.json()) as T;
+}
+
 /** Browser-side redirect target (e.g. OAuth start), not for fetch. */
 export function apiUrl(path: string): string {
   return `${API_URL}${path}`;

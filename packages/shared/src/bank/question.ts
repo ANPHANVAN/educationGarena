@@ -10,6 +10,7 @@ import {
   type QuestionStatus,
 } from './constants.js';
 import { ANSWER_TYPES } from './short-answer.js';
+import type { StoredImage } from '../files.js';
 
 export const MATH_TEXT_MAX_LENGTH = 10_000;
 
@@ -42,6 +43,8 @@ export const EDITABLE_OWNERSHIP_LAYERS = [
   OWNERSHIP_LAYERS.SYSTEM,
 ] as const;
 
+export const QUESTION_STEM_IMAGES_MAX = 4;
+
 const questionMetadataSchema = z.object({
   subjectId: z.uuid({ error: 'Chọn môn' }),
   primaryTopicId: z.uuid({ error: 'Chọn chủ đề chính' }),
@@ -58,6 +61,10 @@ const questionMetadataSchema = z.object({
     .default(OWNERSHIP_LAYERS.PERSONAL),
   competencyCode: optionalCodeSchema,
   stem: mathTextSchema('Nhập nội dung câu hỏi'),
+  stemImageIds: z
+    .array(z.uuid({ error: 'Ảnh không hợp lệ' }))
+    .max(QUESTION_STEM_IMAGES_MAX, { error: `Tối đa ${QUESTION_STEM_IMAGES_MAX} ảnh cho đề bài` })
+    .default([]),
   solution: optionalMathTextSchema,
   yccd: optionalMathTextSchema,
 });
@@ -287,6 +294,8 @@ export type QuestionDetail = DistributiveOmit<QuestionInput, 'ownershipLayer'> &
   authorName: string;
   createdAt: string;
   updatedAt: string;
+  /** Same order as `stemImageIds`, each with a short-lived URL. */
+  stemImages: StoredImage[];
   /** Last review decision; earlier rounds live in the audit log only. */
   review: QuestionReview | null;
   allowedActions: QuestionAction[];

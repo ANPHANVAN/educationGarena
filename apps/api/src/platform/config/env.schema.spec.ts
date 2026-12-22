@@ -42,6 +42,15 @@ describe('envSchema', () => {
     expect(() => validateEnv({ ...validEnv, SMTP_PASS: 'app-pass' })).toThrow(/SMTP_USER/);
   });
 
+  it('leaves S3 off by default and reads path-style as a boolean', () => {
+    const parsed = envSchema.parse(validEnv);
+    expect(parsed.S3_ENDPOINT).toBeUndefined();
+    expect(parsed.S3_FORCE_PATH_STYLE).toBe(true);
+    expect(envSchema.parse({ ...validEnv, S3_FORCE_PATH_STYLE: 'false' }).S3_FORCE_PATH_STYLE).toBe(
+      false,
+    );
+  });
+
   it('rejects invalid NODE_ENV', () => {
     expect(() => validateEnv({ ...validEnv, NODE_ENV: 'staging' })).toThrow(
       /NODE_ENV/,

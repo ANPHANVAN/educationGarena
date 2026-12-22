@@ -1,5 +1,7 @@
 import { ITEM_FORMATS, type QuestionInput } from '@educational-arena/shared';
 import type { AuditEntry, AuditPort } from '#modules/audit/ports/audit.port.js';
+import type { FileService } from '#modules/files/file.service.js';
+import type { AttachmentTarget } from '#modules/files/ports/file-object.repository.js';
 import type { TransactionPort } from '#platform/database/transaction.port.js';
 import type { TaxonomyService } from '#modules/taxonomy/taxonomy.service.js';
 import type { BankActor } from '../bank-actor.js';
@@ -48,6 +50,22 @@ export function fakeTaxonomy(): TaxonomyService {
 
 export const passThroughTx: TransactionPort = { run: (work) => work() };
 
+/** Test helper: the slice of FileService the bank uses; `knownFileIds` are the stored files. */
+export function fakeFiles(knownFileIds: readonly string[] = []): FileService {
+  const attachments = new Map<string, string[]>();
+  const keyOf = (target: AttachmentTarget) => `${target.entityType}:${target.entityId}:${target.role}`;
+  return {
+    findUnknownFileIds: async (fileIds: readonly string[]) =>
+      fileIds.filter((fileId) => !knownFileIds.includes(fileId)),
+    replaceAttachments: async (target: AttachmentTarget, fileIds: readonly string[]) => {
+      attachments.set(keyOf(target), [...fileIds]);
+    },
+    listAttachedFileIds: async (target: AttachmentTarget) => attachments.get(keyOf(target)) ?? [],
+    presignImages: async (fileIds: readonly string[]) =>
+      fileIds.map((fileId) => ({ fileId, url: `https://storage.test/${fileId}` })),
+  } as unknown as FileService;
+}
+
 /** Test helper: AuditPort that keeps every entry for assertions. */
 export function recordingAudit(): { audit: AuditPort; audits: AuditEntry[] } {
   const audits: AuditEntry[] = [];
@@ -72,6 +90,7 @@ export function mcqQuestionInput(overrides: Partial<QuestionInput> = {}): Questi
     ownershipLayer: 'personal',
     competencyCode: null,
     stem: 'Đạo hàm của $y = x^2$ là',
+    stemImageIds: [],
     solution: null,
     yccd: null,
     choices: [

@@ -6,6 +6,7 @@ import {
 } from '@educational-arena/shared';
 import { FakeClock } from '#platform/clock/fake-clock.js';
 import {
+  fakeFiles,
   fakeTaxonomy,
   mcqQuestionInput,
   otherTeacherActor,
@@ -32,6 +33,7 @@ function harness() {
     clock,
     new QuestionFactory(),
     fakeTaxonomy(),
+    fakeFiles(),
   );
   const lifecycle = new QuestionLifecycleService(
     questions,

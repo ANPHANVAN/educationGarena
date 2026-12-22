@@ -31,6 +31,17 @@ export const envSchema = z
       .string()
       .min(1)
       .default('http://localhost:3001/api/v1/auth/google/callback'),
+    /** Unset → files are only logged (LoggingStorageAdapter). Dev: MinIO on localhost:9000. */
+    S3_ENDPOINT: optionalString,
+    S3_REGION: z.string().min(1).default('us-east-1'),
+    S3_ACCESS_KEY: optionalString,
+    S3_SECRET_KEY: optionalString,
+    S3_BUCKET: z.string().min(1).default('educational-arena'),
+    /** MinIO needs path-style URLs (`host/bucket/key`). */
+    S3_FORCE_PATH_STYLE: z
+      .enum(['true', 'false'])
+      .default('true')
+      .transform((value) => value === 'true'),
   })
   .superRefine((env, ctx) => {
     if (Boolean(env.SMTP_USER) !== Boolean(env.SMTP_PASS)) {

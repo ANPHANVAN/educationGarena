@@ -14,8 +14,8 @@
 | | |
 |--|--|
 | **Milestone** | **M3 — Bank** (đã cắt 7 slice) |
-| **Slice doing** | [M3.5 — Files MinIO](./slices/M3.5-files-minio.md) (M3.1–M3.4 done 2026-12-22) |
-| **Next** | [M3.6 — Stimulus](./slices/M3.6-stimulus-bundle.md) |
+| **Slice doing** | [M3.6 — Stimulus](./slices/M3.6-stimulus-bundle.md) (M3.1–M3.5 done 2026-12-22) |
+| **Next** | [M3.7 — Tồn kho + seed bank](./slices/M3.7-inventory-seed.md) |
 
 ---
 

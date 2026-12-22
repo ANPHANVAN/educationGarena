@@ -1,10 +1,12 @@
-import type {
-  LifecycleAction,
-  QuestionDetail,
-  QuestionDuplicates,
-  QuestionInput,
+import {
+  IMAGE_UPLOAD_FIELD,
+  type LifecycleAction,
+  type QuestionDetail,
+  type QuestionDuplicates,
+  type QuestionInput,
+  type StoredImage,
 } from '@educational-arena/shared';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, apiUpload } from '@/lib/api';
 
 export function createQuestion(input: QuestionInput): Promise<QuestionDetail> {
   return apiFetch('/bank/questions', { method: 'POST', json: input });
@@ -36,6 +38,12 @@ export function transitionQuestion(
     method: 'POST',
     json: note === undefined ? {} : { note },
   });
+}
+
+export function uploadImage(file: File): Promise<StoredImage> {
+  const formData = new FormData();
+  formData.append(IMAGE_UPLOAD_FIELD, file);
+  return apiUpload('/files/images', formData);
 }
 
 export function findDuplicateQuestions(stem: string, excludeId?: string): Promise<QuestionDuplicates> {

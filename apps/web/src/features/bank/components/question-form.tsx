@@ -7,6 +7,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   QUESTION_ACTIONS,
+  QUESTION_STEM_IMAGES_MAX,
   questionInputSchema,
   type BankLookups,
   type QuestionDetail,
@@ -19,6 +20,7 @@ import { TextareaField } from '@/components/ui/textarea-field';
 import { applyApiFieldErrors } from '@/lib/form-errors';
 import { createQuestion, updateQuestion } from '../api';
 import { createEmptyQuestionValues, toQuestionFormValues } from '../question-form-values';
+import { ImageUploadField } from './image-upload-field';
 import { MathTextareaField } from './math-textarea-field';
 import { QuestionClassificationFields } from './question-classification-fields';
 import { QuestionContentFields } from './question-content-fields';
@@ -73,6 +75,12 @@ export function QuestionForm({ lookups, question }: QuestionFormProps) {
           <h2 className="text-xl">Nội dung</h2>
           <MathTextareaField name="stem" label="Đề bài" rows={4} hint={MATH_HINT} />
           <StemDuplicateWarning questionId={question?.id} />
+          <ImageUploadField
+            name="stemImageIds"
+            label="Ảnh cho đề bài (không bắt buộc)"
+            max={QUESTION_STEM_IMAGES_MAX}
+            initialImages={question?.stemImages ?? []}
+          />
           <QuestionContentFields />
           <MathTextareaField name="solution" label="Lời giải (không bắt buộc)" rows={3} />
           <TextareaField
