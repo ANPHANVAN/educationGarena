@@ -59,6 +59,8 @@ Lệnh này xóa toàn bộ dữ liệu DB đó rồi áp baseline và seed lạ
 
 `MailPort` gắn `SmtpMailAdapter` khi có `SMTP_HOST` (dev: Mailpit, xem mail ở http://localhost:8025); thiếu `SMTP_HOST` thì gắn `ConsoleMailAdapter` (log `to`, `subject`, độ dài body — không log nội dung).
 
+Gửi mail thật qua Gmail (production MVP, xem `docs/architecture/stack.md`): bật xác minh 2 bước cho tài khoản Google, tạo App Password tại https://myaccount.google.com/apppasswords, rồi đặt `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465` (hoặc `587`), `SMTP_USER=<địa chỉ Gmail>`, `SMTP_PASS=<App Password 16 ký tự>`, `MAIL_FROM` dùng chính địa chỉ đó. `SMTP_USER` và `SMTP_PASS` phải có cả hai hoặc bỏ trống cả hai (API từ chối khởi động nếu chỉ có một). Có credential thì cổng khác 465 bắt buộc STARTTLS trước khi gửi AUTH. Log `mail.driver` lúc khởi động có trường `auth` để biết đã bật xác thực hay chưa. Gmail thường giới hạn khoảng 500 thư/ngày.
+
 API chưa gọi MinIO: `StoragePort` gắn `LoggingStorageAdapter` (log thao tác; `presignGet` trả `log-only://…`). Biến `MINIO_*` trong `.env.example` được giữ chỗ cho M3.
 
 ### Tài khoản (dev)
