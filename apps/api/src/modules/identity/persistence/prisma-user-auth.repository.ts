@@ -30,6 +30,7 @@ function toUserAccount(user: UserWithGrants): UserAccount {
     id: user.id,
     email: user.email,
     displayName: user.displayName,
+    organizationId: user.organizationId,
     roleCodes: user.roles.map((userRole) => userRole.role.code),
     permissionCodes: collectPermissionCodes({
       rolePermissionCodes: user.roles.map((userRole) =>

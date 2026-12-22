@@ -6,3 +6,4 @@ export * from './navigation.js';
 export * from './errors.js';
 export * from './settings.js';
 export * from './audit.js';
+export * from './bank/index.js';

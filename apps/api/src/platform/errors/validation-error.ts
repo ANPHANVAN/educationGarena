@@ -18,6 +18,11 @@ export function toValidationError(issues: SchemaIssues): AppError {
     const fieldPath = toFieldPath(issue);
     fieldErrors[fieldPath] ??= issue.message;
   }
+  return toFieldValidationError(fieldErrors);
+}
+
+/** Same 400 body as schema validation, for rules a service checks (e.g. topic belongs to subject). */
+export function toFieldValidationError(fieldErrors: Record<string, string>): AppError {
   const details: ValidationErrorDetails = { fieldErrors };
   return new AppError(ERROR_CODES.VALIDATION, 'Dữ liệu không hợp lệ', 400, details);
 }

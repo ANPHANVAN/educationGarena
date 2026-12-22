@@ -22,6 +22,7 @@ const googleOnlyUser: UserCredentials = {
   id: '00000000-0000-0000-0000-0000000000a1',
   email: 'google@demo.local',
   displayName: 'Google User',
+  organizationId: null,
   roleCodes: ['student'],
   permissionCodes: [],
   passwordHash: null,

@@ -1,11 +1,12 @@
 import { Suspense } from 'react';
 import { PageLoading } from '@/components/page-loading';
-import { ModulePlaceholder } from '@/features/shell/components/module-placeholder';
+import { QuestionListPanel } from '@/features/bank/components/question-list-panel';
+import type { PageSearchParams } from '@/lib/search-params';
 
-export default function BankPage() {
+export default function BankPage({ searchParams }: { searchParams: PageSearchParams }) {
   return (
     <Suspense fallback={<PageLoading />}>
-      <ModulePlaceholder menuKey="bank" />
+      <QuestionListPanel searchParams={searchParams} />
     </Suspense>
   );
 }

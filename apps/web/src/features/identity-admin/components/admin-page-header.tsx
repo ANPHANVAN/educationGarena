@@ -11,7 +11,7 @@ type AdminPageHeaderProps = {
 export function AdminPageHeader({ backHref, backLabel, title, children }: AdminPageHeaderProps) {
   return (
     <header className="flex flex-col gap-2">
-      <BackLink href={backHref} label={backLabel} />
+      <BackLink href={backHref}>{backLabel}</BackLink>
       <h1 className="break-words text-3xl">{title}</h1>
       {children ? <div className="text-ink-muted">{children}</div> : null}
     </header>
