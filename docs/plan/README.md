@@ -14,8 +14,8 @@
 | | |
 |--|--|
 | **Milestone** | **M3 — Bank** (đã cắt 7 slice) |
-| **Slice doing** | [M3.4 — Vòng đời + hàng đợi duyệt](./slices/M3.4-lifecycle-review-queue.md) (M3.1–M3.3 done 2026-12-22) |
-| **Next** | [M3.5 — Files MinIO](./slices/M3.5-files-minio.md) |
+| **Slice doing** | [M3.5 — Files MinIO](./slices/M3.5-files-minio.md) (M3.1–M3.4 done 2026-12-22) |
+| **Next** | [M3.6 — Stimulus](./slices/M3.6-stimulus-bundle.md) |
 
 ---
 

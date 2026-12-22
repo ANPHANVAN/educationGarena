@@ -18,7 +18,7 @@ import { useFieldError } from './use-field-error';
 type QuestionClassificationFieldsProps = {
   lookups: BankLookups;
   /** Set when editing: format is locked, ownership keeps its saved layer. */
-  saved?: { ownershipLayer: OwnershipLayer };
+  saved?: { ownershipLayer: OwnershipLayer; canLeaveSystem: boolean };
 };
 
 const SUPPORTED_FORMATS = new Set<string>(Object.values(ITEM_FORMATS));
@@ -82,7 +82,7 @@ export function QuestionClassificationFields({ lookups, saved }: QuestionClassif
   const ownershipCodes = new Set<string>(lookups.selectableOwnershipLayers.map((layer) => layer.code));
   if (saved) ownershipCodes.add(saved.ownershipLayer);
   const ownershipOptions = lookups.ownershipLayers.filter((layer) => ownershipCodes.has(layer.code));
-  const isSystemLocked = saved?.ownershipLayer === 'system';
+  const isSystemLocked = saved?.ownershipLayer === 'system' && !saved.canLeaveSystem;
 
   const subjectError = useFieldError('subjectId');
   const primaryTopicError = useFieldError('primaryTopicId');

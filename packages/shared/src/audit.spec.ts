@@ -13,5 +13,7 @@ describe('AUDIT_ACTIONS', () => {
     expect(AUDIT_ACTIONS.IDENTITY_IDENTITY_LINK).toBe('identity.identity.link');
     expect(AUDIT_ACTIONS.IDENTITY_ROLE_PERMISSION_GRANT).toBe('identity.role_permission.grant');
     expect(AUDIT_ACTIONS.IDENTITY_ROLE_PERMISSION_REVOKE).toBe('identity.role_permission.revoke');
+    expect(AUDIT_ACTIONS.BANK_QUESTION_SUBMIT_REVIEW).toBe('bank.question.submit_review');
+    expect(AUDIT_ACTIONS.BANK_QUESTION_OWNERSHIP_CHANGE).toBe('bank.question.ownership_change');
   });
 });

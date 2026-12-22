@@ -70,9 +70,51 @@ describe('question edit rights', () => {
     expect(listAllowedActions(question(), teacher)).toEqual([]);
   });
 
-  it('lets the author edit and delete a draft', () => {
+  it('lets the author edit, delete, publish or submit a draft', () => {
     const ownDraft = question({ createdById: teacher.userId });
-    expect(listAllowedActions(ownDraft, teacher)).toEqual(['edit', 'delete']);
+    expect(listAllowedActions(ownDraft, teacher)).toEqual([
+      'edit',
+      'delete',
+      'publish',
+      'submit_review',
+    ]);
+  });
+
+  it('locks content while in review or archived', () => {
+    const inReview = question({
+      createdById: teacher.userId,
+      ownershipLayer: OWNERSHIP_LAYERS.SYSTEM,
+      status: QUESTION_STATUSES.IN_REVIEW,
+    });
+    expect(canEditQuestion(inReview, teacher)).toBe(false);
+    expect(canEditQuestion(inReview, reviewer)).toBe(false);
+    expect(
+      canEditQuestion(
+        question({ createdById: teacher.userId, status: QUESTION_STATUSES.ARCHIVED }),
+        teacher,
+      ),
+    ).toBe(false);
+  });
+
+  it('keeps an approved system question for reviewers; the author edits only a returned draft', () => {
+    const systemApproved = question({
+      createdById: teacher.userId,
+      ownershipLayer: OWNERSHIP_LAYERS.SYSTEM,
+      status: QUESTION_STATUSES.APPROVED,
+    });
+    expect(canEditQuestion(systemApproved, teacher)).toBe(false);
+    expect(canEditQuestion(systemApproved, reviewer)).toBe(true);
+    expect(canEditQuestion({ ...systemApproved, status: QUESTION_STATUSES.DRAFT }, teacher)).toBe(
+      true,
+    );
+  });
+
+  it('lets the author keep editing a personal question after approval', () => {
+    const ownApproved = question({
+      createdById: teacher.userId,
+      status: QUESTION_STATUSES.APPROVED,
+    });
+    expect(listAllowedActions(ownApproved, teacher)).toEqual(['edit', 'submit_review', 'archive']);
   });
 
   it('lets a reviewer edit system questions but not personal ones', () => {

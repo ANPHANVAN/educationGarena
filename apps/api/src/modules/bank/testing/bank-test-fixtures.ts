@@ -1,4 +1,5 @@
 import { ITEM_FORMATS, type QuestionInput } from '@educational-arena/shared';
+import type { AuditEntry, AuditPort } from '#modules/audit/ports/audit.port.js';
 import type { TransactionPort } from '#platform/database/transaction.port.js';
 import type { TaxonomyService } from '#modules/taxonomy/taxonomy.service.js';
 import type { BankActor } from '../bank-actor.js';
@@ -46,6 +47,19 @@ export function fakeTaxonomy(): TaxonomyService {
 }
 
 export const passThroughTx: TransactionPort = { run: (work) => work() };
+
+/** Test helper: AuditPort that keeps every entry for assertions. */
+export function recordingAudit(): { audit: AuditPort; audits: AuditEntry[] } {
+  const audits: AuditEntry[] = [];
+  return {
+    audits,
+    audit: {
+      record: async (entry) => {
+        audits.push(entry);
+      },
+    },
+  };
+}
 
 export function mcqQuestionInput(overrides: Partial<QuestionInput> = {}): QuestionInput {
   return {

@@ -21,6 +21,13 @@ export const APP_MENU = [
     requiredPermission: PERMISSIONS.BANK_READ,
   },
   {
+    key: 'bank-review',
+    label: 'Duyệt câu',
+    description: 'Duyệt câu giáo viên nộp vào kho hệ thống.',
+    href: '/app/bank/review',
+    requiredPermission: PERMISSIONS.BANK_REVIEW,
+  },
+  {
     key: 'exams',
     label: 'Đề thi',
     description: 'Dựng ma trận, sinh đề và khóa đề.',

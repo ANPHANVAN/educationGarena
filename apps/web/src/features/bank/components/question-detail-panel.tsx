@@ -7,6 +7,8 @@ import { buttonClassName } from '@/components/ui/button';
 import { ApiError } from '@/lib/api';
 import { getBankLookups, getQuestion } from '../server-api';
 import { DeleteQuestionButton } from './delete-question-button';
+import { QuestionLifecycleActions } from './question-lifecycle-actions';
+import { QuestionReviewNote } from './question-review-note';
 import { QuestionView } from './question-view';
 
 const NOT_FOUND_CODES = new Set<string>([ERROR_CODES.NOT_FOUND, ERROR_CODES.VALIDATION]);
@@ -39,7 +41,13 @@ export async function QuestionDetailPanel({ params }: { params: Promise<{ id: st
           </Link>
         ) : null}
       </div>
+      <QuestionReviewNote review={question.review} status={question.status} />
       <QuestionView question={question} lookups={lookups} />
+      <QuestionLifecycleActions
+        questionId={question.id}
+        status={question.status}
+        allowedActions={question.allowedActions}
+      />
       {canDelete ? <DeleteQuestionButton questionId={question.id} /> : null}
     </section>
   );

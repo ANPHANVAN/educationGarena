@@ -6,16 +6,19 @@ import { getTx } from '#platform/database/tx-context.js';
 import type {
   PageRequest,
   QuestionDraft,
+  QuestionDuplicateRecord,
   QuestionItemDraft,
   QuestionListFilter,
   QuestionRecord,
   QuestionRepository,
   QuestionSummaryRecord,
+  QuestionTransition,
 } from '../ports/question.repository.js';
 import type { QuestionScope, QuestionScopeClause } from '../questions/question-scope.js';
 
 const questionInclude = {
   createdBy: { select: { displayName: true } },
+  reviewedBy: { select: { displayName: true } },
   topics: { select: { topicId: true, isPrimary: true } },
   grades: { select: { gradeCode: true }, orderBy: { gradeCode: 'asc' } },
   items: {
@@ -90,6 +93,13 @@ function toQuestionRecord(row: QuestionRow): QuestionRecord {
     items: row.items.map(toQuestionItem),
     createdById: row.createdById,
     authorName: row.createdBy.displayName,
+    review: row.reviewedAt
+      ? {
+          reviewerName: row.reviewedBy?.displayName ?? null,
+          reviewedAt: row.reviewedAt,
+          note: row.reviewNote,
+        }
+      : null,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   };
@@ -250,5 +260,73 @@ export class PrismaQuestionRepository implements QuestionRepository {
       where: { id: questionId },
       data: { deletedAt: deletion.deletedAt, deletedById: deletion.deletedById },
     });
+  }
+
+  async applyTransition(questionId: string, transition: QuestionTransition): Promise<void> {
+    await this.db().question.update({
+      where: { id: questionId },
+      data: {
+        status: transition.status,
+        ownershipLayerCode: transition.ownershipLayer,
+        organizationId: transition.organizationId,
+        updatedById: transition.updatedById,
+        ...(transition.review
+          ? {
+              reviewedById: transition.review.reviewedById,
+              reviewedAt: transition.review.reviewedAt,
+              reviewNote: transition.review.note,
+            }
+          : {}),
+      },
+    });
+  }
+
+  async findByStemNormalized(
+    stemNormalized: string,
+    scope: QuestionScope,
+    options: { excludeId?: string; limit: number },
+  ): Promise<QuestionDuplicateRecord[]> {
+    const rows = await this.db().question.findMany({
+      where: {
+        AND: [
+          { deletedAt: null, stemNormalized },
+          options.excludeId ? { id: { not: options.excludeId } } : {},
+          toScopeWhere(scope),
+        ],
+      },
+      select: { id: true, stem: true, status: true, ownershipLayerCode: true },
+      orderBy: [{ updatedAt: 'desc' }, { id: 'asc' }],
+      take: options.limit,
+    });
+    return rows.map((row) => ({
+      id: row.id,
+      stem: row.stem,
+      status: row.status,
+      ownershipLayer: row.ownershipLayerCode as OwnershipLayer,
+    }));
+  }
+
+  async countStemDuplicates(
+    questionIds: readonly string[],
+    scope: QuestionScope,
+  ): Promise<Map<string, number>> {
+    const db = this.db();
+    const targets = await db.question.findMany({
+      where: { id: { in: [...questionIds] } },
+      select: { id: true, stemNormalized: true },
+    });
+    const stems = [...new Set(targets.flatMap((target) => target.stemNormalized ?? []))];
+    const groups = await db.question.groupBy({
+      by: ['stemNormalized'],
+      where: { AND: [{ deletedAt: null, stemNormalized: { in: stems } }, toScopeWhere(scope)] },
+      _count: { _all: true },
+    });
+    const countByStem = new Map(groups.map((group) => [group.stemNormalized, group._count._all]));
+    return new Map(
+      targets.map((target) => [
+        target.id,
+        Math.max((countByStem.get(target.stemNormalized) ?? 0) - 1, 0),
+      ]),
+    );
   }
 }

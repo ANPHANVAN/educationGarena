@@ -61,8 +61,25 @@ export type QuestionRecord = QuestionAccessFacts & {
   yccd: string | null;
   items: QuestionItemDraft[];
   authorName: string;
+  review: { reviewerName: string | null; reviewedAt: Date; note: string | null } | null;
   createdAt: Date;
   updatedAt: Date;
+};
+
+/** A lifecycle move; `review` is set by approve / reject only. */
+export type QuestionTransition = {
+  status: QuestionStatus;
+  ownershipLayer: OwnershipLayer;
+  organizationId: string | null;
+  updatedById: string;
+  review?: { reviewedById: string; reviewedAt: Date; note: string | null };
+};
+
+export type QuestionDuplicateRecord = {
+  id: string;
+  stem: string;
+  status: QuestionStatus;
+  ownershipLayer: OwnershipLayer;
 };
 
 export type QuestionSummaryRecord = QuestionAccessFacts & {
@@ -92,4 +109,13 @@ export interface QuestionRepository {
     page: PageRequest,
   ): Promise<{ items: QuestionSummaryRecord[]; total: number }>;
   softDelete(questionId: string, deletion: { deletedById: string; deletedAt: Date }): Promise<void>;
+  applyTransition(questionId: string, transition: QuestionTransition): Promise<void>;
+  /** Live questions in scope whose `stem_normalized` equals the given one exactly. */
+  findByStemNormalized(
+    stemNormalized: string,
+    scope: QuestionScope,
+    options: { excludeId?: string; limit: number },
+  ): Promise<QuestionDuplicateRecord[]>;
+  /** For each question id: how many other live questions in scope share its normalized stem. */
+  countStemDuplicates(questionIds: readonly string[], scope: QuestionScope): Promise<Map<string, number>>;
 }
