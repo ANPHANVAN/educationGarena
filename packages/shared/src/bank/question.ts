@@ -193,12 +193,65 @@ export type BankLookups = {
 };
 
 /** What the current user may do with a question; the UI shows buttons from this list only. */
+export const LIFECYCLE_ACTIONS = {
+  PUBLISH: 'publish',
+  SUBMIT_REVIEW: 'submit_review',
+  APPROVE: 'approve',
+  REJECT: 'reject',
+  ARCHIVE: 'archive',
+  UNARCHIVE: 'unarchive',
+} as const;
+
+export type LifecycleAction = (typeof LIFECYCLE_ACTIONS)[keyof typeof LIFECYCLE_ACTIONS];
+
 export const QUESTION_ACTIONS = {
   EDIT: 'edit',
   DELETE: 'delete',
+  ...LIFECYCLE_ACTIONS,
 } as const;
 
 export type QuestionAction = (typeof QUESTION_ACTIONS)[keyof typeof QUESTION_ACTIONS];
+
+export const REVIEW_NOTE_MAX_LENGTH = 2000;
+
+export const questionApproveInputSchema = z.strictObject({
+  note: z.string().trim().max(REVIEW_NOTE_MAX_LENGTH).optional(),
+});
+
+export type QuestionApproveInput = z.output<typeof questionApproveInputSchema>;
+
+export const questionRejectInputSchema = z.strictObject({
+  note: z
+    .string({ error: 'Nhập lý do trả lại để tác giả sửa' })
+    .trim()
+    .min(1, 'Nhập lý do trả lại để tác giả sửa')
+    .max(REVIEW_NOTE_MAX_LENGTH),
+});
+
+export type QuestionRejectInput = z.output<typeof questionRejectInputSchema>;
+
+export const questionDuplicatesQuerySchema = z.object({
+  stem: z.string().trim().min(1).max(MATH_TEXT_MAX_LENGTH),
+  excludeId: optionalQueryParam(z.uuid()),
+});
+
+export type QuestionDuplicatesQuery = z.output<typeof questionDuplicatesQuerySchema>;
+
+/** A readable question whose normalized stem equals the one being checked. */
+export type QuestionDuplicate = {
+  id: string;
+  stem: string;
+  status: QuestionStatus;
+  ownershipLayer: OwnershipLayer;
+};
+
+export type QuestionDuplicates = { items: QuestionDuplicate[] };
+
+export const reviewQueueQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+});
+
+export type ReviewQueueQuery = z.output<typeof reviewQueueQuerySchema>;
 
 export type QuestionSummary = {
   id: string;
@@ -234,5 +287,25 @@ export type QuestionDetail = DistributiveOmit<QuestionInput, 'ownershipLayer'> &
   authorName: string;
   createdAt: string;
   updatedAt: string;
+  /** Last review decision; earlier rounds live in the audit log only. */
+  review: QuestionReview | null;
   allowedActions: QuestionAction[];
+};
+
+export type QuestionReview = {
+  reviewerName: string | null;
+  reviewedAt: string;
+  note: string | null;
+};
+
+export type ReviewQueueItem = QuestionSummary & {
+  /** Other readable questions with the same normalized stem. */
+  duplicateCount: number;
+};
+
+export type ReviewQueuePage = {
+  items: ReviewQueueItem[];
+  total: number;
+  page: number;
+  pageSize: number;
 };

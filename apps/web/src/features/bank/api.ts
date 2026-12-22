@@ -1,4 +1,9 @@
-import type { QuestionDetail, QuestionInput } from '@educational-arena/shared';
+import type {
+  LifecycleAction,
+  QuestionDetail,
+  QuestionDuplicates,
+  QuestionInput,
+} from '@educational-arena/shared';
 import { apiFetch } from '@/lib/api';
 
 export function createQuestion(input: QuestionInput): Promise<QuestionDetail> {
@@ -11,4 +16,30 @@ export function updateQuestion(questionId: string, input: QuestionInput): Promis
 
 export async function deleteQuestion(questionId: string): Promise<void> {
   await apiFetch(`/bank/questions/${questionId}`, { method: 'DELETE' });
+}
+
+const TRANSITION_PATHS: Record<LifecycleAction, string> = {
+  publish: 'publish',
+  submit_review: 'submit-review',
+  approve: 'approve',
+  reject: 'reject',
+  archive: 'archive',
+  unarchive: 'unarchive',
+};
+
+export function transitionQuestion(
+  questionId: string,
+  action: LifecycleAction,
+  note?: string,
+): Promise<QuestionDetail> {
+  return apiFetch(`/bank/questions/${questionId}/${TRANSITION_PATHS[action]}`, {
+    method: 'POST',
+    json: note === undefined ? {} : { note },
+  });
+}
+
+export function findDuplicateQuestions(stem: string, excludeId?: string): Promise<QuestionDuplicates> {
+  const search = new URLSearchParams({ stem });
+  if (excludeId) search.set('excludeId', excludeId);
+  return apiFetch(`/bank/questions/duplicates?${search.toString()}`);
 }

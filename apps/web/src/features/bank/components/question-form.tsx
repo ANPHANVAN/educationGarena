@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { FormProvider, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
+  QUESTION_ACTIONS,
   questionInputSchema,
   type BankLookups,
   type QuestionDetail,
@@ -21,6 +22,7 @@ import { createEmptyQuestionValues, toQuestionFormValues } from '../question-for
 import { MathTextareaField } from './math-textarea-field';
 import { QuestionClassificationFields } from './question-classification-fields';
 import { QuestionContentFields } from './question-content-fields';
+import { StemDuplicateWarning } from './stem-duplicate-warning';
 
 type QuestionFormProps = { lookups: BankLookups; question?: QuestionDetail };
 
@@ -56,13 +58,21 @@ export function QuestionForm({ lookups, question }: QuestionFormProps) {
           <h2 className="text-xl">Phân loại</h2>
           <QuestionClassificationFields
             lookups={lookups}
-            saved={question ? { ownershipLayer: question.ownershipLayer } : undefined}
+            saved={
+              question
+                ? {
+                    ownershipLayer: question.ownershipLayer,
+                    canLeaveSystem: question.allowedActions.includes(QUESTION_ACTIONS.SUBMIT_REVIEW),
+                  }
+                : undefined
+            }
           />
         </section>
 
         <section className="flex flex-col gap-4 rounded-lg border border-line bg-surface p-4 sm:p-6">
           <h2 className="text-xl">Nội dung</h2>
           <MathTextareaField name="stem" label="Đề bài" rows={4} hint={MATH_HINT} />
+          <StemDuplicateWarning questionId={question?.id} />
           <QuestionContentFields />
           <MathTextareaField name="solution" label="Lời giải (không bắt buộc)" rows={3} />
           <TextareaField

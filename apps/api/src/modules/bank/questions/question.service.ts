@@ -1,14 +1,19 @@
 import { Inject, Injectable } from '@nestjs/common';
 import {
   AppError,
+  AUDIT_ACTIONS,
   ERROR_CODES,
   OWNERSHIP_LAYERS,
+  QUESTION_STATUSES,
   type OwnershipLayer,
   type QuestionDetail,
+  type QuestionDuplicates,
+  type QuestionDuplicatesQuery,
   type QuestionInput,
   type QuestionListQuery,
   type QuestionPage,
 } from '@educational-arena/shared';
+import { AUDIT_PORT, type AuditPort } from '#modules/audit/ports/audit.port.js';
 import { CLOCK_PORT, type ClockPort } from '#platform/clock/clock.port.js';
 import { TRANSACTION_PORT, type TransactionPort } from '#platform/database/transaction.port.js';
 import { toFieldValidationError } from '#platform/errors/validation-error.js';
@@ -27,10 +32,13 @@ import { normalizeStem } from './stem-normalizer.js';
 
 type FieldErrors = Record<string, string>;
 
+const DUPLICATE_LIMIT = 5;
+
 @Injectable()
 export class QuestionService {
   constructor(
     @Inject(QUESTION_REPOSITORY) private readonly questions: QuestionRepository,
+    @Inject(AUDIT_PORT) private readonly audit: AuditPort,
     @Inject(TRANSACTION_PORT) private readonly tx: TransactionPort,
     @Inject(CLOCK_PORT) private readonly clock: ClockPort,
     private readonly factory: QuestionFactory,
@@ -59,8 +67,18 @@ export class QuestionService {
       }
       const draft = await this.prepareDraft(input, actor, existing);
       await this.questions.replace(questionId, { ...draft, updatedById: actor.userId });
+      await this.auditUpdate(existing, draft, actor);
     });
     return this.getQuestion(questionId, actor);
+  }
+
+  async findDuplicates(query: QuestionDuplicatesQuery, actor: BankActor): Promise<QuestionDuplicates> {
+    const items = await this.questions.findByStemNormalized(
+      normalizeStem(query.stem),
+      questionReadScope(actor),
+      { excludeId: query.excludeId, limit: DUPLICATE_LIMIT },
+    );
+    return { items };
   }
 
   async getQuestion(questionId: string, actor: BankActor): Promise<QuestionDetail> {
@@ -104,7 +122,7 @@ export class QuestionService {
   }
 
   /** 404 when missing or outside the read scope, so existence is never leaked. */
-  private async getReadableQuestion(questionId: string, actor: BankActor): Promise<QuestionRecord> {
+  async getReadableQuestion(questionId: string, actor: BankActor): Promise<QuestionRecord> {
     const question = await this.questions.findById(questionId);
     if (!question || !isInScope(question, questionReadScope(actor))) {
       throw new AppError(ERROR_CODES.NOT_FOUND, 'Không tìm thấy câu hỏi', 404);
@@ -118,6 +136,34 @@ export class QuestionService {
       throw new AppError(ERROR_CODES.AUTH_FORBIDDEN, 'Bạn không có quyền sửa câu này', 403);
     }
     return question;
+  }
+
+  /** Approved content is in use, so its edits are audited; so is any change of layer. */
+  private async auditUpdate(
+    existing: QuestionRecord,
+    draft: QuestionDraft,
+    actor: BankActor,
+  ): Promise<void> {
+    const occurredAt = this.clock.now();
+    const entity = { actorUserId: actor.userId, entityType: 'question', entityId: existing.id };
+    if (existing.status === QUESTION_STATUSES.APPROVED) {
+      await this.audit.record({
+        ...entity,
+        occurredAt,
+        actionCode: AUDIT_ACTIONS.BANK_QUESTION_UPDATE,
+        before: { stem: existing.stem },
+        after: { stem: draft.stem },
+      });
+    }
+    if (existing.ownershipLayer !== draft.ownershipLayer) {
+      await this.audit.record({
+        ...entity,
+        occurredAt,
+        actionCode: AUDIT_ACTIONS.BANK_QUESTION_OWNERSHIP_CHANGE,
+        before: { ownershipLayer: existing.ownershipLayer },
+        after: { ownershipLayer: draft.ownershipLayer },
+      });
+    }
   }
 
   private async prepareDraft(
@@ -206,6 +252,9 @@ export class QuestionService {
       authorName: question.authorName,
       createdAt: question.createdAt.toISOString(),
       updatedAt: question.updatedAt.toISOString(),
+      review: question.review
+        ? { ...question.review, reviewedAt: question.review.reviewedAt.toISOString() }
+        : null,
       allowedActions: listAllowedActions(question, actor),
     };
   }
@@ -219,6 +268,11 @@ function findOwnershipErrors(
   const isUnchanged = existing?.ownershipLayer === ownershipLayer;
   if (ownershipLayer === OWNERSHIP_LAYERS.SYSTEM && !isUnchanged) {
     return { ownershipLayer: 'Câu vào kho hệ thống bằng nút "Nộp vào kho hệ thống"' };
+  }
+  const isReturnedOwnDraft =
+    existing?.status === QUESTION_STATUSES.DRAFT && existing.createdById === actor.userId;
+  if (existing?.ownershipLayer === OWNERSHIP_LAYERS.SYSTEM && !isUnchanged && !isReturnedOwnDraft) {
+    return { ownershipLayer: 'Câu đã thuộc kho hệ thống, chỉ tác giả đổi được khi câu bị trả lại' };
   }
   if (ownershipLayer === OWNERSHIP_LAYERS.CENTER && !isUnchanged && !actor.organizationId) {
     return { ownershipLayer: 'Tài khoản chưa thuộc trung tâm nào' };

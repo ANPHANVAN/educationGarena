@@ -2,10 +2,12 @@ import { QUESTION_STATUSES } from '@educational-arena/shared';
 import type {
   PageRequest,
   QuestionDraft,
+  QuestionDuplicateRecord,
   QuestionListFilter,
   QuestionRecord,
   QuestionRepository,
   QuestionSummaryRecord,
+  QuestionTransition,
 } from '../ports/question.repository.js';
 import { isInScope, type QuestionScope } from '../questions/question-scope.js';
 
@@ -25,6 +27,7 @@ export class InMemoryQuestionRepository implements QuestionRepository {
       status: QUESTION_STATUSES.DRAFT,
       createdById: question.createdById,
       authorName: `Author ${question.createdById}`,
+      review: null,
       createdAt: timestamp,
       updatedAt: timestamp,
       deletedAt: null,
@@ -75,6 +78,55 @@ export class InMemoryQuestionRepository implements QuestionRepository {
   async softDelete(questionId: string, deletion: { deletedAt: Date }): Promise<void> {
     const row = this.rows.get(questionId);
     if (row) row.deletedAt = deletion.deletedAt;
+  }
+
+  async applyTransition(questionId: string, transition: QuestionTransition): Promise<void> {
+    const row = this.rows.get(questionId);
+    if (!row) throw new Error(`Missing question ${questionId}`);
+    this.rows.set(questionId, {
+      ...row,
+      status: transition.status,
+      ownershipLayer: transition.ownershipLayer,
+      organizationId: transition.organizationId,
+      review: transition.review
+        ? {
+            reviewerName: `Reviewer ${transition.review.reviewedById}`,
+            reviewedAt: transition.review.reviewedAt,
+            note: transition.review.note,
+          }
+        : row.review,
+    });
+  }
+
+  async findByStemNormalized(
+    stemNormalized: string,
+    scope: QuestionScope,
+    options: { excludeId?: string; limit: number },
+  ): Promise<QuestionDuplicateRecord[]> {
+    return [...this.rows.values()]
+      .filter(
+        (row) =>
+          !row.deletedAt &&
+          row.id !== options.excludeId &&
+          row.stemNormalized === stemNormalized &&
+          isInScope(row, scope),
+      )
+      .slice(0, options.limit)
+      .map(({ id, stem, status, ownershipLayer }) => ({ id, stem, status, ownershipLayer }));
+  }
+
+  async countStemDuplicates(
+    questionIds: readonly string[],
+    scope: QuestionScope,
+  ): Promise<Map<string, number>> {
+    const live = [...this.rows.values()].filter((row) => !row.deletedAt && isInScope(row, scope));
+    return new Map(
+      questionIds.map((questionId) => {
+        const stem = this.rows.get(questionId)?.stemNormalized;
+        const others = live.filter((row) => row.id !== questionId && row.stemNormalized === stem);
+        return [questionId, others.length];
+      }),
+    );
   }
 
   private toStored(question: QuestionDraft) {

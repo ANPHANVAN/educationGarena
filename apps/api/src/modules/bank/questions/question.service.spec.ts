@@ -8,6 +8,7 @@ import {
   mcqQuestionInput,
   otherTeacherActor,
   passThroughTx,
+  recordingAudit,
   reviewerActor,
   teacherActor,
   trueFalseQuestionInput,
@@ -20,14 +21,16 @@ const now = new Date('2026-12-22T09:00:00.000Z');
 
 function harness() {
   const questions = new InMemoryQuestionRepository();
+  const { audit, audits } = recordingAudit();
   const service = new QuestionService(
     questions,
+    audit,
     passThroughTx,
     new FakeClock(now),
     new QuestionFactory(),
     fakeTaxonomy(),
   );
-  return { questions, service };
+  return { questions, service, audits };
 }
 
 describe('QuestionService', () => {
@@ -43,7 +46,7 @@ describe('QuestionService', () => {
       status: QUESTION_STATUSES.DRAFT,
       ownershipLayer: OWNERSHIP_LAYERS.PERSONAL,
       secondaryTopicIds: [MATH_TOPIC_2_ID],
-      allowedActions: ['edit', 'delete'],
+      allowedActions: ['edit', 'delete', 'publish', 'submit_review'],
     });
     const stored = questions.rows.get(detail.id);
     expect(stored?.topicIds).toEqual([detail.primaryTopicId, MATH_TOPIC_2_ID]);
@@ -85,7 +88,7 @@ describe('QuestionService', () => {
   });
 
   it('answers 403 when a reader may see a question but not edit it', async () => {
-    const { service, questions } = harness();
+    const { service, questions, audits } = harness();
     const { id } = await service.createQuestion(mcqQuestionInput(), teacherActor);
     const stored = questions.rows.get(id)!;
     questions.rows.set(id, { ...stored, ownershipLayer: 'system', status: 'approved' });
@@ -99,7 +102,49 @@ describe('QuestionService', () => {
         mcqQuestionInput({ stem: 'Reviewer sửa', ownershipLayer: 'system' }),
         reviewerActor,
       ),
-    ).resolves.toMatchObject({ stem: 'Reviewer sửa' });
+    ).resolves.toMatchObject({ stem: 'Reviewer sửa', status: 'approved' });
+    expect(audits.map((entry) => entry.actionCode)).toEqual(['bank.question.update']);
+  });
+
+  it('lets the author move a returned system draft back to personal, auditing the layer change', async () => {
+    const { service, questions, audits } = harness();
+    const { id } = await service.createQuestion(mcqQuestionInput(), teacherActor);
+    questions.rows.set(id, { ...questions.rows.get(id)!, ownershipLayer: 'system' });
+
+    await expect(
+      service.updateQuestion(id, mcqQuestionInput({ ownershipLayer: 'personal' }), teacherActor),
+    ).resolves.toMatchObject({ ownershipLayer: 'personal' });
+    expect(audits).toMatchObject([
+      {
+        actionCode: 'bank.question.ownership_change',
+        before: { ownershipLayer: 'system' },
+        after: { ownershipLayer: 'personal' },
+      },
+    ]);
+  });
+
+  it('refuses taking an approved system question out of the system layer', async () => {
+    const { service, questions } = harness();
+    const { id } = await service.createQuestion(mcqQuestionInput(), teacherActor);
+    questions.rows.set(id, { ...questions.rows.get(id)!, ownershipLayer: 'system', status: 'approved' });
+
+    await expect(
+      service.updateQuestion(id, mcqQuestionInput({ ownershipLayer: 'personal' }), reviewerActor),
+    ).rejects.toMatchObject({ details: { fieldErrors: { ownershipLayer: expect.any(String) } } });
+  });
+
+  it('finds readable questions with the same normalized stem, excluding the one being edited', async () => {
+    const { service } = harness();
+    const first = await service.createQuestion(mcqQuestionInput({ stem: 'Tính  đạo hàm' }), teacherActor);
+    const second = await service.createQuestion(mcqQuestionInput({ stem: 'tính đạo HÀM' }), teacherActor);
+    await service.createQuestion(mcqQuestionInput({ stem: 'Tính đạo hàm' }), otherTeacherActor);
+
+    const found = await service.findDuplicates(
+      { stem: 'TÍNH đạo hàm', excludeId: first.id },
+      teacherActor,
+    );
+
+    expect(found.items.map((item) => item.id)).toEqual([second.id]);
   });
 
   it('lists only questions inside the read scope', async () => {
