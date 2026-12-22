@@ -15,6 +15,8 @@ export const PHYSICS_SUBJECT_ID = '00000000-0000-4000-8000-0000000000a2';
 export const MATH_TOPIC_ID = '00000000-0000-4000-8000-0000000000b1';
 export const MATH_TOPIC_2_ID = '00000000-0000-4000-8000-0000000000b2';
 export const PHYSICS_TOPIC_ID = '00000000-0000-4000-8000-0000000000b3';
+/** Child of MATH_TOPIC_ID. */
+export const MATH_CHILD_TOPIC_ID = '00000000-0000-4000-8000-0000000000b4';
 
 export const teacherActor: BankActor = { userId: 'teacher-1', organizationId: null, canReview: false };
 export const otherTeacherActor: BankActor = {
@@ -30,6 +32,14 @@ export function fakeTaxonomy(): TaxonomyService {
     { id: MATH_TOPIC_ID, subjectId: MATH_SUBJECT_ID, parentId: null, code: 'm1', name: 'T1', depth: 1 },
     { id: MATH_TOPIC_2_ID, subjectId: MATH_SUBJECT_ID, parentId: null, code: 'm2', name: 'T2', depth: 1 },
     {
+      id: MATH_CHILD_TOPIC_ID,
+      subjectId: MATH_SUBJECT_ID,
+      parentId: MATH_TOPIC_ID,
+      code: 'm1c',
+      name: 'T1 › C',
+      depth: 2,
+    },
+    {
       id: PHYSICS_TOPIC_ID,
       subjectId: PHYSICS_SUBJECT_ID,
       parentId: null,
@@ -39,7 +49,11 @@ export function fakeTaxonomy(): TaxonomyService {
     },
   ];
   return {
-    listSubjects: async () => [{ id: MATH_SUBJECT_ID }, { id: PHYSICS_SUBJECT_ID }],
+    listSubjects: async () =>
+      [MATH_SUBJECT_ID, PHYSICS_SUBJECT_ID].map((id) => ({
+        id,
+        topics: topics.filter((topic) => topic.subjectId === id),
+      })),
     listTopicsByIds: async (topicIds: readonly string[]) =>
       topics.filter((topic) => topicIds.includes(topic.id)),
     listClassificationLookups: async () => ({

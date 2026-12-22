@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Layers, Plus } from 'lucide-react';
+import { Grid3x3, Layers, Plus } from 'lucide-react';
 import { PERMISSIONS } from '@educational-arena/shared';
 import { BackLink } from '@/components/back-link';
 import { NoAccessNotice } from '@/components/no-access-notice';
@@ -40,6 +40,10 @@ export async function QuestionListPanel({ searchParams }: { searchParams: PageSe
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="text-sm tabular-nums text-ink-muted">{page.total} câu hỏi</p>
           <div className="flex flex-wrap gap-2">
+            <Link href="/app/bank/inventory" className={buttonClassName('secondary')}>
+              <Grid3x3 aria-hidden className="size-4" />
+              Tồn kho
+            </Link>
             <Link href="/app/bank/stimuli" className={buttonClassName('secondary')}>
               <Layers aria-hidden className="size-4" />
               Ngữ liệu chung

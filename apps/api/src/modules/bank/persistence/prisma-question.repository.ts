@@ -14,7 +14,8 @@ import type {
   QuestionSummaryRecord,
   QuestionTransition,
 } from '../ports/question.repository.js';
-import type { QuestionScope, QuestionScopeClause } from '../questions/question-scope.js';
+import type { QuestionScope } from '../questions/question-scope.js';
+import { toScopeWhere } from './question-scope-where.js';
 
 const questionInclude = {
   createdBy: { select: { displayName: true } },
@@ -167,17 +168,6 @@ function toChildCreates(question: QuestionDraft) {
   } satisfies Prisma.QuestionUncheckedUpdateInput;
 }
 
-function toScopeWhere(scope: QuestionScope): Prisma.QuestionWhereInput {
-  return {
-    OR: scope.map((clause: QuestionScopeClause) => ({
-      createdById: clause.createdById,
-      ownershipLayerCode: clause.ownershipLayer,
-      status: clause.status,
-      organizationId: clause.organizationId,
-    })),
-  };
-}
-
 function toFilterWhere(filter: QuestionListFilter): Prisma.QuestionWhereInput {
   return {
     subjectId: filter.subjectId,
@@ -186,7 +176,10 @@ function toFilterWhere(filter: QuestionListFilter): Prisma.QuestionWhereInput {
     ownershipLayerCode: filter.ownershipLayer,
     status: filter.status,
     stimulusId: filter.stimulusId,
-    topics: filter.topicId ? { some: { topicId: filter.topicId } } : undefined,
+    // A parent topic also matches its children, like the inventory rollup (taxonomy depth ≤ 2).
+    topics: filter.topicId
+      ? { some: { OR: [{ topicId: filter.topicId }, { topic: { parentId: filter.topicId } }] } }
+      : undefined,
   };
 }
 

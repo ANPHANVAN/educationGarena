@@ -1,6 +1,6 @@
 # M4 — Exam pipeline (dọc)
 
-> **Status:** todo · **Blocked by:** M3 đủ câu seed demo  
+> **Status:** todo · M3 done 2026-12-22 (seed 43 câu demo, `InventoryService.countByCells`)  
 > BA: `03`, `09`, `13` §3.3 + §7 #1–8 · ADR-03
 
 ---

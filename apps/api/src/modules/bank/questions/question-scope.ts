@@ -38,6 +38,26 @@ export function questionReadScope(actor: BankActor): QuestionScope {
   return clauses;
 }
 
+/**
+ * Questions an exam may draw from: approved and readable (own, system, or the actor's center).
+ * Callers also exclude the `secret` layer, which a personal author could otherwise reach.
+ */
+export function inventoryScope(actor: BankActor): QuestionScope {
+  const approved = QUESTION_STATUSES.APPROVED;
+  const clauses: QuestionScopeClause[] = [
+    { createdById: actor.userId, status: approved },
+    { ownershipLayer: OWNERSHIP_LAYERS.SYSTEM, status: approved },
+  ];
+  if (actor.organizationId) {
+    clauses.push({
+      ownershipLayer: OWNERSHIP_LAYERS.CENTER,
+      organizationId: actor.organizationId,
+      status: approved,
+    });
+  }
+  return clauses;
+}
+
 function matchesClause(question: QuestionAccessFacts, clause: QuestionScopeClause): boolean {
   return (
     (clause.createdById === undefined || clause.createdById === question.createdById) &&

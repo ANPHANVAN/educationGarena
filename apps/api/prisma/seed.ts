@@ -325,7 +325,7 @@ async function main() {
   const passwordHash = await argon2.hash('password123');
   const teacherId = await seedDemoUser('teacher@demo.local', 'GV Demo', ROLE_CODES.TEACHER, passwordHash);
   await seedDemoUser('admin@demo.local', 'Admin Demo', ROLE_CODES.ADMIN, passwordHash);
-  await seedDemoUser('reviewer@demo.local', 'Người duyệt Demo', ROLE_CODES.CONTENT_ADMIN, passwordHash);
+  const reviewerId = await seedDemoUser('reviewer@demo.local', 'Người duyệt Demo', ROLE_CODES.CONTENT_ADMIN, passwordHash);
 
   const math = await prisma.subject.upsert({
     where: { code: 'MATH' },
@@ -335,10 +335,14 @@ async function main() {
 
   await seedMathTopics(math.id);
   await seedTnMathFrame(math.id);
-  await seedDemoBank(prisma, { subjectId: math.id, authorId: teacherId });
+  const demoQuestionCount = await seedDemoBank(prisma, {
+    subjectId: math.id,
+    authorId: teacherId,
+    reviewerId,
+  });
 
   console.log(
-    'Seed OK: teacher@demo.local + admin@demo.local + reviewer@demo.local / password123, MATH topics, TN_THPT_TOAN_2025, plan free, demo bank',
+    `Seed OK: teacher@demo.local + admin@demo.local + reviewer@demo.local / password123, MATH topics, TN_THPT_TOAN_2025, plan free, ${demoQuestionCount} demo questions`,
   );
 }
 
