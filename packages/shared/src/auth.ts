@@ -51,6 +51,8 @@ export const sessionUserSchema = z.object({
   id: z.uuid(),
   email: z.email(),
   displayName: z.string(),
+  /** Center the user belongs to; drives `center` ownership in the bank. */
+  organizationId: z.uuid().nullable(),
   roles: z.array(z.string()),
   permissions: z.array(z.string()),
 });

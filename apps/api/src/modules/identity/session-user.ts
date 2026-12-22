@@ -16,6 +16,7 @@ export function toSessionUser(account: UserAccount): SessionUser {
     id: account.id,
     email: account.email,
     displayName: account.displayName,
+    organizationId: account.organizationId,
     roles: account.roleCodes,
     permissions: account.permissionCodes,
   };

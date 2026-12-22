@@ -1,0 +1,66 @@
+import Link from 'next/link';
+import { Plus } from 'lucide-react';
+import { PERMISSIONS } from '@educational-arena/shared';
+import { BackLink } from '@/components/back-link';
+import { NoAccessNotice } from '@/components/no-access-notice';
+import { buttonClassName } from '@/components/ui/button';
+import { requireCurrentUser } from '@/features/auth/session';
+import type { PageSearchParams } from '@/lib/search-params';
+import { toQuestionListQuery } from '../question-query';
+import { getBankLookups, listQuestions } from '../server-api';
+import { QuestionFilters } from './question-filters';
+import { QuestionList } from './question-list';
+import { QuestionPagination } from './question-pagination';
+
+export async function QuestionListPanel({ searchParams }: { searchParams: PageSearchParams }) {
+  const user = await requireCurrentUser();
+  const header = (
+    <>
+      <BackLink href="/app">Về trang chính</BackLink>
+      <h1 className="text-3xl">Ngân hàng câu hỏi</h1>
+    </>
+  );
+  if (!user.permissions.includes(PERMISSIONS.BANK_READ)) {
+    return (
+      <section className="flex flex-col gap-4">
+        {header}
+        <NoAccessNotice />
+      </section>
+    );
+  }
+
+  const query = toQuestionListQuery(await searchParams);
+  const [lookups, page] = await Promise.all([getBankLookups(), listQuestions(query)]);
+  const canWrite = user.permissions.includes(PERMISSIONS.BANK_WRITE);
+
+  return (
+    <section className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
+        {header}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="text-sm tabular-nums text-ink-muted">{page.total} câu hỏi</p>
+          {canWrite ? (
+            <Link href="/app/bank/new" className={buttonClassName('primary')}>
+              <Plus aria-hidden className="size-4" />
+              Tạo câu hỏi
+            </Link>
+          ) : null}
+        </div>
+      </div>
+      <QuestionFilters lookups={lookups} query={query} />
+      {page.items.length === 0 ? (
+        <div className="rounded-lg border border-line bg-surface p-6">
+          <h2 className="text-lg font-semibold">Chưa có câu hỏi nào khớp bộ lọc</h2>
+          <p className="mt-2 max-w-prose text-ink-muted">
+            {canWrite
+              ? 'Đổi bộ lọc, hoặc tạo câu hỏi đầu tiên cho chủ đề này.'
+              : 'Đổi bộ lọc để xem câu hỏi khác.'}
+          </p>
+        </div>
+      ) : (
+        <QuestionList questions={page.items} lookups={lookups} />
+      )}
+      <QuestionPagination page={page} query={query} />
+    </section>
+  );
+}

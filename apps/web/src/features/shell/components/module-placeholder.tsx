@@ -11,7 +11,7 @@ export async function ModulePlaceholder({ menuKey }: { menuKey: AppMenuKey }) {
 
   return (
     <section className="flex flex-col gap-4">
-      <BackLink href="/app" label="Về trang chính" />
+      <BackLink href="/app">Về trang chính</BackLink>
       <h1 className="text-3xl">{item.label}</h1>
       <p className="max-w-prose text-ink-muted">
         {isAllowed

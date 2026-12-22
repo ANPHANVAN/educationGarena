@@ -1,0 +1,71 @@
+import { ITEM_FORMATS, type QuestionInput } from '@educational-arena/shared';
+import type { TransactionPort } from '#platform/database/transaction.port.js';
+import type { TaxonomyService } from '#modules/taxonomy/taxonomy.service.js';
+import type { BankActor } from '../bank-actor.js';
+
+export const MATH_SUBJECT_ID = '00000000-0000-4000-8000-0000000000a1';
+export const PHYSICS_SUBJECT_ID = '00000000-0000-4000-8000-0000000000a2';
+export const MATH_TOPIC_ID = '00000000-0000-4000-8000-0000000000b1';
+export const MATH_TOPIC_2_ID = '00000000-0000-4000-8000-0000000000b2';
+export const PHYSICS_TOPIC_ID = '00000000-0000-4000-8000-0000000000b3';
+
+export const teacherActor: BankActor = { userId: 'teacher-1', organizationId: null, canReview: false };
+export const otherTeacherActor: BankActor = {
+  userId: 'teacher-2',
+  organizationId: null,
+  canReview: false,
+};
+export const reviewerActor: BankActor = { userId: 'reviewer-1', organizationId: null, canReview: true };
+
+/** Test helper: the slice of TaxonomyService the bank reads, backed by fixed fixtures. */
+export function fakeTaxonomy(): TaxonomyService {
+  const topics = [
+    { id: MATH_TOPIC_ID, subjectId: MATH_SUBJECT_ID, parentId: null, code: 'm1', name: 'T1', depth: 1 },
+    { id: MATH_TOPIC_2_ID, subjectId: MATH_SUBJECT_ID, parentId: null, code: 'm2', name: 'T2', depth: 1 },
+    {
+      id: PHYSICS_TOPIC_ID,
+      subjectId: PHYSICS_SUBJECT_ID,
+      parentId: null,
+      code: 'p1',
+      name: 'P1',
+      depth: 1,
+    },
+  ];
+  return {
+    listSubjects: async () => [],
+    listTopicsByIds: async (topicIds: readonly string[]) =>
+      topics.filter((topic) => topicIds.includes(topic.id)),
+    listClassificationLookups: async () => ({
+      itemFormats: Object.values(ITEM_FORMATS).map((code) => ({ code, name: code })),
+      cognitiveLevels: ['NB', 'TH', 'VD', 'VDC'].map((code) => ({ code, name: code })),
+      gradeLevels: ['10', '11', '12'].map((code) => ({ code, name: code })),
+      ownershipLayers: [],
+      competencies: [{ code: 'TD', name: 'TD' }],
+    }),
+  } as unknown as TaxonomyService;
+}
+
+export const passThroughTx: TransactionPort = { run: (work) => work() };
+
+export function mcqQuestionInput(overrides: Partial<QuestionInput> = {}): QuestionInput {
+  return {
+    itemFormat: ITEM_FORMATS.MCQ_SINGLE,
+    subjectId: MATH_SUBJECT_ID,
+    primaryTopicId: MATH_TOPIC_ID,
+    secondaryTopicIds: [],
+    gradeCodes: ['12'],
+    cognitiveLevel: 'NB',
+    ownershipLayer: 'personal',
+    competencyCode: null,
+    stem: 'Đạo hàm của $y = x^2$ là',
+    solution: null,
+    yccd: null,
+    choices: [
+      { label: 'A', content: '$2x$', isCorrect: true },
+      { label: 'B', content: '$x$', isCorrect: false },
+      { label: 'C', content: '$x^2$', isCorrect: false },
+      { label: 'D', content: '$2$', isCorrect: false },
+    ],
+    ...overrides,
+  } as QuestionInput;
+}

@@ -13,6 +13,7 @@ const teacher: SessionUser = {
   id: '00000000-0000-0000-0000-000000000001',
   email: 'a@b.c',
   displayName: 'A',
+  organizationId: null,
   roles: ['teacher'],
   permissions: ['bank.read'],
 };

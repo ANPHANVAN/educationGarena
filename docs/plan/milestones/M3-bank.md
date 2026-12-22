@@ -1,6 +1,6 @@
 # M3 — Bank (dọc)
 
-> **Status:** todo · slice đã cắt 2026-12-22 (M1 Approved · M2 done)  
+> **Status:** doing · slice đã cắt 2026-12-22 (M1 Approved · M2 done)  
 > BA: `05`, `13` §3.2 · freeze ownership/review
 
 ---
@@ -23,7 +23,7 @@ CRUD câu hỏi đa format + stimulus + tồn kho — mỗi slice **UI + applica
 ## Done khi
 
 - [ ] 3 format tạo/sửa/list trên UI với `subject_id`  
-- [ ] LaTeX render (KaTeX) trên stem/đáp án  
+- [x] LaTeX render (KaTeX) trên stem/đáp án  
 - [ ] Ownership field; nộp system → review stub  
 - [ ] Tồn kho đọc được phục vụ M4  
 - [ ] Ít nhất 1 stimulus demo  
@@ -38,7 +38,7 @@ CRUD câu hỏi đa format + stimulus + tồn kho — mỗi slice **UI + applica
 
 | Slice | Việc | Status |
 |-------|------|--------|
-| [M3.1](../slices/M3.1-bank-core-mcq.md) | Bank nền: aggregate `Question` + Factory + MCQ dọc (list/form/xem/sửa) + KaTeX + phạm vi đọc/sửa | todo |
+| [M3.1](../slices/M3.1-bank-core-mcq.md) | Bank nền: aggregate `Question` + Factory + MCQ dọc (list/form/xem/sửa) + KaTeX + phạm vi đọc/sửa | done |
 | [M3.2](../slices/M3.2-true-false-group.md) | Đ/S 4 ý, level trên câu | todo |
 | [M3.3](../slices/M3.3-short-answer.md) | Trả lời ngắn: accepted answers + alias + normalize (shared, có test) | todo |
 | [M3.4](../slices/M3.4-lifecycle-review-queue.md) | Vòng đời câu + nộp system → hàng đợi duyệt + audit + cảnh báo trùng stem | todo |
