@@ -1,5 +1,6 @@
 import {
   IMAGE_UPLOAD_FIELD,
+  PAGE_SIZE_MAX,
   type LifecycleAction,
   type QuestionDetail,
   type QuestionDuplicates,
@@ -55,8 +56,10 @@ export function findDuplicateQuestions(stem: string, excludeId?: string): Promis
   return apiFetch(`/bank/questions/duplicates?${search.toString()}`);
 }
 
+/** The picker shows one page only, so it asks for the largest one. */
 export function listStimuli(subjectId: string): Promise<StimulusPage> {
-  return apiFetch(`/bank/stimuli?${new URLSearchParams({ subjectId })}`);
+  const search = new URLSearchParams({ subjectId, pageSize: String(PAGE_SIZE_MAX) });
+  return apiFetch(`/bank/stimuli?${search}`);
 }
 
 export function getStimulus(stimulusId: string): Promise<StimulusDetail> {

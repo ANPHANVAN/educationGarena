@@ -2,18 +2,21 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import {
   adminUserListQuerySchema,
+  PAGE_SIZE_DEFAULT,
   PERMISSIONS,
   USER_STATUSES,
   type AdminRole,
   type AdminUserListQuery,
   type AdminUserSummary,
+  type PageQuery,
 } from '@educational-arena/shared';
 import { AccessDenied } from '@/components/access-denied';
+import { Pagination } from '@/components/pagination';
 import { buttonClassName } from '@/components/ui/button';
 import { requireCurrentUser } from '@/features/auth/session';
-import { firstSearchParam, type PageSearchParams } from '@/lib/search-params';
+import { firstSearchParam, toSearchSuffix, type PageSearchParams } from '@/lib/search-params';
 import { toRoleNameByCode } from '../labels';
-import { listAdminRoles, listAdminUsers } from '../queries';
+import { listAdminRoles, listAdminUsers, toAdminUserSearchParams } from '../queries';
 import { AdminPageHeader } from './admin-page-header';
 import { RoleTags } from './role-tags';
 
@@ -23,15 +26,15 @@ async function parseUserListQuery(searchParams: PageSearchParams): Promise<Admin
     q: firstSearchParam(params.q),
     roleCode: firstSearchParam(params.roleCode),
     page: firstSearchParam(params.page),
+    pageSize: firstSearchParam(params.pageSize),
   });
-  return parsed.success ? parsed.data : { q: undefined, roleCode: undefined, page: 1 };
+  return parsed.success
+    ? parsed.data
+    : { q: undefined, roleCode: undefined, page: 1, pageSize: PAGE_SIZE_DEFAULT };
 }
 
-function toPageHref(query: AdminUserListQuery, page: number): string {
-  const params = new URLSearchParams({ page: String(page) });
-  if (query.q) params.set('q', query.q);
-  if (query.roleCode) params.set('roleCode', query.roleCode);
-  return `/system/users?${params.toString()}`;
+function toPageHref(query: AdminUserListQuery, target: PageQuery): string {
+  return `/system/users${toSearchSuffix(toAdminUserSearchParams({ ...query, ...target }))}`;
 }
 
 function UserFilterForm({ query, roles }: { query: AdminUserListQuery; roles: AdminRole[] }) {
@@ -72,6 +75,9 @@ function UserFilterForm({ query, roles }: { query: AdminUserListQuery; roles: Ad
           ))}
         </select>
       </div>
+      {query.pageSize !== PAGE_SIZE_DEFAULT ? (
+        <input type="hidden" name="pageSize" value={query.pageSize} />
+      ) : null}
       <button type="submit" className={buttonClassName('primary')}>
         Lọc người dùng
       </button>
@@ -109,7 +115,6 @@ export async function UserListPanel({ searchParams }: { searchParams: PageSearch
   const query = await parseUserListQuery(searchParams);
   const [userPage, roles] = await Promise.all([listAdminUsers(query), listAdminRoles()]);
   const roleNameByCode = toRoleNameByCode(roles);
-  const pageCount = Math.max(1, Math.ceil(userPage.total / userPage.pageSize));
 
   return (
     <section className="flex flex-col gap-6">
@@ -135,27 +140,12 @@ export async function UserListPanel({ searchParams }: { searchParams: PageSearch
         </ul>
       )}
 
-      {pageCount > 1 ? (
-        <nav aria-label="Phân trang" className="flex items-center justify-between gap-4">
-          {userPage.page > 1 ? (
-            <Link href={toPageHref(query, userPage.page - 1)} className={buttonClassName('secondary')}>
-              Trang trước
-            </Link>
-          ) : (
-            <span />
-          )}
-          <span className="text-sm text-ink-muted tabular-nums">
-            Trang {userPage.page} / {pageCount}
-          </span>
-          {userPage.page < pageCount ? (
-            <Link href={toPageHref(query, userPage.page + 1)} className={buttonClassName('secondary')}>
-              Trang sau
-            </Link>
-          ) : (
-            <span />
-          )}
-        </nav>
-      ) : null}
+      <Pagination
+        page={userPage.page}
+        pageSize={userPage.pageSize}
+        total={userPage.total}
+        hrefFor={(target) => toPageHref(query, target)}
+      />
     </section>
   );
 }

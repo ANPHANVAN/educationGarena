@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { displayNameSchema } from './auth.js';
+import { pageQueryShape } from './pagination.js';
 import { PERMISSIONS, ROLE_CODES } from './permissions.js';
 
 export const roleCodeSchema = z.enum(Object.values(ROLE_CODES), { error: 'Role không hợp lệ' });
@@ -16,8 +17,6 @@ export type GrantPermissionBody = z.infer<typeof grantPermissionSchema>;
 export const updateProfileSchema = z.object({ displayName: displayNameSchema });
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
 
-export const ADMIN_USER_PAGE_SIZE = 20;
-
 const optionalTextSchema = z
   .string()
   .trim()
@@ -28,7 +27,7 @@ const optionalTextSchema = z
 export const adminUserListQuerySchema = z.object({
   q: optionalTextSchema,
   roleCode: optionalTextSchema,
-  page: z.coerce.number().int().min(1).max(10_000).default(1),
+  ...pageQueryShape,
 });
 export type AdminUserListQuery = z.infer<typeof adminUserListQuerySchema>;
 

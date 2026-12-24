@@ -1,6 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
 import {
-  ADMIN_USER_PAGE_SIZE,
   AppError,
   ERROR_CODES,
   type AdminPermission,
@@ -24,10 +23,10 @@ export class AccessDirectoryService {
     const { items, total } = await this.directory.listUsers({
       search: query.q,
       roleCode: query.roleCode,
-      skip: (query.page - 1) * ADMIN_USER_PAGE_SIZE,
-      take: ADMIN_USER_PAGE_SIZE,
+      skip: (query.page - 1) * query.pageSize,
+      take: query.pageSize,
     });
-    return { items, page: query.page, pageSize: ADMIN_USER_PAGE_SIZE, total };
+    return { items, page: query.page, pageSize: query.pageSize, total };
   }
 
   async getUser(userId: string): Promise<AdminUserDetail> {

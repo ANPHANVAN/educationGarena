@@ -1,5 +1,9 @@
 import Link from 'next/link';
-import type { BankLookups, QuestionListQuery } from '@educational-arena/shared';
+import {
+  PAGE_SIZE_DEFAULT,
+  type BankLookups,
+  type QuestionListQuery,
+} from '@educational-arena/shared';
 import { Button } from '@/components/ui/button';
 import { SelectField } from '@/components/ui/select-field';
 import { QUESTION_STATUS_LABELS } from '../labels';
@@ -72,6 +76,9 @@ export function QuestionFilters({ lookups, query }: QuestionFiltersProps) {
       </SelectField>
       {query.stimulusId ? (
         <input type="hidden" name="stimulusId" value={query.stimulusId} />
+      ) : null}
+      {query.pageSize !== PAGE_SIZE_DEFAULT ? (
+        <input type="hidden" name="pageSize" value={query.pageSize} />
       ) : null}
       <div className="flex items-end gap-2 sm:col-span-2">
         <Button type="submit" variant="secondary">

@@ -5,7 +5,6 @@ import {
   ERROR_CODES,
   LIFECYCLE_ACTIONS,
   OWNERSHIP_LAYERS,
-  QUESTION_PAGE_SIZE_DEFAULT,
   QUESTION_STATUSES,
   type AuditActionCode,
   type LifecycleAction,
@@ -131,7 +130,7 @@ export class QuestionLifecycleService {
         ownershipLayer: OWNERSHIP_LAYERS.SYSTEM,
         status: QUESTION_STATUSES.IN_REVIEW,
         page: query.page,
-        pageSize: QUESTION_PAGE_SIZE_DEFAULT,
+        pageSize: query.pageSize,
       },
       actor,
     );

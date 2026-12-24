@@ -170,7 +170,7 @@ describe('StimulusService', () => {
       details: { fieldErrors: { stimulusId: expect.any(String) } },
     });
     expect(
-      (await stimulusService.listStimuli({ page: 1 }, otherTeacherActor)).total,
+      (await stimulusService.listStimuli({ page: 1, pageSize: 20 }, otherTeacherActor)).total,
     ).toBe(0);
 
     await questions.applyTransition(question.id, {
@@ -187,7 +187,7 @@ describe('StimulusService', () => {
       allowedActions: [],
     });
     expect(
-      (await stimulusService.listStimuli({ page: 1 }, otherTeacherActor)).total,
+      (await stimulusService.listStimuli({ page: 1, pageSize: 20 }, otherTeacherActor)).total,
     ).toBe(1);
     await expect(
       stimulusService.updateStimulus(

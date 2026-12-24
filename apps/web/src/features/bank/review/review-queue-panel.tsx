@@ -1,12 +1,17 @@
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, Copy } from 'lucide-react';
-import { PERMISSIONS, reviewQueueQuerySchema } from '@educational-arena/shared';
+import { Copy } from 'lucide-react';
+import { PERMISSIONS } from '@educational-arena/shared';
 import { BackLink } from '@/components/back-link';
 import { MathText } from '@/components/math-text';
 import { NoAccessNotice } from '@/components/no-access-notice';
-import { buttonClassName } from '@/components/ui/button';
+import { Pagination } from '@/components/pagination';
 import { requireCurrentUser } from '@/features/auth/session';
-import type { PageSearchParams } from '@/lib/search-params';
+import {
+  toPageQuery,
+  toPageSearchParams,
+  toSearchSuffix,
+  type PageSearchParams,
+} from '@/lib/search-params';
 import { findLookupName } from '../labels';
 import { getBankLookups, listReviewQueue } from '../server-api';
 import { QuestionTag } from '../components/question-tag';
@@ -28,13 +33,8 @@ export async function ReviewQueuePanel({ searchParams }: { searchParams: PageSea
     );
   }
 
-  const rawPage = (await searchParams).page;
-  const parsed = reviewQueueQuerySchema.safeParse({
-    page: Array.isArray(rawPage) ? rawPage[0] : rawPage,
-  });
-  const pageNumber = parsed.success ? parsed.data.page : 1;
-  const [lookups, page] = await Promise.all([getBankLookups(), listReviewQueue(pageNumber)]);
-  const pageCount = Math.max(1, Math.ceil(page.total / page.pageSize));
+  const query = toPageQuery(await searchParams);
+  const [lookups, page] = await Promise.all([getBankLookups(), listReviewQueue(query)]);
 
   return (
     <section className="flex flex-col gap-6">
@@ -81,35 +81,12 @@ export async function ReviewQueuePanel({ searchParams }: { searchParams: PageSea
           ))}
         </ul>
       )}
-      {pageCount > 1 ? (
-        <nav aria-label="Phân trang" className="flex items-center justify-between gap-4">
-          {page.page > 1 ? (
-            <Link
-              href={`/app/bank/review?page=${page.page - 1}`}
-              className={buttonClassName('secondary')}
-            >
-              <ChevronLeft aria-hidden className="size-4" />
-              Trang trước
-            </Link>
-          ) : (
-            <span />
-          )}
-          <span className="text-sm tabular-nums text-ink-muted">
-            Trang {page.page} / {pageCount}
-          </span>
-          {page.page < pageCount ? (
-            <Link
-              href={`/app/bank/review?page=${page.page + 1}`}
-              className={buttonClassName('secondary')}
-            >
-              Trang sau
-              <ChevronRight aria-hidden className="size-4" />
-            </Link>
-          ) : (
-            <span />
-          )}
-        </nav>
-      ) : null}
+      <Pagination
+        page={page.page}
+        pageSize={page.pageSize}
+        total={page.total}
+        hrefFor={(target) => `/app/bank/review${toSearchSuffix(toPageSearchParams(target))}`}
+      />
     </section>
   );
 }

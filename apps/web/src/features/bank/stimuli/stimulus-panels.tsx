@@ -11,9 +11,16 @@ import {
 import { BackLink } from '@/components/back-link';
 import { MathText } from '@/components/math-text';
 import { NoAccessNotice } from '@/components/no-access-notice';
+import { Pagination } from '@/components/pagination';
 import { buttonClassName } from '@/components/ui/button';
 import { requireCurrentUser } from '@/features/auth/session';
 import { ApiError } from '@/lib/api';
+import {
+  toPageQuery,
+  toPageSearchParams,
+  toSearchSuffix,
+  type PageSearchParams,
+} from '@/lib/search-params';
 import { QuestionTag } from '../components/question-tag';
 import { BUNDLE_POLICY_LABELS } from '../labels';
 import { getBankLookups, getStimulus, listStimuli } from '../server-api';
@@ -41,7 +48,7 @@ function AccessGate({ header }: { header: ReactNode }) {
   );
 }
 
-export async function StimulusListPanel() {
+export async function StimulusListPanel({ searchParams }: { searchParams: PageSearchParams }) {
   const user = await requireCurrentUser();
   const header = (
     <>
@@ -51,7 +58,8 @@ export async function StimulusListPanel() {
   );
   if (!user.permissions.includes(PERMISSIONS.BANK_READ)) return <AccessGate header={header} />;
 
-  const [lookups, page] = await Promise.all([getBankLookups(), listStimuli(1)]);
+  const query = toPageQuery(await searchParams);
+  const [lookups, page] = await Promise.all([getBankLookups(), listStimuli(query)]);
   const canWrite = user.permissions.includes(PERMISSIONS.BANK_WRITE);
   const subjectName = (subjectId: string) =>
     lookups.subjects.find((subject) => subject.id === subjectId)?.name ?? '';
@@ -105,6 +113,12 @@ export async function StimulusListPanel() {
           ))}
         </ul>
       )}
+      <Pagination
+        page={page.page}
+        pageSize={page.pageSize}
+        total={page.total}
+        hrefFor={(target) => `/app/bank/stimuli${toSearchSuffix(toPageSearchParams(target))}`}
+      />
     </section>
   );
 }
