@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Be_Vietnam_Pro, JetBrains_Mono, Noto_Serif } from 'next/font/google';
+import 'katex/dist/katex.min.css';
 import './globals.css';
 
 const beVietnamPro = Be_Vietnam_Pro({

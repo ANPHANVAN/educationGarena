@@ -18,4 +18,6 @@ export type SubjectWithTopics = {
 
 export interface TopicRepository {
   listSubjectsWithTopics(): Promise<SubjectWithTopics[]>;
+  /** Unknown ids are simply missing from the result. */
+  listTopicsByIds(topicIds: readonly string[]): Promise<TopicNode[]>;
 }

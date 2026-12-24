@@ -13,9 +13,9 @@
 
 | | |
 |--|--|
-| **Milestone** | **M3 — Bank** (đã cắt 7 slice) |
-| **Slice doing** | — (M2 done 2026-12-22, gồm M2.5 UI phân quyền + Hub Master data; còn E2E Google OAuth và Gmail SMTP thật khi có credential) |
-| **Next** | [M3.1 — Bank nền + MCQ + KaTeX](./slices/M3.1-bank-core-mcq.md) (quyết định M3 đã chốt 2026-12-22) |
+| **Milestone** | **M3 — Bank** done 2026-12-22 (7/7 slice) |
+| **Slice doing** | — (chờ cắt slice M4) |
+| **Next** | [M4 — Exam pipeline](./milestones/M4-exam-pipeline.md): cắt slice; đọc tồn kho qua `InventoryService.countByCells` |
 
 ---
 
@@ -26,7 +26,7 @@
 | **M0** | Platform & architecture kernel (Nest-flat + DIP, DX, module mẫu Taxonomy) | **done** | [M0](./milestones/M0-platform-kernel.md) |
 | **M1** | Schema v2 đủ P0 + stub mở rộng; **AuditPort implement**; human gate | **done** (Approved 2026-12-18) | [M1](./milestones/M1-schema-v2.md) |
 | **M2** | Identity shell dọc: Auth (+ Google OAuth, magic link)/Legal/Home/RBAC + UI phân quyền admin trên schema v2 | **done** | [M2](./milestones/M2-identity-shell.md) |
-| **M3** | Bank dọc: formats → stimulus → inventory | todo | [M3](./milestones/M3-bank.md) |
+| **M3** | Bank dọc: formats → stimulus → inventory | **done** | [M3](./milestones/M3-bank.md) |
 | **M4** | Exam pipeline: fixed + matrix → spec → validate → lock | todo | [M4](./milestones/M4-exam-pipeline.md) |
 | **M5** | Delivery + CBT + Result (+ lớp/kỳ mỏng) | todo | [M5](./milestones/M5-delivery-cbt.md) |
 | **M6** | Harden + P1 theo `06` (sau khi khép demo P0) | later | — |

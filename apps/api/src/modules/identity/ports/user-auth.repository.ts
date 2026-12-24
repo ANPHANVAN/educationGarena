@@ -7,6 +7,7 @@ export type UserAccount = {
   id: string;
   email: string;
   displayName: string;
+  organizationId: string | null;
   roleCodes: string[];
   permissionCodes: string[];
 };

@@ -19,6 +19,7 @@ const newStudent: UserAccount = {
   id: '00000000-0000-0000-0000-000000000002',
   email: 'student@demo.local',
   displayName: 'HS Demo',
+  organizationId: null,
   roleCodes: ['student'],
   permissionCodes: ['bank.read'],
 };
@@ -36,6 +37,7 @@ beforeAll(async () => {
     id: '00000000-0000-0000-0000-000000000001',
     email: 'teacher@demo.local',
     displayName: 'GV Demo',
+    organizationId: null,
     passwordHash: await argon2.hash('password123'),
     roleCodes: ['teacher'],
     permissionCodes: ['bank.read', 'exam.create'],
@@ -100,6 +102,7 @@ describe('AuthService.login', () => {
         id: teacher.id,
         email: teacher.email,
         displayName: 'GV Demo',
+        organizationId: null,
         roles: ['teacher'],
         permissions: ['bank.read', 'exam.create'],
       },

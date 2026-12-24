@@ -5,7 +5,9 @@ import {
   PERMISSIONS,
   ROLE_CODES,
   type PermissionCode,
+  type RoleCode,
 } from '@educational-arena/shared';
+import { seedDemoBank } from './seed-data/demo-bank.js';
 import { MATH_TOPICS } from './seed-data/math-topics.js';
 
 const prisma = new PrismaClient();
@@ -24,11 +26,8 @@ const ROLE_GRANTS: Record<string, readonly PermissionCode[]> = {
     PERMISSIONS.CLASS_MANAGE,
     PERMISSIONS.TAXONOMY_READ,
   ],
-  [ROLE_CODES.STUDENT]: [
-    PERMISSIONS.BANK_READ,
-    PERMISSIONS.EXAM_CREATE,
-    PERMISSIONS.TAXONOMY_READ,
-  ],
+  // No bank.read until entitlement gating: the bank list exposes answer keys.
+  [ROLE_CODES.STUDENT]: [PERMISSIONS.EXAM_CREATE, PERMISSIONS.TAXONOMY_READ],
   [ROLE_CODES.CENTER_ADMIN]: [
     PERMISSIONS.CLASS_MANAGE,
     PERMISSIONS.DELIVERY_MANAGE,
@@ -36,6 +35,7 @@ const ROLE_GRANTS: Record<string, readonly PermissionCode[]> = {
   ],
   [ROLE_CODES.CONTENT_ADMIN]: [
     PERMISSIONS.BANK_READ,
+    PERMISSIONS.BANK_WRITE,
     PERMISSIONS.BANK_REVIEW,
     PERMISSIONS.TAXONOMY_READ,
     PERMISSIONS.TAXONOMY_WRITE,
@@ -323,18 +323,9 @@ async function main() {
   });
 
   const passwordHash = await argon2.hash('password123');
-  await upsertDemoUser({
-    email: 'teacher@demo.local',
-    displayName: 'GV Demo',
-    roleCode: ROLE_CODES.TEACHER,
-    passwordHash,
-  });
-  await upsertDemoUser({
-    email: 'admin@demo.local',
-    displayName: 'Admin Demo',
-    roleCode: ROLE_CODES.ADMIN,
-    passwordHash,
-  });
+  const teacherId = await seedDemoUser('teacher@demo.local', 'GV Demo', ROLE_CODES.TEACHER, passwordHash);
+  await seedDemoUser('admin@demo.local', 'Admin Demo', ROLE_CODES.ADMIN, passwordHash);
+  const reviewerId = await seedDemoUser('reviewer@demo.local', 'Người duyệt Demo', ROLE_CODES.CONTENT_ADMIN, passwordHash);
 
   const math = await prisma.subject.upsert({
     where: { code: 'MATH' },
@@ -344,37 +335,34 @@ async function main() {
 
   await seedMathTopics(math.id);
   await seedTnMathFrame(math.id);
+  const demoQuestionCount = await seedDemoBank(prisma, {
+    subjectId: math.id,
+    authorId: teacherId,
+    reviewerId,
+  });
 
   console.log(
-    'Seed OK: teacher@demo.local + admin@demo.local / password123, MATH topics, TN_THPT_TOAN_2025, plan free',
+    `Seed OK: teacher@demo.local + admin@demo.local + reviewer@demo.local / password123, MATH topics, TN_THPT_TOAN_2025, plan free, ${demoQuestionCount} demo questions`,
   );
 }
 
-async function upsertDemoUser(demo: {
-  email: string;
-  displayName: string;
-  roleCode: string;
-  passwordHash: string;
-}) {
-  const role = await prisma.role.findUniqueOrThrow({ where: { code: demo.roleCode } });
-  const existing = await prisma.user.findFirst({ where: { email: demo.email, deletedAt: null } });
+async function seedDemoUser(
+  email: string,
+  displayName: string,
+  roleCode: RoleCode,
+  passwordHash: string,
+): Promise<string> {
+  const role = await prisma.role.findUniqueOrThrow({ where: { code: roleCode } });
+  const existing = await prisma.user.findFirst({ where: { email, deletedAt: null } });
   const user = existing
-    ? await prisma.user.update({
-        where: { id: existing.id },
-        data: { displayName: demo.displayName, passwordHash: demo.passwordHash },
-      })
-    : await prisma.user.create({
-        data: {
-          email: demo.email,
-          displayName: demo.displayName,
-          passwordHash: demo.passwordHash,
-        },
-      });
+    ? await prisma.user.update({ where: { id: existing.id }, data: { displayName, passwordHash } })
+    : await prisma.user.create({ data: { email, displayName, passwordHash } });
   await prisma.userRole.upsert({
     where: { userId_roleId: { userId: user.id, roleId: role.id } },
     update: {},
     create: { userId: user.id, roleId: role.id },
   });
+  return user.id;
 }
 
 main()

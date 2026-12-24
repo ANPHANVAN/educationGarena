@@ -37,6 +37,7 @@ const passwordUser: UserCredentials = {
   id: '00000000-0000-0000-0000-00000000000b',
   email: 'lan@gmail.com',
   displayName: 'Lan',
+  organizationId: null,
   roleCodes: ['student'],
   permissionCodes: ['bank.read'],
   passwordHash: 'argon2-hash',
@@ -88,6 +89,7 @@ function harness(options: { usersByEmail?: UserCredentials[] } = {}) {
       id: createdUserId,
       email: user.email,
       displayName: user.displayName,
+      organizationId: null,
       roleCodes: ['student'],
       permissionCodes: ['bank.read'],
     });
@@ -133,6 +135,7 @@ function harness(options: { usersByEmail?: UserCredentials[] } = {}) {
         id: account.id,
         email: account.email,
         displayName: account.displayName,
+        organizationId: account.organizationId,
         roles: account.roleCodes,
         permissions: account.permissionCodes,
       },

@@ -17,6 +17,7 @@ const sessionUser = {
   id: '00000000-0000-0000-0000-000000000002',
   email: 'student@demo.local',
   displayName: 'HS Demo',
+  organizationId: null,
   roles: ['student'],
   permissions: [],
 };

@@ -8,6 +8,7 @@ import {
   type AdminUserPage,
 } from '@educational-arena/shared';
 import { ApiError } from '@/lib/api';
+import { toPageSearchParams, toSearchSuffix } from '@/lib/search-params';
 import { serverApiFetch } from '@/lib/server-api';
 
 /** A malformed id (400) or a missing row (404) both mean "no such record" on screen. */
@@ -23,11 +24,15 @@ async function findOrNull<T>(load: () => Promise<T>): Promise<T | null> {
   }
 }
 
-export function listAdminUsers(query: AdminUserListQuery): Promise<AdminUserPage> {
-  const params = new URLSearchParams({ page: String(query.page) });
+export function toAdminUserSearchParams(query: AdminUserListQuery): URLSearchParams {
+  const params = toPageSearchParams(query);
   if (query.q) params.set('q', query.q);
   if (query.roleCode) params.set('roleCode', query.roleCode);
-  return serverApiFetch(`/admin/users?${params.toString()}`);
+  return params;
+}
+
+export function listAdminUsers(query: AdminUserListQuery): Promise<AdminUserPage> {
+  return serverApiFetch(`/admin/users${toSearchSuffix(toAdminUserSearchParams(query))}`);
 }
 
 export function findAdminUser(userId: string): Promise<AdminUserDetail | null> {
