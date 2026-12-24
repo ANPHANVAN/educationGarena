@@ -13,6 +13,7 @@ Rule dùng chung cho mọi agent nằm ở `.agents/rules/`. Trước khi sửa 
 | `.agents/rules/api-transaction-clock.md` | `apps/api/src/**` |
 | `.agents/rules/web-architecture.md` | `apps/web/src/**` |
 | `.agents/rules/ui.md` | `apps/web/**/*.tsx`, `apps/web/**/*.css` |
+| `.agents/rules/commit.md` | Mọi lần tạo commit |
 
 Thêm hoặc đổi phạm vi rule: sửa file trong `.agents/rules/`, cập nhật bảng này và file trỏ tương ứng trong `.cursor/rules/*.mdc` (giữ `globs` khớp cột phạm vi).
 
