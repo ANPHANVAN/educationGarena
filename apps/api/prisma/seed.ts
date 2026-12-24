@@ -199,11 +199,11 @@ async function main() {
   }
 
   const roles = [
-    { code: ROLE_CODES.ADMIN, name: 'Admin' },
-    { code: ROLE_CODES.TEACHER, name: 'Teacher' },
-    { code: ROLE_CODES.STUDENT, name: 'Student' },
-    { code: ROLE_CODES.CENTER_ADMIN, name: 'Center admin' },
-    { code: ROLE_CODES.CONTENT_ADMIN, name: 'Content admin' },
+    { code: ROLE_CODES.ADMIN, name: 'Quản trị hệ thống' },
+    { code: ROLE_CODES.TEACHER, name: 'Giáo viên' },
+    { code: ROLE_CODES.STUDENT, name: 'Học sinh' },
+    { code: ROLE_CODES.CENTER_ADMIN, name: 'Quản trị trung tâm' },
+    { code: ROLE_CODES.CONTENT_ADMIN, name: 'Quản trị nội dung' },
   ] as const;
 
   for (const role of roles) {
@@ -323,28 +323,17 @@ async function main() {
   });
 
   const passwordHash = await argon2.hash('password123');
-  const teacherRole = await prisma.role.findUniqueOrThrow({
-    where: { code: ROLE_CODES.TEACHER },
+  await upsertDemoUser({
+    email: 'teacher@demo.local',
+    displayName: 'GV Demo',
+    roleCode: ROLE_CODES.TEACHER,
+    passwordHash,
   });
-  const demoEmail = 'teacher@demo.local';
-  const existingTeacher = await prisma.user.findFirst({
-    where: { email: demoEmail, deletedAt: null },
-  });
-  const demoTeacher = existingTeacher
-    ? await prisma.user.update({
-        where: { id: existingTeacher.id },
-        data: { displayName: 'GV Demo', passwordHash },
-      })
-    : await prisma.user.create({
-        data: { email: demoEmail, displayName: 'GV Demo', passwordHash },
-      });
-
-  await prisma.userRole.upsert({
-    where: {
-      userId_roleId: { userId: demoTeacher.id, roleId: teacherRole.id },
-    },
-    update: {},
-    create: { userId: demoTeacher.id, roleId: teacherRole.id },
+  await upsertDemoUser({
+    email: 'admin@demo.local',
+    displayName: 'Admin Demo',
+    roleCode: ROLE_CODES.ADMIN,
+    passwordHash,
   });
 
   const math = await prisma.subject.upsert({
@@ -357,8 +346,35 @@ async function main() {
   await seedTnMathFrame(math.id);
 
   console.log(
-    'Seed OK: teacher@demo.local / password123, MATH topics, TN_THPT_TOAN_2025, plan free',
+    'Seed OK: teacher@demo.local + admin@demo.local / password123, MATH topics, TN_THPT_TOAN_2025, plan free',
   );
+}
+
+async function upsertDemoUser(demo: {
+  email: string;
+  displayName: string;
+  roleCode: string;
+  passwordHash: string;
+}) {
+  const role = await prisma.role.findUniqueOrThrow({ where: { code: demo.roleCode } });
+  const existing = await prisma.user.findFirst({ where: { email: demo.email, deletedAt: null } });
+  const user = existing
+    ? await prisma.user.update({
+        where: { id: existing.id },
+        data: { displayName: demo.displayName, passwordHash: demo.passwordHash },
+      })
+    : await prisma.user.create({
+        data: {
+          email: demo.email,
+          displayName: demo.displayName,
+          passwordHash: demo.passwordHash,
+        },
+      });
+  await prisma.userRole.upsert({
+    where: { userId_roleId: { userId: user.id, roleId: role.id } },
+    update: {},
+    create: { userId: user.id, roleId: role.id },
+  });
 }
 
 main()

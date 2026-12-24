@@ -26,14 +26,10 @@ import {
 } from '@educational-arena/shared';
 import { CurrentUser } from '../guards/current-user.decorator.js';
 import { RequirePermissions } from '../guards/require-permissions.decorator.js';
-import { IdentityAccessService, type AccessActor } from '../identity-access.service.js';
+import { IdentityAccessService, toAccessActor } from '../identity-access.service.js';
 import { GrantPermissionDto, GrantRoleDto } from './user-access.dto.js';
 
-function toActor(user: SessionUser): AccessActor {
-  return { userId: user.id, permissionCodes: user.permissions };
-}
-
-/** Minimal admin API (no UI): idempotent grant/revoke, each change audited. */
+/** Idempotent grant/revoke on one user, each change audited. */
 @ApiTags('admin')
 @ApiCookieAuth()
 @ApiForbiddenResponse({ description: 'Missing user.role.grant, or admin.all for admin access' })
@@ -52,7 +48,7 @@ export class UserAccessController {
     @Param('userId', ParseUUIDPipe) userId: string,
     @Body({ schema: grantRoleSchema }) body: GrantRoleBody,
   ) {
-    return this.access.grantRole({ actor: toActor(actor), userId, roleCode: body.roleCode });
+    return this.access.grantRole({ actor: toAccessActor(actor), userId, roleCode: body.roleCode });
   }
 
   @Delete('roles/:roleCode')
@@ -64,7 +60,7 @@ export class UserAccessController {
     @Param('userId', ParseUUIDPipe) userId: string,
     @Param('roleCode') roleCode: string,
   ) {
-    return this.access.revokeRole({ actor: toActor(actor), userId, roleCode });
+    return this.access.revokeRole({ actor: toAccessActor(actor), userId, roleCode });
   }
 
   @Post('permissions')
@@ -78,7 +74,7 @@ export class UserAccessController {
     @Body({ schema: grantPermissionSchema }) body: GrantPermissionBody,
   ) {
     return this.access.grantPermission({
-      actor: toActor(actor),
+      actor: toAccessActor(actor),
       userId,
       permissionCode: body.permissionCode,
     });
@@ -93,6 +89,6 @@ export class UserAccessController {
     @Param('userId', ParseUUIDPipe) userId: string,
     @Param('permissionCode') permissionCode: string,
   ) {
-    return this.access.revokePermission({ actor: toActor(actor), userId, permissionCode });
+    return this.access.revokePermission({ actor: toAccessActor(actor), userId, permissionCode });
   }
 }

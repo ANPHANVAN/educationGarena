@@ -42,7 +42,7 @@ pnpm --filter @educational-arena/shared build
 pnpm --filter @educational-arena/api exec prisma migrate reset
 ```
 
-Lệnh này xóa toàn bộ dữ liệu DB đó rồi áp baseline và seed lại (`teacher@demo.local` / `password123`, taxonomy Toán, khung `TN_THPT_TOAN_2025`, plan `free`).
+Lệnh này xóa toàn bộ dữ liệu DB đó rồi áp baseline và seed lại (`teacher@demo.local` và `admin@demo.local` / `password123`, taxonomy Toán, khung `TN_THPT_TOAN_2025`, plan `free`).
 
 | Service | URL |
 |---------|-----|
@@ -71,7 +71,8 @@ API chưa gọi MinIO: `StoragePort` gắn `LoggingStorageAdapter` (log thao tá
 - Mọi route API cần phiên trừ route gắn `@Public()`; quyền theo `@RequirePermissions(PERMISSIONS.*)`.
 - Quên mật khẩu: http://localhost:3000/forgot-password → mail vào Mailpit http://localhost:8025 (cần `SMTP_HOST` trong `.env`, xem `.env.example`; thiếu thì API chỉ ghi log). Link dùng một lần, hết hạn sau `PASSWORD_RESET_TTL_SECONDS`; đặt lại xong mọi phiên cũ bị đăng xuất.
 - Đăng nhập Google (tùy chọn): tạo OAuth client loại *Web application* trên Google Cloud Console, thêm Authorized redirect URI `http://localhost:3001/api/v1/auth/google/callback`, rồi điền `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` vào `apps/api/.env` và khởi động lại API. Thiếu hai biến này thì nút "Tiếp tục với Google" đưa về `/login` kèm thông báo chưa bật. Lần đầu đăng nhập: email Google đã xác minh trùng tài khoản có sẵn → tự liên kết; chưa có tài khoản → trang `/register/google` xin đồng ý ToS/Privacy rồi mới tạo (role `student`, không mật khẩu).
-- Cấp/thu quyền (không có UI): `POST /admin/users/:userId/roles` `{ roleCode }`, `DELETE /admin/users/:userId/roles/:roleCode`, tương tự `/permissions`. Cần `user.role.grant`; role `admin` và `admin.all` cần `admin.all`. Phiên đang sống của user đó được cập nhật ngay.
+- Phân quyền trên UI: đăng nhập `admin@demo.local` / `password123` → Home → **Master data** (`/system/master-data`) → Người dùng / Vai trò / Quyền.
+- API tương ứng: `GET /admin/users|roles|permissions` (+ `/:id`, `/:code`); cấp/thu cho user `POST /admin/users/:userId/roles` `{ roleCode }`, `DELETE /admin/users/:userId/roles/:roleCode`, tương tự `/permissions`; quyền của role `POST /admin/roles/:roleCode/permissions` `{ permissionCode }`, `DELETE /admin/roles/:roleCode/permissions/:permissionCode`. Cần `user.role.grant`; role `admin`, `admin.all` và sửa quyền của role cần `admin.all`. Phiên đang sống của người bị ảnh hưởng được cập nhật ngay.
 
 ## Workspace layout
 

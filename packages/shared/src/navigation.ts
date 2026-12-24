@@ -4,7 +4,7 @@ export type AppMenuItem = {
   key: string;
   label: string;
   description: string;
-  href: `/app/${string}`;
+  href: `/app/${string}` | `/system/${string}`;
   requiredPermission: PermissionCode;
 };
 
@@ -42,6 +42,13 @@ export const APP_MENU = [
     requiredPermission: PERMISSIONS.CLASS_MANAGE,
   },
   {
+    key: 'master-data',
+    label: 'Master data',
+    description: 'Người dùng, vai trò, quyền và danh mục hệ thống.',
+    href: '/system/master-data',
+    requiredPermission: PERMISSIONS.USER_ROLE_GRANT,
+  },
+  {
     key: 'settings',
     label: 'Cài đặt hệ thống',
     description: 'Cờ vận hành và cấu hình chung.',
@@ -59,4 +66,78 @@ export function listMenuItemsFor(permissionCodes: readonly string[]): AppMenuIte
 
 export function findMenuItem(key: string): AppMenuItem | null {
   return APP_MENU.find((item) => item.key === key) ?? null;
+}
+
+export const MASTER_DATA_GROUPS = {
+  ACCESS: 'access',
+  CATALOG: 'catalog',
+} as const;
+
+export type MasterDataGroup = (typeof MASTER_DATA_GROUPS)[keyof typeof MASTER_DATA_GROUPS];
+
+export type MasterDataEntry = {
+  key: string;
+  group: MasterDataGroup;
+  label: string;
+  description: string;
+  /** `null` while the screen is not built yet; the hub lists it without a link. */
+  href: `/system/${string}` | null;
+  requiredPermission: PermissionCode;
+};
+
+/** Registry: entries of the Master data hub (BA `13` §2.2), filtered by permission like APP_MENU. */
+export const MASTER_DATA_ENTRIES = [
+  {
+    key: 'users',
+    group: MASTER_DATA_GROUPS.ACCESS,
+    label: 'Người dùng',
+    description: 'Danh sách tài khoản, gán vai trò và quyền trực tiếp.',
+    href: '/system/users',
+    requiredPermission: PERMISSIONS.USER_ROLE_GRANT,
+  },
+  {
+    key: 'roles',
+    group: MASTER_DATA_GROUPS.ACCESS,
+    label: 'Vai trò',
+    description: 'Danh sách vai trò và bộ quyền của từng vai trò.',
+    href: '/system/roles',
+    requiredPermission: PERMISSIONS.USER_ROLE_GRANT,
+  },
+  {
+    key: 'permissions',
+    group: MASTER_DATA_GROUPS.ACCESS,
+    label: 'Quyền',
+    description: 'Danh mục quyền, vai trò nào đang có quyền nào.',
+    href: '/system/permissions',
+    requiredPermission: PERMISSIONS.USER_ROLE_GRANT,
+  },
+  {
+    key: 'subjects-topics',
+    group: MASTER_DATA_GROUPS.CATALOG,
+    label: 'Môn, lớp, chủ đề',
+    description: 'Môn học, khối lớp, chủ đề L1 và L2.',
+    href: null,
+    requiredPermission: PERMISSIONS.TAXONOMY_WRITE,
+  },
+  {
+    key: 'levels-formats',
+    group: MASTER_DATA_GROUPS.CATALOG,
+    label: 'Mức tư duy, dạng thức',
+    description: 'Mức nhận biết đến vận dụng cao, dạng MCQ, Đ/S, trả lời ngắn.',
+    href: null,
+    requiredPermission: PERMISSIONS.TAXONOMY_WRITE,
+  },
+  {
+    key: 'templates-policies',
+    group: MASTER_DATA_GROUPS.CATALOG,
+    label: 'Ownership, template kỳ, cách tính điểm',
+    description: 'Lớp sở hữu, BlueprintTemplate và ScorePolicy.',
+    href: null,
+    requiredPermission: PERMISSIONS.TAXONOMY_WRITE,
+  },
+] as const satisfies readonly MasterDataEntry[];
+
+export function listMasterDataEntriesFor(permissionCodes: readonly string[]): MasterDataEntry[] {
+  const granted = new Set(permissionCodes);
+  return MASTER_DATA_ENTRIES.filter((entry) => granted.has(entry.requiredPermission));
 }

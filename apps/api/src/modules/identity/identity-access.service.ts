@@ -3,9 +3,11 @@ import {
   AppError,
   AUDIT_ACTIONS,
   ERROR_CODES,
+  isPrivilegedPermission,
+  isPrivilegedRole,
   PERMISSIONS,
-  ROLE_CODES,
   type AuditActionCode,
+  type SessionUser,
 } from '@educational-arena/shared';
 import { CLOCK_PORT, type ClockPort } from '#platform/clock/clock.port.js';
 import { TRANSACTION_PORT, type TransactionPort } from '#platform/database/transaction.port.js';
@@ -18,6 +20,10 @@ import { UserSessionSyncService } from './user-session-sync.service.js';
 
 /** Who changes access. `permissionCodes` gates privileged grants (admin role / admin.all). */
 export type AccessActor = { userId: string | null; permissionCodes: readonly string[] };
+
+export function toAccessActor(user: SessionUser): AccessActor {
+  return { userId: user.id, permissionCodes: user.permissions };
+}
 
 export const SYSTEM_ACTOR: AccessActor = {
   userId: null,
@@ -40,9 +46,6 @@ type AccessChange = {
   actionCode: AuditActionCode;
   auditValue: Record<string, string>;
 };
-
-const PRIVILEGED_ROLE_CODES: readonly string[] = [ROLE_CODES.ADMIN];
-const PRIVILEGED_PERMISSION_CODES: readonly string[] = [PERMISSIONS.ADMIN_ALL];
 
 @Injectable()
 export class IdentityAccessService {
@@ -96,7 +99,7 @@ export class IdentityAccessService {
 
   private describeRoleChange(input: RoleChangeInput) {
     return {
-      isPrivileged: PRIVILEGED_ROLE_CODES.includes(input.roleCode),
+      isPrivileged: isPrivilegedRole(input.roleCode),
       findTargetId: () => this.access.findRoleIdByCode(input.roleCode),
       targetNotFoundMessage: 'Role not found',
       auditValue: { roleCode: input.roleCode },
@@ -105,7 +108,7 @@ export class IdentityAccessService {
 
   private describePermissionChange(input: PermissionChangeInput) {
     return {
-      isPrivileged: PRIVILEGED_PERMISSION_CODES.includes(input.permissionCode),
+      isPrivileged: isPrivilegedPermission(input.permissionCode),
       findTargetId: () => this.access.findPermissionIdByCode(input.permissionCode),
       targetNotFoundMessage: 'Permission not found',
       auditValue: { permissionCode: input.permissionCode },

@@ -1,10 +1,6 @@
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
 import { findMenuItem, type AppMenuKey } from '@educational-arena/shared';
+import { BackLink } from '@/components/back-link';
 import { requireCurrentUser } from '@/features/auth/session';
-
-const backLinkClassName =
-  'inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-2 hover:underline';
 
 /** Shell route for a module not built yet; gated by the same permission as its menu entry. */
 export async function ModulePlaceholder({ menuKey }: { menuKey: AppMenuKey }) {
@@ -15,10 +11,7 @@ export async function ModulePlaceholder({ menuKey }: { menuKey: AppMenuKey }) {
 
   return (
     <section className="flex flex-col gap-4">
-      <Link href="/app" className={backLinkClassName}>
-        <ArrowLeft aria-hidden className="size-4" />
-        Về trang chính
-      </Link>
+      <BackLink href="/app" label="Về trang chính" />
       <h1 className="text-3xl">{item.label}</h1>
       <p className="max-w-prose text-ink-muted">
         {isAllowed

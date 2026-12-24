@@ -2,7 +2,8 @@
 
 > **Status: FROZEN** · 2026-11-24 · v1.0-freeze (từ Demo v1.1) · Override: [00-QUYET-DINH-CHOT.md](./00-QUYET-DINH-CHOT.md)  
 > Trọng tâm: **một bộ màn hình dùng chung** + quan hệ điều hướng. **Permission** quyết định *ai vào được nhánh nào*, **không duplicate page**. Chi tiết rule: `01`–`09`, pháp lý `12`.  
-> Checklist miss: §7 (gốc) + bổ sung freeze #13–17.
+> Checklist miss: §7 (gốc) + bổ sung freeze #13–17.  
+> Bổ sung 2026-12-22 (plan M2.5): §2.2 tách rõ màn phân quyền (DS User → chi tiết user, DS Role → chi tiết Role, DS Quyền) đều vào từ **Hub Master data**; §5, §6 cập nhật theo.
 
 ---
 
@@ -25,6 +26,8 @@
 | Luyện tập, lịch sử Attempt, inbox | **HS + GV** |
 | Duyệt câu hệ thống | ContentAdmin |
 | Console hệ thống | SystemAdmin |
+| Hub Master data → DS User / gán Role | SystemAdmin, CenterAdmin (`user.role.grant`) |
+| DS Role → gán Permission | SystemAdmin (`admin.all`) |
 | Gói tài khoản | User đã login (khi bật paywall) |
 
 **RBAC (`04` §1.1, freeze):** 1 user ↔ nhiều role; permission quyết định nhánh. Ai có quyền tạo đề → **cùng màn** tạo đề như GV. CenterAdmin = **gán quyền trên tài khoản**, không “gộp” thành Teacher và **chưa** tách `/app/org/…` lúc MVP. Entity Role/Permission giữ đủ trong model.
@@ -128,18 +131,22 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-  Login([Đăng nhập SystemAdmin]) --> Console[Console hệ thống]
+  Login([Đăng nhập SystemAdmin / CenterAdmin]) --> Console[Console hệ thống = Home theo permission]
 
   Console --> Hub[Hub Master data]
+
+  Hub --> Users[DS User: tìm, lọc theo Role]
+  Users --> UserAccess[Chi tiết user: gán Role + quyền trực tiếp + xem quyền hiệu lực]
+  Hub --> Roles[DS Role]
+  Roles --> RoleAccess[Chi tiết Role: gán Permission theo nhóm]
+  RoleAccess -.->|người giữ Role| Users
+  Hub --> Perms[DS Quyền: nhãn, Role nào đang có]
+  Perms --> RoleAccess
+
   Hub --> CRUD[CRUD danh mục]
   CRUD --- MD1[Môn / Lớp / Topic L1–L2]
   CRUD --- MD2[Mức tư duy / Dạng thức]
   CRUD --- MD3[Ownership / BlueprintTemplate / ScorePolicy]
-
-  Console --> Users[DS User]
-  Users --> AssignRole[Gán Role]
-  Console --> Roles[DS Role]
-  Roles --> AssignPerm[Gán Permission]
 
   Console --> Config[Config / Feature flag]
   Console --> Audit[Audit log]
@@ -147,6 +154,16 @@ flowchart TB
   Console --> Files[File Management]
   Console -.->|Sau| Billing[Gói / Entitlement / Thanh toán]
 ```
+
+**Quan hệ cần nhớ (nền tảng)**
+
+| Từ | → | Ý nghĩa |
+|----|---|--------|
+| Home | Hub Master data | Mục hiện khi có `user.role.grant`; Hub nhóm **Tài khoản và phân quyền** + **Danh mục nội dung**, mỗi mục ẩn/hiện theo permission riêng |
+| DS User | Chi tiết user | Gán / thu **nhiều Role** (N–N) và **quyền trực tiếp**; CenterAdmin làm được (freeze #15), riêng Role `admin` / quyền `admin.all` cần `admin.all` |
+| DS Role | Chi tiết Role | Bật / tắt Permission của Role; **chỉ `admin.all`** (đổi quyền mọi người giữ Role); Role `admin` luôn giữ `admin.all` |
+| DS Quyền | Chi tiết Role | Danh mục quyền do code định nghĩa (không tạo mới trên UI); xem Role nào đang có, số tài khoản được cấp trực tiếp |
+| Mọi thay đổi quyền | Audit + phiên | Ghi audit; phiên đang sống của người bị ảnh hưởng cập nhật ngay, không cần đăng nhập lại |
 
 ---
 
@@ -243,10 +260,13 @@ Gói GV / trung tâm (số câu, số đề, số HS, số kỳ): outline sau �
 | Màn | Mục đích |
 |-----|----------|
 | Console admin | Vào tầng hệ thống |
-| Hub Master data | Trỏ từng danh mục |
+| Hub Master data | Trỏ từng danh mục và các màn phân quyền (User / Role / Quyền) |
 | CRUD master | Môn, lớp, Topic L1/L2, mức tư duy, dạng thức, ownership, **BlueprintTemplate**, ScorePolicy… |
-| DS User + gán Role | Tài khoản / vai trò |
-| DS Role + gán Permission | Phân quyền |
+| DS User | Tìm theo email / tên, lọc theo Role, phân trang; hiện Role + trạng thái |
+| Chi tiết user (gán Role) | Gán / thu nhiều Role, cấp / thu quyền trực tiếp, xem quyền hiệu lực |
+| DS Role | Danh sách Role, số quyền, số người giữ |
+| Chi tiết Role (gán Permission) | Bật / tắt quyền của Role theo nhóm; chỉ `admin.all` |
+| DS Quyền | Danh mục quyền (nhãn, mô tả), Role nào đang có, số tài khoản cấp trực tiếp |
 | Config / feature flag | Đổi hành vi (kể cả paywall) không redeploy |
 | Audit log | Ai làm gì, trên entity nào |
 | Notification admin | Banner hệ thống / broadcast / cấu hình kênh email… |
@@ -293,8 +313,11 @@ Gói GV / trung tâm (số câu, số đề, số HS, số kỳ): outline sau �
 
 /content/…          review-queue
 
-/system/…           master-data, users, roles, config,
-                    audit-logs, notifications, files, (billing)
+/system/…           master-data              ← Hub: trỏ users / roles / permissions + CRUD danh mục
+                    users, users/:id         ← DS User → gán Role + quyền trực tiếp
+                    roles, roles/:code       ← DS Role → gán Permission
+                    permissions              ← DS Quyền
+                    config, audit-logs, notifications, files, (billing)
 ```
 
 Menu Home ẩn/hiện mục theo permission — **không** `/student/exams/new` vs `/teacher/exams/new`.  
