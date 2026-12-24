@@ -3,6 +3,7 @@ import { Grid3x3, Layers, Plus } from 'lucide-react';
 import { PERMISSIONS } from '@educational-arena/shared';
 import { BackLink } from '@/components/back-link';
 import { NoAccessNotice } from '@/components/no-access-notice';
+import { Pagination } from '@/components/pagination';
 import { buttonClassName } from '@/components/ui/button';
 import { requireCurrentUser } from '@/features/auth/session';
 import type { PageSearchParams } from '@/lib/search-params';
@@ -10,7 +11,6 @@ import { toQuestionListQuery, toQuestionSearch } from '../question-query';
 import { getBankLookups, listQuestions } from '../server-api';
 import { QuestionFilters } from './question-filters';
 import { QuestionList } from './question-list';
-import { QuestionPagination } from './question-pagination';
 
 export async function QuestionListPanel({ searchParams }: { searchParams: PageSearchParams }) {
   const user = await requireCurrentUser();
@@ -81,7 +81,12 @@ export async function QuestionListPanel({ searchParams }: { searchParams: PageSe
       ) : (
         <QuestionList questions={page.items} lookups={lookups} />
       )}
-      <QuestionPagination page={page} query={query} />
+      <Pagination
+        page={page.page}
+        pageSize={page.pageSize}
+        total={page.total}
+        hrefFor={(target) => `/app/bank${toQuestionSearch({ ...query, ...target })}`}
+      />
     </section>
   );
 }

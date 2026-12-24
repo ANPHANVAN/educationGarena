@@ -3,7 +3,6 @@ import {
   AppError,
   ERROR_CODES,
   STIMULUS_ACTIONS,
-  STIMULUS_PAGE_SIZE,
   type StimulusAction,
   type StimulusBrief,
   type StimulusDetail,
@@ -129,13 +128,13 @@ export class StimulusService {
     const { items, total } = await this.stimuli.listReadable(
       { subjectId: query.subjectId },
       actor.userId,
-      { page: query.page, pageSize: STIMULUS_PAGE_SIZE },
+      { page: query.page, pageSize: query.pageSize },
     );
     return {
       items: items.map((stimulus) => this.toSummary(stimulus, actor)),
       total,
       page: query.page,
-      pageSize: STIMULUS_PAGE_SIZE,
+      pageSize: query.pageSize,
     };
   }
 

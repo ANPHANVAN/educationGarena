@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { StoredImage } from '../files.js';
+import { pageQueryShape } from '../pagination.js';
 import { mathTextSchema } from './question.js';
 
 /** How exam generation treats the questions of one stimulus (checked at exam lock, M4). */
@@ -29,11 +30,9 @@ export const stimulusInputSchema = z.strictObject({
 export type StimulusInput = z.output<typeof stimulusInputSchema>;
 export type StimulusFormValues = z.input<typeof stimulusInputSchema>;
 
-export const STIMULUS_PAGE_SIZE = 50;
-
 export const stimulusListQuerySchema = z.object({
   subjectId: z.preprocess((raw) => (raw === '' ? undefined : raw), z.uuid().optional()),
-  page: z.coerce.number().int().min(1).default(1),
+  ...pageQueryShape,
 });
 
 export type StimulusListQuery = z.output<typeof stimulusListQuerySchema>;

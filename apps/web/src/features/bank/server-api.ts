@@ -3,6 +3,7 @@ import type {
   BankLookups,
   InventoryGrid,
   InventoryQuery,
+  PageQuery,
   QuestionDetail,
   QuestionDuplicates,
   QuestionListQuery,
@@ -11,6 +12,7 @@ import type {
   StimulusDetail,
   StimulusPage,
 } from '@educational-arena/shared';
+import { toPageSearchParams, toSearchSuffix } from '@/lib/search-params';
 import { serverApiFetch } from '@/lib/server-api';
 import { toQuestionSearch } from './question-query';
 
@@ -27,16 +29,16 @@ export function getQuestion(questionId: string): Promise<QuestionDetail> {
   return serverApiFetch(`/bank/questions/${questionId}`);
 }
 
-export function listReviewQueue(page: number): Promise<ReviewQueuePage> {
-  return serverApiFetch(`/bank/review/questions?page=${page}`);
+export function listReviewQueue(query: PageQuery): Promise<ReviewQueuePage> {
+  return serverApiFetch(`/bank/review/questions${toSearchSuffix(toPageSearchParams(query))}`);
 }
 
 export function findDuplicateQuestions(stem: string, excludeId: string): Promise<QuestionDuplicates> {
   return serverApiFetch(`/bank/questions/duplicates?${new URLSearchParams({ stem, excludeId })}`);
 }
 
-export function listStimuli(page: number): Promise<StimulusPage> {
-  return serverApiFetch(`/bank/stimuli?page=${page}`);
+export function listStimuli(query: PageQuery): Promise<StimulusPage> {
+  return serverApiFetch(`/bank/stimuli${toSearchSuffix(toPageSearchParams(query))}`);
 }
 
 export function getStimulus(stimulusId: string): Promise<StimulusDetail> {

@@ -240,7 +240,7 @@ describe('QuestionLifecycleService', () => {
       teacherActor,
     );
 
-    const queue = await lifecycle.listReviewQueue({ page: 1 }, reviewerActor);
+    const queue = await lifecycle.listReviewQueue({ page: 1, pageSize: 20 }, reviewerActor);
 
     expect(queue.total).toBe(2);
     expect(

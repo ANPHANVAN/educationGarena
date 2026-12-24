@@ -11,6 +11,7 @@ import {
 } from './constants.js';
 import { ANSWER_TYPES } from './short-answer.js';
 import type { StoredImage } from '../files.js';
+import { pageQueryShape, pageQuerySchema } from '../pagination.js';
 import type { StimulusBrief } from './stimulus.js';
 
 export const MATH_TEXT_MAX_LENGTH = 10_000;
@@ -160,9 +161,6 @@ function optionalQueryParam<T extends z.ZodType>(schema: T) {
   return z.preprocess((raw) => (raw === '' ? undefined : raw), schema.optional());
 }
 
-export const QUESTION_PAGE_SIZE_DEFAULT = 20;
-export const QUESTION_PAGE_SIZE_MAX = 100;
-
 export const questionListQuerySchema = z.object({
   subjectId: optionalQueryParam(z.uuid()),
   topicId: optionalQueryParam(z.uuid()),
@@ -171,13 +169,7 @@ export const questionListQuerySchema = z.object({
   ownershipLayer: optionalQueryParam(z.enum(Object.values(OWNERSHIP_LAYERS))),
   status: optionalQueryParam(z.enum(Object.values(QUESTION_STATUSES))),
   stimulusId: optionalQueryParam(z.uuid()),
-  page: z.coerce.number().int().min(1).default(1),
-  pageSize: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(QUESTION_PAGE_SIZE_MAX)
-    .default(QUESTION_PAGE_SIZE_DEFAULT),
+  ...pageQueryShape,
 });
 
 export type QuestionListQuery = z.output<typeof questionListQuerySchema>;
@@ -260,9 +252,7 @@ export type QuestionDuplicate = {
 
 export type QuestionDuplicates = { items: QuestionDuplicate[] };
 
-export const reviewQueueQuerySchema = z.object({
-  page: z.coerce.number().int().min(1).default(1),
-});
+export const reviewQueueQuerySchema = pageQuerySchema;
 
 export type ReviewQueueQuery = z.output<typeof reviewQueueQuerySchema>;
 
