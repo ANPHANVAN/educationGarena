@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { APP_MENU, listMenuItemsFor } from './navigation.js';
+import {
+  APP_MENU,
+  listMasterDataEntriesFor,
+  listMenuItemsFor,
+  MASTER_DATA_ENTRIES,
+} from './navigation.js';
 import { PERMISSIONS } from './permissions.js';
 
 describe('listMenuItemsFor', () => {
@@ -16,6 +21,18 @@ describe('listMenuItemsFor', () => {
 
   it('keeps menu keys unique', () => {
     const keys = APP_MENU.map((item) => item.key);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+});
+
+describe('listMasterDataEntriesFor', () => {
+  it('shows access screens to holders of user.role.grant only', () => {
+    const keys = listMasterDataEntriesFor([PERMISSIONS.USER_ROLE_GRANT]).map((entry) => entry.key);
+    expect(keys).toEqual(['users', 'roles', 'permissions']);
+  });
+
+  it('keeps entry keys unique', () => {
+    const keys = MASTER_DATA_ENTRIES.map((entry) => entry.key);
     expect(new Set(keys).size).toBe(keys.length);
   });
 });
